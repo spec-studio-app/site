@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.6.0",
+    "date": "2026-11-28",
+    "notes": "One built-in store, no plugin process.\n\n- Spec Studio keeps its state in a store inside the app and the studio CLI. No backend plugin process starts, so the app cannot freeze or lose its connection while it waits for one.\n- The data folder stays the same (~/Library/Application Support/Spec Studio/backend/json). No migration. An older build can still open the folder.\n- A change from a Claude session shows in the app within one second, and the store uses almost no CPU when nothing changes.\n- A damaged file affects only its own data. The app names the file, and the other specs keep working.\n- A click on History no longer crashes the app.\n- Session recording and the history scrubber stay. Recordings that were queued before the update still upload.\n- Settings > Backend now shows only the recording settings and the data folder, with Reveal in Finder.\n- Temporal and the other backend plugins are removed. If you used Temporal, the app tells you one time, and your Temporal data stays in Temporal.",
+    "dmg": "Spec-Studio-0.6.0.dmg"
+  },
+  {
     "version": "0.5.1",
     "date": "2026-11-28",
     "notes": "No freeze when the backend is slow.\n\n- Settings > Remote Relay and the other views no longer freeze the app. Every backend call now runs off the main thread, and the Remote Relay pane shows \"Loading the status\u2026\" while it reads.\n- The app no longer runs out of threads when many specs wait for the backend. This was the cause of \"It did not answer within 3 seconds\".\n- A change of backend in Settings no longer leaves the app with a dead connection.\n- When the backend is down, a loop over the specs stops after the first failures, and the app shows the problem one time.\n- The relay agent uses much less CPU, and it sends no empty frames when it has no backend.\n- The relay keeps its state only in a backend plugin (docs).",
