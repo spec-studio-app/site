@@ -111,6 +111,25 @@ test('the critters show after a move back from a guide', async ({ page }) => {
 	await page.waitForURL(/\/site\/$/);
 	await expect(page.getByTestId('hero-cast').locator('svg.tc')).toHaveCount(3);
 	await expect(page.getByTestId('stage').locator('svg.tc')).toHaveCount(5);
+	await expect(page.locator('svg.tc-placeholder')).toHaveCount(0);
+});
+
+// R8: on a phone, a move back to the home page does not move the layout while the critters draw:
+// until the renderer arrives, an empty SVG of the same size holds each critter's place.
+test('after a move inside the site, the critters hold their place while they draw', async ({ page }) => {
+	await page.setViewportSize({ width: 390, height: 844 });
+	await page.goto('./guides/');
+	await page.locator('a.brand').click();
+	await page.waitForURL(/\/site\/$/);
+	// The rows that hold critters, and the text under them. (The critter elements themselves are
+	// replaced when they draw, so the test measures what holds them.)
+	const cast = page.getByTestId('hero-cast');
+	const text = page.getByTestId('stage').nth(1).locator('.copy');
+	// Measure as soon as the home page is drawn: the critters can still be empty boxes then.
+	await expect(text).toBeVisible();
+	const first = [await cast.boundingBox(), await text.boundingBox()];
+	await expect(page.locator('svg.tc-placeholder')).toHaveCount(0);
+	expect([await cast.boundingBox(), await text.boundingBox()]).toEqual(first);
 });
 
 // R3.S1: the values come from the app's hashes (CritterTraits, Swift), run for these names.

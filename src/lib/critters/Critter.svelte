@@ -8,7 +8,8 @@
 	 * renderer (vite.config.ts, critterPrerenderOnly), so the critter library
 	 * (all ten traces) stays out of the page's script. Only when the page is
 	 * drawn in the browser (after a move inside the site) does the component
-	 * load the renderer, on demand.
+	 * load the renderer, on demand. Until it arrives, an empty SVG of the same
+	 * size and classes holds the critter's place, so the layout does not move.
 	 */
 	import { onMount } from 'svelte';
 	import { critter, type Mood, type Options } from './critter';
@@ -22,14 +23,21 @@
 
 	let slot: HTMLElement;
 	let drawn = $state('');
+	// The same box as the critter: the same element, classes and size, with nothing in it.
+	const placeholder = $derived(
+		`<svg class="critter tc tc-${mood} tc-placeholder" viewBox="0 0 100 100" width="${size}" height="${size}"` +
+			`${options.role ? ` data-critter="${options.role}"` : ''} aria-hidden="true" focusable="false"></svg>`
+	);
 	// In the browser the value is never empty: with a value, Svelte adopts the prerendered SVG when it
 	// hydrates (an empty value would make it rebuild the block, and drop the SVG).
-	const svg = $derived(import.meta.env.SSR ? critter(name, mood, size, options) : drawn || ' ');
+	const svg = $derived(import.meta.env.SSR ? critter(name, mood, size, options) : drawn || placeholder);
 
-	onMount(async () => {
-		if (slot.querySelector('svg')) return;
-		const { critter: draw } = await import('./render');
-		drawn = draw(name, mood, size, options);
+	onMount(() => {
+		if (!slot.querySelector('svg.tc-placeholder')) return;
+		import('./render')
+			.then(({ critter: draw }) => (drawn = draw(name, mood, size, options)))
+			// Without the renderer (a network error), the empty box stays: the page still works.
+			.catch(() => {});
 	});
 </script>
 
