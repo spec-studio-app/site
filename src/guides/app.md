@@ -21,10 +21,10 @@ Hide or show each part from the **View** menu: the spec list (⌃⌘S), the read
 
 Each spec goes through five stages, in order. Each stage ends at a gate.
 
-1. **Spec.** Claude writes `spec.md`: a summary, the scope, and requirements with Given/When/Then scenarios. At the gate you approve what the change does.
+1. **Spec.** Claude writes `spec.md`: a summary, the scope, and requirements with Given/When/Then scenarios. It also shows the result: the finished feature in use, as a walkthrough with a clickable prototype that opens in the browser, a command transcript, or before and after. Each choice that you will see goes into the Decisions section, and Claude asks you each open decision before the gate. At the gate you approve what the change does.
 2. **Plan.** Claude studies the code and writes `plan.md`: the approach, the repos that change and their merge order, the steps and the test for each scenario. At the gate you approve how it is built.
 3. **Build.** Claude builds each step in a worktree on the branch `spec/<slug>`, commits, pushes and opens a draft pull request in each repo. At the gate you approve the build for review.
-4. **Check.** Claude runs the self review on each pull request and proves each scenario. At the gate you approve the result, and the pull requests become ready for review.
+4. **Check.** Claude runs the self review on each pull request, proves each scenario, and shows the built feature beside the result of the spec. At the gate you approve the result, and the pull requests become ready for review.
 5. **Merge.** Claude works through the reviewers' comments with you, and merges the pull requests in merge order when you say so.
 
 ![The reader on a plan while Claude writes it: the approach, the steps and the tests come in](proto:plan)
@@ -37,7 +37,7 @@ Choose the mode in the New Spec sheet. Change it later with **Spec > Mode**.
 
 ### Autopilot
 
-Claude goes from your description to reviewed draft pull requests with no question in between. It decides what the description leaves open and lists its assumptions in the spec. It stops only when it is blocked, and once at the end: mark the pull requests ready for review, or ask for changes. Choose Autopilot for most changes, when you can describe the result in a few sentences.
+Claude goes from your description to reviewed draft pull requests. It stops for you twice. First at the Spec gate: you see the result of the spec, answer each open decision, and approve. Then at the end: Claude shows the built feature beside the result, and you mark the pull requests ready for review, or ask for changes. Between these two stops, Claude asks only when it is blocked, or when it finds a new choice that you will see. It makes the technical choices itself. Choose Autopilot for most changes, when you can describe the result in a few sentences.
 
 ### Guided
 

@@ -92,14 +92,14 @@ function newSpec(label: string): string {
 		`<div class="rp-sheet-title">New spec in notes</div>` +
 		`<label>Mode</label>` +
 		`<div class="rp-segmented"><span class="on">Autopilot</span><span>Guided</span><span>Loop</span></div>` +
-		`<p class="rp-help">Claude writes the spec and the plan, builds, opens draft PRs and reviews them. You approve once, at the end.</p>` +
+		`<p class="rp-help">Claude writes the spec and shows you its result and its decisions. After you approve the spec, Claude plans, builds, opens draft PRs and reviews them. You approve again at the end.</p>` +
 		`<label>Title</label>` +
 		`<div class="rp-field"><span class="${title}">Count the open notes</span></div>` +
 		`<p class="rp-help">A few words. They become the spec's title.</p>` +
 		`<label>Describe the change</label>` +
 		`<div class="rp-field rp-area"><span class="${d1}">Show how many notes are still open: a small badge</span><br/>` +
 		`<span class="${d2}">next to the Notes heading, and the count in the page title.</span></div>` +
-		`<p class="rp-help">Claude writes the spec and the plan from this, with no interview, and continues to reviewed draft PRs.</p>` +
+		`<p class="rp-help">Claude writes the spec and shows you its result, with no interview. You answer its decisions, then Claude continues to reviewed draft PRs.</p>` +
 		`<label>Slug</label>` +
 		`<div class="rp-field mono rp-swap"><span class="transient ${slugAuto}">count-the-open-notes</span><span class="${slugTyped}">open-count</span></div>` +
 		`<p class="rp-help rp-swap"><span class="transient ${slugAuto}">The folder name: specs/count-the-open-notes. Lowercase letters, digits and hyphens.</span><span class="${r.at(0.72)}">The folder name: specs/open-count. Lowercase letters, digits and hyphens.</span></p>` +
@@ -115,14 +115,18 @@ function newSpec(label: string): string {
 	return r.svg(540, 540, label, html, 'rp-backdrop');
 }
 
-/** The header of a spec in Autopilot: the stages fill in while Claude works, then it is your turn. */
+/** The hourglass of a turn that waits for the user (the app's "Waiting for you"). */
+const hourglass = `<svg class="rp-icon" width="12" height="15" viewBox="0 0 12 15"><path d="M1.5 1h9M1.5 14h9M2.5 1c0 4 7 4.5 7 6.5S2.5 10 2.5 14M9.5 1c0 4-7 4.5-7 6.5s7 2.5 7 6.5" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>`;
+
+/** The header of a spec in Autopilot: your turn at the Spec gate, then the stages fill in while Claude works, then your turn again. */
 function autopilot(label: string): string {
 	const r = new Replica('autopilot', 14);
-	const phases: Array<[number, number, number, string, string, 'working' | 'yours']> = [
-		[0, 0.18, 0, 'Claude is working', 'Writing the spec from your description.', 'working'],
-		[0.18, 0.34, 1, 'Claude is working', 'Planning.', 'working'],
-		[0.34, 0.52, 2, 'Claude is working', 'Building step 2 of 3.', 'working'],
-		[0.52, 0.72, 3, 'Claude is working', 'Self review: round 1 on notes.', 'working'],
+	const phases: Array<[number, number, number, string, string, 'working' | 'waiting' | 'yours']> = [
+		[0, 0.14, 0, 'Claude is working', 'Writing the spec from your description.', 'working'],
+		[0.14, 0.3, 0, 'Waiting for you', 'Review the result and answer the decisions.', 'waiting'],
+		[0.3, 0.42, 1, 'Claude is working', 'Planning.', 'working'],
+		[0.42, 0.57, 2, 'Claude is working', 'Building step 2 of 3.', 'working'],
+		[0.57, 0.72, 3, 'Claude is working', 'Self review: round 1 on notes.', 'working'],
 		[0.72, 0.97, 3, 'Over to you', 'Ready for your review.', 'yours']
 	];
 	const layers = phases
@@ -132,14 +136,14 @@ function autopilot(label: string): string {
 				`<div class="rp-layer ${r.at(from, to)}${last ? '' : ' transient'}">` +
 				`<div class="rp-header">${icon.sidebar}${crit(SPEC, mood, 34)}<span class="rp-spectitle">Count the open notes</span>` +
 				`<span class="mono faint">${SPEC}</span><span class="rp-chip">Autopilot</span><span style="flex:1"></span>${stages(stage)}</div>` +
-				`<div class="rp-banner">${mood === 'yours' ? `<span class="yellow">${icon.person}</span>` : `<span class="rp-spinner"></span>`}` +
-				`<div><div class="rp-banner-head ${mood === 'yours' ? 'yellow' : 'accent'}">${head}</div><div class="rp-banner-note">${note}</div></div></div>` +
+				`<div class="rp-banner">${mood === 'yours' ? `<span class="yellow">${icon.person}</span>` : mood === 'waiting' ? `<span class="yellow">${hourglass}</span>` : `<span class="rp-spinner"></span>`}` +
+				`<div><div class="rp-banner-head ${mood === 'working' ? 'accent' : 'yellow'}">${head}</div><div class="rp-banner-note">${note}</div></div></div>` +
 				`</div>`
 			);
 		})
 		.join('');
 	const chips =
-		`<div class="rp-chips"><span class="rp-chip big ${r.at(0.5)}">notes #1 draft ${icon.link}</span>` +
+		`<div class="rp-chips"><span class="rp-chip big ${r.at(0.55)}">notes #1 draft ${icon.link}</span>` +
 		`<span class="rp-chip big ${r.at(0.72)}">Self review round 2: No issues found.</span></div>`;
 	return r.svg(860, 168, label, `<div class="rp-stack">${layers}</div>${chips}`, 'rp-window');
 }
