@@ -478,10 +478,17 @@ img {
 .rp-chip.big { font-size: 12px; padding: 3px 9px; border-radius: 5px; }
 .rp-chip.accent { color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
 .rp-chip.yellow { color: var(--yellow); background: color-mix(in srgb, var(--yellow) 14%, transparent); }
-.rp-panelbar { display: flex; justify-content: center; gap: 18px; padding: 10px; color: var(--dim); }
-.rp-panelbar span { position: relative; padding: 4px 7px; border-radius: 6px; }
-.rp-panelbar .on { background: var(--raised); color: var(--fg); }
-.rp-panelbar sup { position: absolute; top: -4px; right: -6px; min-width: 14px; height: 14px; border-radius: 7px; background: var(--yellow); color: var(--bg); font-size: 9px; line-height: 14px; text-align: center; font-weight: 700; }
+/* The rail of pinned views at the left edge of the sidebar, and the view's list beside it. */
+.rp-withrail { flex-direction: row !important; }
+.rp-rail { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 10px 0; width: 30px; flex: none; border-right: 1px solid var(--border); color: var(--dim); }
+.rp-rail span { position: relative; padding: 3px 5px; border-radius: 6px; }
+.rp-rail .on { background: var(--raised); color: var(--fg); }
+.rp-rail sup { position: absolute; top: -5px; right: -7px; min-width: 14px; height: 14px; border-radius: 7px; background: var(--yellow); color: var(--bg); font-size: 9px; line-height: 14px; text-align: center; font-weight: 700; }
+.rp-sidebody { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.rp-viewhead { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px 8px; border-top: 2px solid var(--accent); border-bottom: 1px solid var(--border); }
+.rp-viewname { font-size: 12.5px; font-weight: 600; color: var(--fg); }
+.rp-viewrule { font-size: 10.5px; color: var(--faint); }
+.rp-more { color: var(--dim); font-weight: 700; padding: 0 4px; border-radius: 5px; }
 
 .rp-empty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; position: relative; }
 .rp-crew { display: flex; gap: 16px; align-items: flex-end; padding-bottom: 6px; border-bottom: 1.5px solid var(--faint); }

@@ -11,14 +11,14 @@ TRY="${TRY:-$HOME/Library/Caches/Spec Studio/try/marketing}"
 DOMAIN=dev.local.spec-studio
 if [ ! -f "$S/defaults-backup.txt" ]; then
   # Each line: key, type and value, so restore writes the value with the type the app reads.
-  for pair in selectedSpec:string "NSWindow Frame SpecStudioMain:string" sidebarPanel:int; do
+  for pair in selectedSpec:string "NSWindow Frame SpecStudioMain:string" sidebarPanel:int selectedView:string; do
     key=${pair%:*}; type=${pair##*:}
     printf '%s\t%s\t%s\n' "$key" "$type" "$(defaults read "$DOMAIN" "$key" 2>/dev/null)" >> "$S/defaults-backup.txt"
   done
 fi
 [ -f "$S/try.pid" ] && kill "$(cat "$S/try.pid")" 2>/dev/null && sleep 1.5
 if [ "$3" = sessions ]; then NS=; else NS=1; fi
-# Any arguments after the third override more settings for this run, for example -sidebarPanel 1.
+# Any arguments after the third override more settings for this run, for example -selectedView builtin-priority.
 THEME=$1 SUPPORT=$2; if [ $# -ge 3 ]; then shift 3; else set --; fi
 # The terminals read the Ghostty config, not the app theme: give the test copy its own config
 # folder, with its own Ghostty config and a link to every other folder of ~/.config, so gh and

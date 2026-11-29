@@ -1,7 +1,8 @@
 #!/bin/sh
-# shoot-areas <theme> <suffix>: the two stills of areas and collections, from the
-# demo data of ./demo-areas, into shots/: areas-sidebar and areas-folded, each
-# with <suffix> ("" for light, "-dark" for dark). TRY names the test copy's folder.
+# shoot-areas <theme> <suffix>: the video still of a folded area, from the demo
+# data of ./demo-areas, into shots/: areas-folded<suffix> ("" for light, "-dark"
+# for dark). The guide still areas-sidebar comes from SpecStudio --sidebar-shots
+# (see README.md). TRY names the test copy's folder.
 # Example: ./shoot-areas "TokyoNight Day" "" && ./shoot-areas "TokyoNight Storm" -dark
 set -e
 S=$(cd "$(dirname "$0")" && pwd)
@@ -13,14 +14,16 @@ path, name = sys.argv[1], sys.argv[2]
 data = json.load(open(path))
 for area in data['areas']: area['folded'] = area['name'] == name
 json.dump(data, open(path, 'w'), indent=2)" "$SUPPORT/areas.json" "$1"; sleep 2; }
-# -collectionsFolded NO: the stills show the Collections section open, also when it is folded in your own app.
-window() { "$S/launch" "$1" "$SUPPORT" - -sidebarPanel 0 -collectionsFolded NO "$2" "$3" | head -1 | cut -d' ' -f1; }
+# -selectedView builtin-active: the still shows the Active view, also when your own app shows another view.
+window() { "$S/launch" "$1" "$SUPPORT" - -selectedView builtin-active "$2" "$3" | head -1 | cut -d' ' -f1; }
 mkdir -p "$S/shots"
 fold none
 W=$(window "$1" -selectedSpec "/Users/Shared/spec-studio-demo/notes#open-count")
 # The test copy starts no Claude session: hide the empty Claude pane (Hide Claude, ⌃⌘C).
 "$S/press" c control command >/dev/null; sleep 1
-"$S/cap" -x -o -l "$W" "$S/shots/areas-sidebar$2.png"
+# A view keeps an area with a spec that needs you open, and the demo Website
+# area has one (share-link waits at its gate), so this still shows Website open.
+# See README.md: keep the old areas-folded still for the video.
 fold Website
 "$S/cap" -x -o -l "$W" "$S/shots/areas-folded$2.png"
 fold none

@@ -12,13 +12,18 @@ const SPEC = 'open-count';
 /** The crew of the empty window, as in CritterParty.swift. */
 const CREW = ['maple', 'gizmo', 'poppy', 'pickle', 'truffle', 'dumpling', 'waffle'];
 
-/** The bottom bar of the sidebar: Repos, Priority, Shipped. */
-function panelBar(badge = 0): string {
+/** The rail of pinned views at the left edge of the sidebar: Active (selected), Priority with its badge, Shipped, and ＋. */
+function rail(badge = 0): string {
 	return (
-		`<div class="rp-panelbar"><span class="on">${icon.folder}</span>` +
-		`<span>${icon.bolt}${badge ? `<sup>${badge}</sup>` : ''}</span><span>${icon.party}</span></div>`
+		`<div class="rp-rail"><span class="on">${icon.folder}</span>` +
+		`<span>${icon.bolt}${badge ? `<sup>${badge}</sup>` : ''}</span><span>${icon.party}</span><span>${icon.plus}</span></div>`
 	);
 }
+
+/** The head of the sidebar, as in the app: the view's name, its rule as a dim line under it, and "⋯". */
+const viewHead = (moreClass = '') =>
+	`<div class="rp-viewhead"><div><div class="rp-viewname">Active</div><div class="rp-viewrule">Active · all areas</div></div>` +
+	`<span class="rp-more ${moreClass}">⋯</span></div>`;
 
 /** A spec row of the sidebar. */
 function specRow(name: string, mood: Parameters<typeof crit>[1], line: string, selected = true): string {
@@ -40,7 +45,7 @@ function firstOpen(label: string): string {
 	const html =
 		titlebar('Spec Studio') +
 		`<div class="rp-row" style="height:372px">` +
-		`<aside class="rp-sidebar" style="width:190px"><div class="rp-sidehead"><span>REPOS</span>${icon.folderAdd}</div><div style="flex:1"></div>${panelBar()}</aside>` +
+		`<aside class="rp-sidebar rp-withrail" style="width:190px">${rail()}<div class="rp-sidebody">${viewHead()}<div style="flex:1"></div></div></aside>` +
 		`<main class="rp-empty">` +
 		`<div class="rp-crew"><div class="rp-bubble transient ${hello}">Hello?</div>${crew}</div>` +
 		`<div class="rp-empty-title">Nobody's home yet</div>` +
@@ -64,11 +69,12 @@ function repoAdded(label: string): string {
 	const press = r.press(0.12);
 	const html =
 		titlebar('Spec Studio') +
-		`<aside class="rp-sidebar" style="height:302px">` +
-		`<div class="rp-sidehead"><span>REPOS</span><span class="${press}">${icon.folderAdd}</span></div>` +
-		`<div class="rp-repo ${repo}">${icon.chevron}${icon.folder}<span>notes</span><em>${icon.chat}${icon.plus}</em></div>` +
-		`<div class="rp-none ${repo}">No specs yet</div>` +
-		`<div style="flex:1"></div>${panelBar()}</aside>`;
+		`<aside class="rp-sidebar rp-withrail" style="height:302px">${rail()}<div class="rp-sidebody">` +
+		viewHead(press) +
+		// As in the app: a repo with no spec folds into one line of the Active view.
+		`<div class="rp-none ${repo}">No specs match this view.</div>` +
+		`<div class="rp-none ${repo}">+ 1 repo with no open specs</div>` +
+		`<div style="flex:1"></div></div></aside>`;
 	return r.svg(320, 330, label, html, 'rp-window');
 }
 
@@ -157,10 +163,10 @@ function windowParts(label: string): string {
 	const html =
 		titlebar('Spec Studio') +
 		`<div class="rp-row" style="height:452px">` +
-		`<aside class="rp-sidebar rp-part" style="width:240px"><div class="rp-sidehead"><span>REPOS</span>${icon.folderAdd}</div>` +
+		`<aside class="rp-sidebar rp-part rp-withrail" style="width:240px">${rail(1)}<div class="rp-sidebody">${viewHead()}` +
 		`<div class="rp-repo">${icon.chevron}${icon.folder}<span>notes</span><em>${icon.chat}${icon.plus}</em></div>` +
 		specRow(SPEC, 'yours', '<span class="yellow">Check · Over to you</span>') +
-		`<div style="flex:1"></div>${panelBar(1)}${mark(0, 'Sidebar', 'bottom:56px')}</aside>` +
+		`<div style="flex:1"></div></div>${mark(0, 'Sidebar', 'bottom:56px')}</aside>` +
 		`<div class="rp-col" style="flex:1">` +
 		`<div class="rp-part">` +
 		`<div class="rp-header">${icon.sidebar}${crit(SPEC, 'yours', 32)}<span class="rp-spectitle">Count the open notes</span><span class="mono faint">${SPEC}</span>` +
