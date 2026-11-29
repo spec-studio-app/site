@@ -139,13 +139,13 @@ The session answers with `studio message`, and you read the answer with `read_me
 
 ## Messages between sessions
 
-The sessions on your Mac can also talk to each other, with no relay. Each session knows this from its start. A session sends a message when it helps the work: its spec waits for another spec, two specs change the two sides of an API, it has a question for the desk of a repo, or it hands off work.
+The sessions on your Mac can also talk to each other. These messages go directly from one session to the other on the Mac, so they also work with no relay. Each session knows this from its start. A session sends a message when it helps the work: its spec waits for another spec, two specs change the two sides of an API, it has a question for the desk of a repo, or it hands off work.
 
 - `studio sessions` lists the specs and desks with a running session, with the address of each one.
 - `studio send --to <address> "<text>"` sends a message. The address is a slug, `<repo path>#<slug>` for a spec of another repo, `desk`, or `desk:<repo path>`. `--urgent` and `--fyi` are hints; the receiver decides the priority.
 - `studio send --reply-to <id> "<text>"` answers. `--ack` marks a pure acknowledgment, which gets no answer.
 
-The message reaches the other session as "Message from spec <slug> (via Spec Studio, id …)", with the same rules as a message from Claude AI. A chain of replies between two sessions stops after 6 messages, and the session asks you before it sends more. The Activity tab of each spec shows the messages that it sent and got, with the time of the delivery and the answer. Claude AI does not see these messages.
+The message reaches the other session as "Message from spec `<slug>` (via Spec Studio, id …)", or "Message from desk of `<repo>` (via Spec Studio, id …)" from a desk, with the same priority rules as a message from Claude AI. An acknowledgment (`--ack`) gets no answer. A chain of replies between two sessions stops after 6 messages, and the session asks you before it sends more. The Activity tab of each spec shows the messages that it sent and got, with the time of the delivery and the answer. These messages do not go into the inbox of Claude AI, and `read_messages` does not show them. Their text is in the activity of each spec, which the relay syncs, so `read_spec` can show it in the recent events.
 
 ## The Temporal Web UI
 
