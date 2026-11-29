@@ -72,7 +72,7 @@ The ring at the right of the sidebar's bottom bar shows how much of your weekly 
 - The ring is your theme's accent color below 75%, the theme's yellow from 75%, and the theme's red from 90%.
 - Point at the ring to see the percent used, the percent left, the reset time (for example "resets Tue 9:00 AM, in 2 d 4 h") and the time of the last read.
 - Click the ring for the details: the week, the current 5-hour session, and each per-model weekly limit (for example Opus), when Claude gives them.
-- A dim, empty ring has no value. Its tooltip says why: for example, Claude Code is not signed in with a Claude account, or Claude Code uses an API key, which has no weekly budget. A failed read keeps the last value until the weekly reset.
+- A dim, empty ring has no value. Its tooltip says why: for example, Claude Code is not signed in with a Claude account, or Claude Code uses an API key, which has no weekly budget. When a read fails because of the network or the server, the ring keeps the last value, with the time of that read, until the weekly reset. An expired login or a login that cannot read the usage makes the ring dim at once, with the reason.
 
 **Where the data comes from.** Spec Studio asks Anthropic's API for the same numbers that `/usage` shows in Claude Code. For this, it reads the Claude Code login from the keychain, in the same way that Claude Code does. It sends the login only to Anthropic's API, and never stores, changes or logs it. Before the first read, the ring's popover asks you: click **Allow**, or **Not now**. After **Not now**, click the dim ring and choose **Ask again** to see the request again. Spec Studio reads at most every 5 minutes, and soon after a session finishes a turn.
 
