@@ -628,3 +628,91 @@ img {
 .rp-pairrow .rp-spinner { margin-top: 8px; }
 .rp-status b { margin-right: 4px; }
 .rp-status .mono { flex-basis: 100%; padding-left: 14px; }
+
+/*
+ * The app's critters (src/lib/critters/critter.ts). The motion is light: only
+ * transform and opacity move, inside the critter's own box, so the layout
+ * never moves. Each critter starts at its own point (--tc-delay). Nothing
+ * moves with reduced motion, and the motion pauses while the page is hidden.
+ */
+.tc {
+	--tc-pen: rgb(27 28 32 / 0.85);
+	display: block;
+	overflow: visible;
+	flex: none;
+}
+@media (prefers-color-scheme: dark) {
+	.tc {
+		--tc-pen: rgb(243 235 218 / 0.9);
+		/* A soft cream edge, so the ink outline shows on the dark paper. */
+		filter: drop-shadow(0 0 0.6px rgb(243 235 218 / 0.7));
+	}
+}
+.tc-hover,
+.tc-move {
+	transform-box: view-box;
+	transform-origin: 50px 92px;
+}
+.tc-shut {
+	opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.tc-m-hop .tc-move { animation: tc-hop 2.6s cubic-bezier(0.3, 0.7, 0.4, 1) infinite; }
+	.tc-m-bob .tc-move { animation: tc-bob 0.9s ease-in-out infinite; }
+	.tc-m-breathe .tc-move { animation: tc-breathe 3.9s ease-in-out infinite; }
+	.tc-m-party .tc-move { animation: tc-party 1.6s cubic-bezier(0.3, 0.7, 0.4, 1) infinite; }
+	.tc-live .tc-open { animation: tc-open 4.3s steps(1) var(--tc-delay, 0s) infinite; }
+	.tc-live .tc-shut { animation: tc-shut 4.3s steps(1) var(--tc-delay, 0s) infinite; }
+	.tc-live .tc-z { animation: tc-z 2.4s ease-in-out infinite; }
+	.tc-live .tc-z2 { animation-delay: -1.2s; }
+	.tc-live .tc-dot { animation: tc-dot 1.4s ease-in-out infinite; }
+	.tc-live .tc-dot2 { animation-delay: -1.2s; }
+	.tc-live .tc-dot3 { animation-delay: -1s; }
+	.tc-live .tc-bang { animation: tc-bang 2.2s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+	.tc-live .tc-confetti { animation: tc-dot 1.6s ease-in-out infinite; }
+	/* Each critter starts at its own point. */
+	.tc.tc-live .tc-move { animation-delay: var(--tc-delay, 0s); }
+	/* A hop when the pointer moves over a critter, once. */
+	.tc-live:hover .tc-hover { animation: tc-hop-once 0.5s cubic-bezier(0.3, 0.7, 0.4, 1); }
+	/* Paused while the page is hidden (src/routes/+layout.svelte). */
+	html[data-hidden] .tc * {
+		animation-play-state: paused !important;
+	}
+}
+
+@keyframes tc-hop {
+	0%, 70%, 100% { transform: translateY(0) scale(1, 1); }
+	76% { transform: translateY(0) scale(1.06, 0.92); }
+	84% { transform: translateY(-12px) scale(0.96, 1.05); }
+	92% { transform: translateY(0) scale(1.04, 0.95); }
+}
+@keyframes tc-hop-once {
+	0%, 100% { transform: translateY(0) scale(1, 1); }
+	20% { transform: translateY(0) scale(1.08, 0.9); }
+	55% { transform: translateY(-16px) scale(0.95, 1.06); }
+	85% { transform: translateY(0) scale(1.05, 0.94); }
+}
+@keyframes tc-bob {
+	0%, 100% { transform: translateY(-1.4px) rotate(-1deg); }
+	50% { transform: translateY(1.4px) rotate(1deg); }
+}
+@keyframes tc-breathe {
+	0%, 100% { transform: scale(1, 1); }
+	50% { transform: scale(1.025, 0.97); }
+}
+@keyframes tc-party {
+	0%, 100% { transform: translateY(0) rotate(0); }
+	30% { transform: translateY(-8px) rotate(-4deg); }
+	60% { transform: translateY(0) rotate(3deg); }
+}
+/* The eyes shut for 0.13 s of each 4.3 s, as in the app. */
+@keyframes tc-open { 0% { opacity: 1; } 97% { opacity: 0; } }
+@keyframes tc-shut { 0% { opacity: 0; } 97% { opacity: 1; } }
+@keyframes tc-z { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+@keyframes tc-dot { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+@keyframes tc-bang {
+	0%, 60%, 100% { transform: rotate(0) scale(1); }
+	70% { transform: rotate(-12deg) scale(1.12); }
+	80% { transform: rotate(10deg) scale(1.12); }
+}
