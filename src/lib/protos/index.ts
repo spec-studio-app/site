@@ -20,8 +20,10 @@ function rail(badge = 0): string {
 	);
 }
 
-/** The head of the sidebar: the Active view and its rule. */
-const viewHead = (extra = '') => `<div class="rp-sidehead"><span>Active · all areas</span>${extra}</div>`;
+/** The head of the sidebar, as in the app: the view's name, its rule as a dim line under it, and "⋯". */
+const viewHead = (moreClass = '') =>
+	`<div class="rp-viewhead"><div><div class="rp-viewname">Active</div><div class="rp-viewrule">Active · all areas</div></div>` +
+	`<span class="rp-more ${moreClass}">⋯</span></div>`;
 
 /** A spec row of the sidebar. */
 function specRow(name: string, mood: Parameters<typeof crit>[1], line: string, selected = true): string {
@@ -43,7 +45,7 @@ function firstOpen(label: string): string {
 	const html =
 		titlebar('Spec Studio') +
 		`<div class="rp-row" style="height:372px">` +
-		`<aside class="rp-sidebar rp-withrail" style="width:190px">${rail()}<div class="rp-sidebody">${viewHead(icon.folderAdd)}<div style="flex:1"></div></div></aside>` +
+		`<aside class="rp-sidebar rp-withrail" style="width:190px">${rail()}<div class="rp-sidebody">${viewHead()}<div style="flex:1"></div></div></aside>` +
 		`<main class="rp-empty">` +
 		`<div class="rp-crew"><div class="rp-bubble transient ${hello}">Hello?</div>${crew}</div>` +
 		`<div class="rp-empty-title">Nobody's home yet</div>` +
@@ -68,9 +70,10 @@ function repoAdded(label: string): string {
 	const html =
 		titlebar('Spec Studio') +
 		`<aside class="rp-sidebar rp-withrail" style="height:302px">${rail()}<div class="rp-sidebody">` +
-		viewHead(`<span class="${press}">${icon.folderAdd}</span>`) +
-		`<div class="rp-repo ${repo}">${icon.chevron}${icon.folder}<span>notes</span><em>${icon.chat}${icon.plus}</em></div>` +
-		`<div class="rp-none ${repo}">No specs yet</div>` +
+		viewHead(press) +
+		// As in the app: a repo with no spec folds into one line of the Active view.
+		`<div class="rp-none ${repo}">No specs match this view.</div>` +
+		`<div class="rp-none ${repo}">+ 1 repo with no open specs</div>` +
 		`<div style="flex:1"></div></div></aside>`;
 	return r.svg(320, 330, label, html, 'rp-window');
 }

@@ -95,7 +95,7 @@ An **area** is a group of repos, for example all the repos of one client. A repo
 
 - Make an area with **New Area…** in **⋯** at the top of the sidebar, or in the context menu of the list. Rename it, pick its color or delete it from the context menu of its header. When you delete an area, its repos stay in Spec Studio.
 - Drag a repo into an area, between areas, or below the last area to remove it from all areas. Drag an area header to change the order.
-- Click a header to fold the area. Option-click a header to fold all the other areas. A folded area shows how many of its specs need you. The fold of an area with matching specs applies in every view. When you open an area that has no matching spec, it stays open in that view only.
+- Click a header to fold the area. Option-click a header to fold all the other areas. A folded area shows how many of its specs need you. A fold is the area's own, in every view. A view also opens an area that has no matching spec only when you click it, and only in that view; if you had folded that area, the click unfolds it in every view.
 - When you add a repo, Spec Studio can suggest an area: an area with the same GitHub owner, the same parent folder, or shared specs. Click **Add** or **Dismiss**. Spec Studio never moves a repo by itself.
 - A view can show one or more areas only: choose them in the **Areas** row of its rule. A notification names the area of its spec.
 
