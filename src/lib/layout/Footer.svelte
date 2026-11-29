@@ -1,17 +1,12 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { releasesUrl } from '../releases';
-	import type { Snippet } from 'svelte';
-
-	// A mockup can add a critter to the footer.
-	let { extra }: { extra?: Snippet } = $props();
 </script>
 
 <footer class="page" data-testid="footer">
 	<span class="name">Spec Studio</span>
 	<a href={resolve('/guides')}>Guides</a>
 	<a href={releasesUrl}>Releases</a>
-	{#if extra}{@render extra()}{/if}
 </footer>
 
 <style>
