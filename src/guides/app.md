@@ -74,7 +74,7 @@ The ring at the right of the sidebar's bottom bar shows how much of your weekly 
 - Click the ring for the details: the week, the current 5-hour session, and each per-model weekly limit (for example Opus), when Claude gives them.
 - A dim, empty ring has no value. Its tooltip says why: for example, Claude Code is not signed in with a Claude account, or Claude Code uses an API key, which has no weekly budget. A failed read keeps the last value until the weekly reset.
 
-**Where the data comes from.** Spec Studio asks Anthropic's API for the same numbers that `/usage` shows in Claude Code. For this, it reads the Claude Code login from the keychain, in the same way that Claude Code does. It sends the login only to Anthropic's API, and never stores, changes or logs it. Before the first read, the ring's popover asks you: click **Allow**, or **Not now**. Spec Studio reads at most every 5 minutes, and soon after a session finishes a turn.
+**Where the data comes from.** Spec Studio asks Anthropic's API for the same numbers that `/usage` shows in Claude Code. For this, it reads the Claude Code login from the keychain, in the same way that Claude Code does. It sends the login only to Anthropic's API, and never stores, changes or logs it. Before the first read, the ring's popover asks you: click **Allow**, or **Not now**. After **Not now**, click the dim ring and choose **Ask again** to see the request again. Spec Studio reads at most every 5 minutes, and soon after a session finishes a turn.
 
 To hide the ring and stop the reads, turn off **Show the usage ring** in Settings > General.
 
