@@ -1,12 +1,13 @@
 <script lang="ts">
-	import { releases, formatDate } from '../releases';
+	import { resolve } from '$app/paths';
+	import { releases, splitNotes } from '../releases';
+	import ReleaseHead from '../ReleaseHead.svelte';
 
-	// The notes are the whole tag message. The first line goes on the row with
-	// the version and the date, as in the concept; the rest goes below it.
-	function split(notes: string) {
-		const [first, ...rest] = notes.split('\n');
-		return { first, rest: rest.join('\n').trim() };
-	}
+	// The home page lists the newest releases by title only. Each one links to
+	// its place on the changelog page, which has the full notes.
+	const shown = 5;
+	const items = releases.slice(0, shown).map((release) => ({ release, summary: splitNotes(release.notes).first }));
+	const page = resolve('/changelog');
 </script>
 
 <section class="details page">
@@ -25,18 +26,17 @@
 			<p class="empty">No release yet.</p>
 		{:else}
 			<ol>
-				{#each releases as release (release.version)}
-					{@const notes = split(release.notes)}
+				{#each items as { release, summary } (release.version)}
 					<li data-testid="release">
-						<span class="version">{release.version}</span>
-						<span class="dot" aria-hidden="true">·</span>
-						<time datetime={release.date}>{formatDate(release.date)}</time>
-						<span class="dot" aria-hidden="true">·</span>
-						<span class="notes">{notes.first}</span>
-						{#if notes.rest}<span class="more" data-testid="release-more">{notes.rest}</span>{/if}
+						<a class="row" href={`${page}#v${release.version}`}>
+							<ReleaseHead version={release.version} date={release.date} {summary} />
+						</a>
 					</li>
 				{/each}
 			</ol>
+			<p class="all">
+				<a href={page} data-testid="all-releases">All {releases.length} {releases.length === 1 ? 'release' : 'releases'}</a>
+			</p>
 		{/if}
 	</div>
 </section>
@@ -81,28 +81,47 @@
 		list-style: none;
 	}
 
-	/* Inline text, so that a long first line wraps after the dot like a sentence. */
+	.details > div {
+		min-width: 0;
+	}
+
 	ol li {
-		padding-block: calc(0.25 * var(--u));
-		padding-left: 0.2em;
+		border-top: 1px solid var(--rule);
 	}
 
-
-	.version,
-	time {
-		font-variant-numeric: tabular-nums lining-nums;
+	ol li:last-child {
+		border-bottom: 1px solid var(--rule);
 	}
 
-	.dot {
-		margin-inline: 0.3em;
-		color: var(--ink-soft);
-	}
-
-	.more {
+	.row {
 		display: block;
-		margin-top: 0.2em;
-		white-space: pre-line;
-		color: var(--ink-soft);
+		padding-block: calc(1.1 * var(--u));
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.row:hover :global(.notes),
+	.row:focus-visible :global(.notes) {
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+
+	.row:focus-visible {
+		outline: 2px solid var(--rule-strong);
+		outline-offset: 2px;
+	}
+
+	.all {
+		margin-top: calc(1.4 * var(--u));
+		font-size: max(1rem, calc(1.95 * var(--u)));
+	}
+
+	.all a {
+		text-underline-offset: 3px;
+	}
+
+	.all a::after {
+		content: ' →';
 	}
 
 	.empty {

@@ -7,6 +7,7 @@
 <footer class="page" data-testid="footer">
 	<span class="name">Spec Studio</span>
 	<a href={resolve('/guides')}>Guides</a>
+	<a href={resolve('/changelog')}>Changelog</a>
 	<a href={releasesUrl}>Releases</a>
 	<!-- A small critter of the cast sleeps at the end of the row. -->
 	<span class="sleeper" data-testid="footer-critter"><Critter name="footer-sleeper" mood="asleep" size={56} options={{ character: 7, color: 9 }} /></span>

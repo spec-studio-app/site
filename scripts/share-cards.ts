@@ -39,6 +39,12 @@ export const cards: Card[] = [
 		title: 'How to use Spec Studio',
 		summary: 'Get started, the app, the relay and its backends.'
 	},
+	{
+		slug: 'changelog',
+		kicker: 'Changelog',
+		title: 'What is new in Spec Studio',
+		summary: 'Every release, newest first, with its notes.'
+	},
 	...readdirSync(join(root, 'src/guides'))
 		.filter((file) => file.endsWith('.md'))
 		.map((file) => {

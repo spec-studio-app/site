@@ -4,6 +4,7 @@ import { expect, test } from '@playwright/test';
 // R9: every page has a share card, and the tags that link previews read.
 const pages = [
 	['./', 'home'],
+	['./changelog/', 'changelog'],
 	['./guides/', 'guides'],
 	['./guides/get-started/', 'get-started'],
 	['./guides/app/', 'app'],

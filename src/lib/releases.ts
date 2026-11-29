@@ -30,3 +30,12 @@ export function formatDate(iso: string): string {
 		timeZone: 'UTC'
 	});
 }
+
+/**
+ * The notes are the whole tag message. The first line is the release's
+ * summary; the rest is Markdown (paragraphs and "- " lists).
+ */
+export function splitNotes(notes: string): { first: string; rest: string } {
+	const [first, ...rest] = notes.split('\n');
+	return { first: first.trim(), rest: rest.join('\n').trim() };
+}
