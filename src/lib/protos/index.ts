@@ -92,7 +92,7 @@ function newSpec(label: string): string {
 		`<div class="rp-sheet-title">New spec in notes</div>` +
 		`<label>Mode</label>` +
 		`<div class="rp-segmented"><span class="on">Autopilot</span><span>Guided</span><span>Loop</span></div>` +
-		`<p class="rp-help">Claude writes the spec and the plan, builds, opens draft PRs and reviews them. You approve once, at the end.</p>` +
+		`<p class="rp-help">Claude writes the spec and shows you its result and its decisions. After you approve the spec, Claude plans, builds, opens draft PRs and reviews them. You approve again at the end.</p>` +
 		`<label>Title</label>` +
 		`<div class="rp-field"><span class="${title}">Count the open notes</span></div>` +
 		`<p class="rp-help">A few words. They become the spec's title.</p>` +
@@ -120,7 +120,7 @@ function autopilot(label: string): string {
 	const r = new Replica('autopilot', 14);
 	const phases: Array<[number, number, number, string, string, 'working' | 'yours']> = [
 		[0, 0.14, 0, 'Claude is working', 'Writing the spec from your description.', 'working'],
-		[0.14, 0.3, 0, 'Over to you', 'Review the result and answer the decisions.', 'yours'],
+		[0.14, 0.3, 0, 'Waiting for you', 'Review the result and answer the decisions.', 'yours'],
 		[0.3, 0.42, 1, 'Claude is working', 'Planning.', 'working'],
 		[0.42, 0.57, 2, 'Claude is working', 'Building step 2 of 3.', 'working'],
 		[0.57, 0.72, 3, 'Claude is working', 'Self review: round 1 on notes.', 'working'],
