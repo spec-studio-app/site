@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.7.0",
+    "date": "2026-11-29",
+    "notes": "A calm sidebar: views, a rail of pins, and quieter rows.\n\n- Views replace the Repos, Priority and Shipped panels and the Collections section. A view is a named rule over your specs: status (Active, Paused, Shipped, Archived), areas, collections, needs you, mode and stage.\n- Pin views to a slim rail at the left edge of the sidebar. Each pin shows how many of its specs need you. \u2303\u23181 to \u2303\u23189 choose the first nine pins.\n- Edit a view's rule with \u2318E, or make a new view with \uff0b. The editor sits above the list, and the list changes as you click.\n- Manage Views lists every view, with folders, pins, when you last opened it, and \"Unused 30 d+\".\n- Each collection becomes a pinned view the first time this version starts. When you archive a collection, its view moves to an Archived folder.\n- Rows are quieter: one line while Claude is idle, a yellow second line when a spec needs you. Repos with no matching spec fold into one line.\n- Shipped is one list, newest first. The sidebar is resizable: drag its right edge.\n- New commands: studio view list, show, new, edit, pin, unpin and delete, and studio specs --view.",
+    "dmg": "Spec-Studio-0.7.0.dmg"
+  },
+  {
     "version": "0.6.1",
     "date": "2026-11-29",
     "notes": "Correct Priority rows, a usage ring, and the History fix.\n\n- The Priority panel and the sidebar always show the same state as the spec's header. Only the selected spec has the selected look.\n- A small ring in the sidebar shows how much of your weekly Claude budget you used, how much remains, and when it resets.\n- A click on History no longer crashes the app.\n- This release has everything from 0.6.0: one built-in store, with no plugin process.",
