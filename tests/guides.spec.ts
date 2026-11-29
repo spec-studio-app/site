@@ -76,7 +76,7 @@ test('Get started goes from the requirements to a first spec, with a screenshot 
 test('the app guide explains the stages, the modes, the review, the panels and the CLI', async ({ page }) => {
 	await page.goto('./guides/app/');
 	const h2 = await headings(page);
-	for (const name of ['The five stages', 'The three modes', 'The review', 'The shell panel', 'The sidebar panels', 'Settings', 'The studio command']) {
+	for (const name of ['The five stages', 'The three modes', 'The review', 'The shell panel', 'The sidebar: views', 'Settings', 'The studio command']) {
 		expect(h2).toContain(name);
 	}
 	expect(await headings(page, 'h3')).toEqual(expect.arrayContaining(['Autopilot', 'Guided', 'Loop']));
