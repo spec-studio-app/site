@@ -1,6 +1,6 @@
 # The critter poses
 
-`critters/*.webp` were made with the Codex CLI (the `codex-images` skill), from the logo (`static/logo.png`) and a stage picture (`static/stages/build.webp`) as references:
+`critters/*.webp` were made with the Codex CLI (the `codex-images` skill), from the logo (`static/logo.png`) and a stage picture (`static/stages/build.webp`, removed by the site-critters spec; get it with `git show 6254026:static/stages/build.webp`) as references:
 
 ```sh
 sips -s format png ../../../static/stages/build.webp --out /tmp/build-ref.png
