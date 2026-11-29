@@ -2,6 +2,8 @@
 	import { tick } from 'svelte';
 	import { asset, resolve } from '$app/paths';
 	import Sketch from '../Sketch.svelte';
+	import Critter from '../critters/Critter.svelte';
+	import { LOGO } from '../critters/critter';
 	import { latest, installCommand, downloadUrl } from '../releases';
 
 	// The result of the last copy: 'copied', 'failed', or '' after 2 seconds.
@@ -38,14 +40,12 @@
 		<h1>Spec-driven development with Claude Code, in one window.</h1>
 		<div class="aside">
 			<p>Write a spec with Claude. Claude plans it, builds it, reviews it and merges it. You choose where it stops.</p>
-			<Sketch
-				class="peek"
-				light={asset('stages/hero.webp')}
-				dark={asset('stages/hero-dark.webp')}
-				alt=""
-				width={520}
-				height={274}
-			/>
+			<!-- The logo critter leads, with two of the cast at its sides. -->
+			<div class="cast" data-testid="hero-cast">
+				<Critter name="hero-leaf" mood="yours" size={64} options={{ character: 6, color: 8, motion: 'breathe' }} />
+				<Critter name="hero-logo" mood="yours" size={128} options={{ ...LOGO, role: 'logo' }} />
+				<Critter name="hero-drop" mood="yours" size={56} options={{ character: 4, color: 1, motion: 'breathe' }} />
+			</div>
 		</div>
 	</div>
 
@@ -140,9 +140,25 @@
 		line-height: 1.36;
 	}
 
-	.aside :global(.peek) {
-		width: calc(17.5 * var(--u));
-		margin-left: calc(5 * var(--u));
+	/* The three critters stand on a short rule, the logo critter in the middle. */
+	.cast {
+		display: flex;
+		align-items: flex-end;
+		justify-content: center;
+		gap: calc(1.2 * var(--u));
+		width: calc(24 * var(--u));
+		margin-left: calc(3 * var(--u));
+		border-bottom: 1.5px solid var(--rule-strong);
+	}
+
+	.cast :global(.tc) {
+		width: calc(5.6 * var(--u));
+		height: auto;
+		aspect-ratio: 1;
+	}
+
+	.cast :global(.tc[data-critter='logo']) {
+		width: calc(11 * var(--u));
 	}
 
 	.install {
@@ -256,8 +272,18 @@
 			overflow-x: visible;
 		}
 
-		.aside :global(.peek) {
-			display: none;
+		.cast {
+			width: min(320px, 100%);
+			margin: 0;
+			gap: 12px;
+		}
+
+		.cast :global(.tc) {
+			width: 64px;
+		}
+
+		.cast :global(.tc[data-critter='logo']) {
+			width: 120px;
 		}
 
 		.fine {
