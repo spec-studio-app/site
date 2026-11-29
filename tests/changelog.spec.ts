@@ -36,16 +36,37 @@ test('the notes show as paragraphs and a real list, with HTML as text', async ({
 	await release.locator('summary').click();
 	const more = release.getByTestId('release-more');
 	await expect(more).toBeVisible();
-	await expect(more.locator('p').first()).toHaveText('The Merge stage follows in a later release.');
+	// Each plain line is its own paragraph, in order, also right after a list item.
+	await expect(more.locator(':scope > p')).toHaveText([
+		'The Merge stage follows in a later release.',
+		'Built for macOS 26 on Apple silicon.',
+		'Needs relay 0.3.0 or later.'
+	]);
 	const items = more.locator('li');
 	await expect(items).toHaveCount(3);
-	await expect(items.nth(0)).toHaveText('Built for macOS 26 on Apple silicon.');
+	await expect(items.nth(0)).toHaveText('Run a spec through four stages.');
 	for (const text of await items.allTextContents()) expect(text.trimStart().startsWith('- ')).toBe(false);
-	await expect(items.nth(2)).toHaveText('Text such as <b>bold</b> & more shows as text.');
-	await expect(page.getByTestId('changelog').locator('b')).toHaveCount(0);
-	// The paragraph comes before the list.
-	const p = (await more.locator('p').first().boundingBox())!;
-	expect(p.y).toBeLessThan((await items.nth(0).boundingBox())!.y);
+	// HTML after an inline tag such as <kbd> stays text, too.
+	await expect(items.nth(2)).toHaveText('Press <kbd> then <img src=x onerror="window.__notesXss=1"> & more shows as text.');
+	await expect(page.getByTestId('changelog').locator('kbd, img')).toHaveCount(0);
+	expect(await page.evaluate(() => (window as unknown as { __notesXss?: number }).__notesXss)).toBeUndefined();
+	// The paragraphs come before the list, and the last one after it.
+	const ps = more.locator(':scope > p');
+	expect((await ps.nth(1).boundingBox())!.y).toBeLessThan((await items.nth(0).boundingBox())!.y);
+	expect((await ps.nth(2).boundingBox())!.y).toBeGreaterThan((await items.nth(2).boundingBox())!.y);
+	await expect(more.locator('pre')).toContainText('studio project new --area');
+});
+
+// R5: the notes render at build time; the Markdown parser is not in the page's scripts.
+test('the home page loads no Markdown parser', async ({ page }) => {
+	const scripts: Promise<string>[] = [];
+	page.on('response', (response) => {
+		if (response.url().endsWith('.js')) scripts.push(response.text());
+	});
+	await page.goto('./');
+	await page.waitForLoadState('networkidle');
+	expect(scripts.length).toBeGreaterThan(0);
+	for (const body of await Promise.all(scripts)) expect(body).not.toContain('inRawBlock');
 });
 
 // R2.S3: one-line notes give a heading row and the summary, and no control.

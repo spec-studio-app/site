@@ -1,12 +1,20 @@
 <script lang="ts">
-	import { releases, formatDate, splitNotes, renderNotes } from '../releases';
+	import { releases, formatDate, splitNotes } from '../releases';
 
-	// The first line of the notes is the summary under the heading row; the
-	// rest is Markdown, rendered at build time. Only the newest release is open.
-	const items = releases.map((release, index) => {
-		const { first, rest } = splitNotes(release.notes);
-		return { release, first, html: renderNotes(rest), open: index === 0 };
-	});
+	// The HTML of each release's notes after the first line, by version. The
+	// page's server load renders it at build time (src/lib/server/notes.ts).
+	let { notes }: { notes: Record<string, string> } = $props();
+
+	// The first line of the notes is the summary under the heading row. Only
+	// the newest release is open.
+	const items = $derived(
+		releases.map((release, index) => ({
+			release,
+			first: splitNotes(release.notes).first,
+			html: notes[release.version] ?? '',
+			open: index === 0
+		}))
+	);
 </script>
 
 {#snippet head(version: string, date: string, first: string)}
@@ -213,6 +221,18 @@
 
 	.more :global(:last-child) {
 		margin-bottom: 0;
+	}
+
+	/* A code block wraps, so a long command stays in the column. */
+	.more :global(pre) {
+		margin: 0 0 0.6em;
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
+	}
+
+	.more :global(code) {
+		font-family: var(--mono);
+		font-size: 0.88em;
 	}
 
 	.more :global(a) {

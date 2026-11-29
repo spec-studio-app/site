@@ -1,4 +1,3 @@
-import { Marked, type Tokens } from 'marked';
 import data from '$releases';
 
 /** One public release. The release pipeline (scripts/release.sh in the app repo) writes these. */
@@ -39,33 +38,4 @@ export function formatDate(iso: string): string {
 export function splitNotes(notes: string): { first: string; rest: string } {
 	const [first, ...rest] = notes.split('\n');
 	return { first: first.trim(), rest: rest.join('\n').trim() };
-}
-
-function escapeHtml(text: string): string {
-	return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-}
-
-const notesMarked = new Marked({ gfm: true, breaks: false });
-notesMarked.use({
-	renderer: {
-		// HTML in a tag message shows as text, never as markup.
-		html({ text }: Tokens.HTML | Tokens.Tag) {
-			return escapeHtml(text);
-		},
-		// Only web links; anything else shows as its text.
-		link({ href, tokens }: Tokens.Link) {
-			const text = this.parser.parseInline(tokens);
-			if (!/^https?:\/\//.test(href)) return text;
-			return `<a href="${escapeHtml(href)}" rel="noopener">${text}</a>`;
-		},
-		image({ text }: Tokens.Image) {
-			return escapeHtml(text);
-		}
-	}
-});
-
-/** The notes after the first line, as HTML. Built at build time; "" when there is nothing. */
-export function renderNotes(rest: string): string {
-	if (!rest.trim()) return '';
-	return notesMarked.parse(rest, { async: false }) as string;
 }
