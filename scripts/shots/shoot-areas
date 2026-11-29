@@ -21,6 +21,10 @@ fold none
 W=$(window "$1" -selectedSpec "/Users/Shared/spec-studio-demo/notes#open-count")
 # The test copy starts no Claude session: hide the empty Claude pane (Hide Claude, ⌃⌘C).
 "$S/press" c control command >/dev/null; sleep 1
+# An area with a spec that needs you is always open in a view, and the demo
+# Website area has one (share-link waits at its gate). Set it to working for
+# this still, so the area can fold; ./demo-areas puts the demo data back.
+SPEC_STUDIO_SUPPORT="$SUPPORT" "$TRY/Spec Studio.app/Contents/Helpers/studio" --home /Users/Shared/spec-studio-demo/notes-web --spec share-link status working >/dev/null
 fold Website
 "$S/cap" -x -o -l "$W" "$S/shots/areas-folded$2.png"
 fold none

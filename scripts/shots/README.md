@@ -33,7 +33,7 @@ The test copy shares its settings store with the installed app. `launch` saves t
 The stills of areas and collections (`static/shots/` for the guides, `video/stills/` for the video) use their own demo data, never your support folder. Set `TRY` to the folder of the test copy when it is not `try/marketing`, for each script below and for `launch` (`launch` reads the same variable).
 
 1. `./demo-areas` makes the support folder `$TRY/support-areas`: two more demo repos (`/Users/Shared/spec-studio-demo/notes-web` and `notes-sync`, local git repos with demo specs), three areas ("Notes app", "Website" and "Sync"), the demo collections "Shared lists" and "Website launch", and a spec that waits for another spec. Run it again to start from the same data.
-2. `./shoot-areas "TokyoNight Day" ""` and `./shoot-areas "TokyoNight Storm" -dark` take `areas-folded` (the Website area folded, with its badge) into `shots/`. The test copy starts no Claude session, so the script hides the empty Claude pane with Hide Claude (⌃⌘C), through `./press`.
+2. `./shoot-areas "TokyoNight Day" ""` and `./shoot-areas "TokyoNight Storm" -dark` take `areas-folded` (the Website area folded) into `shots/`. An area with a spec that needs you never folds in a view, so the script sets the Website spec that waits at its gate to working first, and a folded area shows no badge. Run `./demo-areas` again afterwards to put the demo data back. The test copy starts no Claude session, so the script hides the empty Claude pane with Hide Claude (⌃⌘C), through `./press`.
 3. `./restore`.
 4. Convert with `cwebp -q 82 -resize 1600 0` to `video/stills/<name>.webp`.
 
