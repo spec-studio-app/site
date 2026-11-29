@@ -38,8 +38,8 @@ Click **Add a Repo…** (in **⋯** at the top of the sidebar), or choose **File
 
 ![The New Spec sheet in Autopilot: the title and the description are typed in, the slug follows the title, and the pointer clicks Create](proto:new-spec)
 
-Spec Studio starts a Claude session for the spec. In Autopilot, Claude writes the spec and the plan, builds the change on a new branch in a worktree, opens a draft pull request, and runs a self review that fixes what it finds. You can read each document in the reader while Claude writes it.
+Spec Studio starts a Claude session for the spec. In Autopilot, Claude writes the spec and shows you its result: a walkthrough with a clickable prototype, a command transcript, or before and after. Spec Studio notifies you, and Claude asks you each open decision, then asks you to approve the spec. After that, Claude writes the plan, builds the change on a new branch in a worktree, opens a draft pull request, and runs a self review that fixes what it finds. You can read each document in the reader while Claude writes it.
 
-![The header of a spec in Autopilot: Spec, Plan and Build get their checks as Claude works, the status says what it does, and the spec stops in Check with Over to you](proto:autopilot)
+![The header of a spec in Autopilot: the spec stops at the Spec gate with Over to you for the result and the decisions, then Plan and Build get their checks as Claude works, and the spec stops in Check with Over to you](proto:autopilot)
 
-When the work is ready, Spec Studio notifies you and Claude asks one question: mark the pull requests ready for review, or ask for changes. You can also type to Claude at any time, for example to change the spec while it builds.
+When the work is ready, Spec Studio notifies you. Claude shows the built feature beside the result of the spec, and asks: mark the pull requests ready for review, or ask for changes. You can also type to Claude at any time, for example to change the spec while it builds.
