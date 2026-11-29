@@ -1,12 +1,15 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { releasesUrl } from '../releases';
+	import Critter from '../critters/Critter.svelte';
 </script>
 
 <footer class="page" data-testid="footer">
 	<span class="name">Spec Studio</span>
 	<a href={resolve('/guides')}>Guides</a>
 	<a href={releasesUrl}>Releases</a>
+	<!-- A small critter of the cast sleeps at the end of the row. -->
+	<span class="sleeper" data-testid="footer-critter"><Critter name="footer-sleeper" mood="asleep" size={56} options={{ character: 7, color: 9 }} /></span>
 </footer>
 
 <style>
@@ -29,6 +32,11 @@
 
 	a {
 		text-decoration: none;
+	}
+
+	.sleeper {
+		margin-left: auto;
+		margin-block: -8px;
 	}
 
 	a:hover {

@@ -22,7 +22,8 @@ for (const scheme of ['light', 'dark'] as const) {
 		test(`every sketch loads its ${scheme} version`, async ({ page }) => {
 			await page.goto('./');
 			const sketches = page.locator('img[data-sketch]');
-			await expect(sketches).toHaveCount(7);
+			// Only the logo is a sketch now; the critters are inline SVG (specs/site-critters).
+			await expect(sketches).toHaveCount(1);
 			for (const img of await sketches.all()) {
 				await img.scrollIntoViewIfNeeded();
 				await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth)).toBeGreaterThan(0);

@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
-// R4.S1
-test('the five stages show in order, each with a text and an illustration', async ({ page }) => {
+// R4.S1, and R2.S1 of specs/site-critters: each stage has a critter in its mood.
+test('the five stages show in order, each with a text and a critter', async ({ page }) => {
 	await page.goto('./');
 	const stages = page.getByTestId('stage');
 	await expect(stages).toHaveCount(5);
@@ -10,10 +10,9 @@ test('the five stages show in order, each with a text and an illustration', asyn
 		const stage = stages.nth(i);
 		await expect(stage.getByRole('heading', { level: 3 })).toHaveText(name);
 		await expect(stage.locator('p')).not.toBeEmpty();
-		const img = stage.getByRole('img');
-		await img.scrollIntoViewIfNeeded();
-		await expect(img).toHaveAttribute('alt', /critter/);
-		await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth)).toBeGreaterThan(0);
+		const critter = stage.locator('svg.tc');
+		await expect(critter).toHaveCount(1);
+		await expect(critter).toHaveAttribute('aria-hidden', 'true');
 	}
 });
 

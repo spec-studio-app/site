@@ -1,47 +1,42 @@
 <script lang="ts">
-	import { asset } from '$app/paths';
-	import Sketch from '../Sketch.svelte';
+	import Critter from '../critters/Critter.svelte';
+	import { LOGO } from '../critters/logo';
+	import type { Mood, Options } from '../critters/critter';
+
+	// Each stage has a critter in the mood of that stage (direction A, the stage cast):
+	// a different cast critter for Spec, Plan, Build and Check, and the logo critter for Merge.
+	type Cast = { mood: Mood; options: Options };
 
 	const stages = [
 		{
 			id: 'spec',
-			light: asset('stages/spec.webp'),
-			dark: asset('stages/spec-dark.webp'),
+			cast: { mood: 'yours', options: { character: 2, color: 4 } } as Cast,
 			name: 'Spec',
-			text: 'Claude asks you questions and writes the spec with you.',
-			alt: 'The critter writes on a sheet of paper.'
+			text: 'Claude asks you questions and writes the spec with you.'
 		},
 		{
 			id: 'plan',
-			light: asset('stages/plan.webp'),
-			dark: asset('stages/plan-dark.webp'),
+			cast: { mood: 'waiting', options: { character: 9, color: 3 } } as Cast,
 			name: 'Plan',
-			text: 'Claude reads the code and plans the change in each repo, and the order to merge them.',
-			alt: 'The critter reads an open map.'
+			text: 'Claude reads the code and plans the change in each repo, and the order to merge them.'
 		},
 		{
 			id: 'build',
-			light: asset('stages/build.webp'),
-			dark: asset('stages/build-dark.webp'),
+			cast: { mood: 'working', options: { character: 1, color: 0, laptop: true } } as Cast,
 			name: 'Build',
-			text: 'Claude builds in its own worktrees and opens draft PRs.',
-			alt: 'The critter types at a laptop.'
+			text: 'Claude builds in its own worktrees and opens draft PRs.'
 		},
 		{
 			id: 'check',
-			light: asset('stages/check.webp'),
-			dark: asset('stages/check-dark.webp'),
+			cast: { mood: 'permission', options: { character: 8, color: 10 } } as Cast,
 			name: 'Check',
-			text: 'New Claude agents review each pull request, and Claude checks each scenario in the spec.',
-			alt: 'The critter holds a clipboard of check marks.'
+			text: 'New Claude agents review each pull request, and Claude checks each scenario in the spec.'
 		},
 		{
 			id: 'merge',
-			light: asset('stages/merge.webp'),
-			dark: asset('stages/merge-dark.webp'),
+			cast: { mood: 'shipped', options: { ...LOGO, role: 'logo' } } as Cast,
 			name: 'Merge',
-			text: 'Claude answers the review comments and merges in order. Then the critter gets a party hat.',
-			alt: 'The critter cheers in a party hat.'
+			text: 'Claude answers the review comments and merges in order. Then the critter gets a party hat.'
 		}
 	];
 </script>
@@ -56,7 +51,7 @@
 					<h3>{stage.name}</h3>
 					<p>{stage.text}</p>
 				</div>
-				<Sketch class="art" light={stage.light} dark={stage.dark} alt={stage.alt} width={600} height={400} loading="lazy" />
+				<div class="art"><Critter name="stage-{stage.id}" mood={stage.cast.mood} size={150} options={stage.cast.options} /></div>
 			</li>
 		{/each}
 	</ol>
@@ -134,10 +129,18 @@
 		max-width: calc(48.5 * var(--u));
 	}
 
-	li :global(.art) {
+	.art {
+		display: flex;
+		justify-content: center;
 		width: calc(19 * var(--u));
-		margin-block: calc(-0.4 * var(--u));
 		justify-self: end;
+	}
+
+	.art :global(.tc) {
+		width: min(150px, calc(11 * var(--u)));
+		min-width: 96px;
+		height: auto;
+		aspect-ratio: 1;
 	}
 
 	@media (max-width: 640px) {
@@ -161,9 +164,15 @@
 			padding: 0;
 		}
 
-		li :global(.art) {
+		.art {
 			grid-area: art;
-			width: 200px;
+			justify-content: flex-start;
+			justify-self: start;
+			width: auto;
+		}
+
+		.art :global(.tc) {
+			width: 120px;
 		}
 	}
 </style>

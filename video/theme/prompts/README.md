@@ -1,9 +1,10 @@
 # The critter poses
 
-`critters/*.webp` were made with the Codex CLI (the `codex-images` skill), from the logo (`static/logo.png`) and a stage picture (`static/stages/build.webp`) as references:
+`critters/*.webp` were made with the Codex CLI (the `codex-images` skill), from the logo (`static/logo.png`) and a stage picture (`static/stages/build.webp`, which the site-critters spec removed; commit `24e884e` on main still has it) as references:
 
 ```sh
-sips -s format png ../../../static/stages/build.webp --out /tmp/build-ref.png
+git show 24e884e:static/stages/build.webp > /tmp/build-ref.webp
+sips -s format png /tmp/build-ref.webp --out /tmp/build-ref.png
 ~/.claude/skills/codex-images/gen.sh /tmp/critters style.txt poses.txt 4 ../../../static/logo.png /tmp/build-ref.png
 python3 -I ~/.claude/skills/codex-images/cutout.py /tmp/critters ../critters 720 webp
 ```
