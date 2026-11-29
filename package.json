@@ -15,7 +15,8 @@
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
 		"test": "playwright test",
-		"share-cards": "tsx scripts/share-cards.ts"
+		"share-cards": "tsx scripts/share-cards.ts",
+		"critters": "tsx scripts/critters.ts"
 	},
 	"devDependencies": {
 		"@fontsource-variable/source-serif-4": "^5.3.1",
