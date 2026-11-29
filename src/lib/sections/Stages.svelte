@@ -166,6 +166,7 @@
 		.art {
 			grid-area: art;
 			justify-content: flex-start;
+			justify-self: start;
 			width: auto;
 		}
 
