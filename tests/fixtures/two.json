@@ -16,5 +16,23 @@
     "date": "2026-11-24",
     "notes": "First public release, with the Spec, Plan, Build and Check stages and a clear approval gate at each one\n\nThe Merge stage follows in a later release.\nBuilt for macOS 26 on Apple silicon.\n\n- Run a spec through four stages.\n- studio project new|list|show|add|remove|status|milestone|wait|update|archive|unarchive\n- Press <kbd> then <img src=x onerror=\"window.__notesXss=1\"> & more shows as text.\nNeeds relay 0.3.0 or later.\n\n```\nstudio project new --area a-very-long-area-name-that-does-not-fit-on-a-phone-screen --project another-long-project-name\n```",
     "dmg": "Spec-Studio-0.1.0.dmg"
+  },
+  {
+    "version": "0.0.3",
+    "date": "2026-11-20",
+    "notes": "A preview for testers",
+    "dmg": "Spec-Studio-0.0.3.dmg"
+  },
+  {
+    "version": "0.0.2",
+    "date": "2026-11-18",
+    "notes": "The second preview",
+    "dmg": "Spec-Studio-0.0.2.dmg"
+  },
+  {
+    "version": "0.0.1",
+    "date": "2026-11-15",
+    "notes": "The first preview",
+    "dmg": "Spec-Studio-0.0.1.dmg"
   }
 ]

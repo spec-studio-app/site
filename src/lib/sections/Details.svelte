@@ -1,29 +1,14 @@
 <script lang="ts">
-	import { releases, formatDate, splitNotes } from '../releases';
+	import { resolve } from '$app/paths';
+	import { releases, splitNotes } from '../releases';
+	import ReleaseHead from '../ReleaseHead.svelte';
 
-	// The HTML of each release's notes after the first line, by version. The
-	// page's server load renders it at build time (src/lib/server/notes.ts).
-	let { notes }: { notes: Record<string, string> } = $props();
-
-	// The first line of the notes is the summary under the heading row. Only
-	// the newest release is open.
-	const items = $derived(
-		releases.map((release, index) => ({
-			release,
-			first: splitNotes(release.notes).first,
-			html: notes[release.version] ?? '',
-			open: index === 0
-		}))
-	);
+	// The home page lists the newest releases by title only. Each one links to
+	// its place on the changelog page, which has the full notes.
+	const shown = 5;
+	const items = releases.slice(0, shown).map((release) => ({ release, summary: splitNotes(release.notes).first }));
+	const page = resolve('/changelog');
 </script>
-
-{#snippet head(version: string, date: string, first: string)}
-	<span class="heading">
-		<span class="version">{version}</span>
-		<time datetime={date}>{formatDate(date)}</time>
-	</span>
-	<span class="notes">{first}</span>
-{/snippet}
 
 <section class="details page">
 	<div class="requirements" data-testid="requirements">
@@ -41,22 +26,17 @@
 			<p class="empty">No release yet.</p>
 		{:else}
 			<ol>
-				{#each items as item (item.release.version)}
+				{#each items as { release, summary } (release.version)}
 					<li data-testid="release">
-						{#if item.html}
-							<details open={item.open}>
-								<summary>
-									{@render head(item.release.version, item.release.date, item.first)}
-									<span class="chevron" aria-hidden="true"></span>
-								</summary>
-								<div class="more" data-testid="release-more">{@html item.html}</div>
-							</details>
-						{:else}
-							<div class="row">{@render head(item.release.version, item.release.date, item.first)}</div>
-						{/if}
+						<a class="row" href={`${page}#v${release.version}`}>
+							<ReleaseHead version={release.version} date={release.date} {summary} />
+						</a>
 					</li>
 				{/each}
 			</ol>
+			<p class="all">
+				<a href={page} data-testid="all-releases">All {releases.length} {releases.length === 1 ? 'release' : 'releases'}</a>
+			</p>
 		{/if}
 	</div>
 </section>
@@ -113,130 +93,35 @@
 		border-bottom: 1px solid var(--rule);
 	}
 
-	summary,
 	.row {
-		position: relative;
 		display: block;
 		padding-block: calc(1.1 * var(--u));
-		padding-right: 2em;
+		color: inherit;
+		text-decoration: none;
 	}
 
-	summary {
-		cursor: pointer;
-		list-style: none;
+	.row:hover :global(.notes),
+	.row:focus-visible :global(.notes) {
+		text-decoration: underline;
+		text-underline-offset: 3px;
 	}
 
-	summary::-webkit-details-marker {
-		display: none;
-	}
-
-	summary:focus-visible {
+	.row:focus-visible {
 		outline: 2px solid var(--rule-strong);
 		outline-offset: 2px;
 	}
 
-	.heading {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: baseline;
-		gap: 0.25em 0.9em;
+	.all {
+		margin-top: calc(1.4 * var(--u));
+		font-size: max(1rem, calc(1.95 * var(--u)));
 	}
 
-	.version {
-		font-family: var(--mono);
-		font-weight: 600;
-		font-size: 0.9em;
+	.all a {
+		text-underline-offset: 3px;
 	}
 
-	time {
-		font-family: var(--mono);
-		font-size: 0.78em;
-		color: var(--ink-soft);
-	}
-
-	.version,
-	time {
-		font-variant-numeric: tabular-nums lining-nums;
-	}
-
-	.notes {
-		display: block;
-		margin-top: 0.25em;
-		overflow-wrap: anywhere;
-	}
-
-	/* A small chevron that turns when the release opens. */
-	.chevron {
-		position: absolute;
-		top: calc(1.1 * var(--u) + 0.45em);
-		right: 0.3em;
-		width: 0.5em;
-		height: 0.5em;
-		border-right: 1.5px solid var(--ink-soft);
-		border-bottom: 1.5px solid var(--ink-soft);
-		transform: rotate(45deg);
-		transition: transform 160ms ease;
-	}
-
-	details[open] .chevron {
-		transform: translateY(0.2em) rotate(-135deg);
-	}
-
-	summary:hover .chevron {
-		border-color: var(--ink);
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.chevron {
-			transition: none;
-		}
-	}
-
-	.more {
-		padding-bottom: calc(1.3 * var(--u));
-		font-size: 0.86em;
-		line-height: 1.45;
-		color: var(--ink-soft);
-		overflow-wrap: anywhere;
-	}
-
-	.more :global(p) {
-		margin: 0 0 0.6em;
-	}
-
-	.more :global(ul) {
-		margin: 0;
-		padding-left: 1.1em;
-		list-style: disc;
-	}
-
-	.more :global(li) {
-		margin-bottom: 0.45em;
-		padding-left: 0.2em;
-	}
-
-	.more :global(li::marker) {
-		color: var(--ink-soft);
-	}
-
-	.more :global(:last-child) {
-		margin-bottom: 0;
-	}
-
-	/* A code block wraps, so a long command stays in the column. */
-	.more :global(pre) {
-		margin: 0 0 0.6em;
-		white-space: pre-wrap;
-		overflow-wrap: anywhere;
-	}
-
-	.more :global(code) {
-		font-family: var(--mono);
-		font-size: 0.88em;
-	}
-
-	.more :global(a) {
-		color: inherit;
+	.all a::after {
+		content: ' →';
 	}
 
 	.empty {

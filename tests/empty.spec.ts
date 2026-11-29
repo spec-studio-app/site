@@ -16,3 +16,10 @@ test('with no release, Get started says Coming soon in place of the install comm
 	await expect(page.getByText('brew install --cask spec-studio-app/tap/spec-studio')).toHaveCount(0);
 	await expect(page.getByTestId('guide').getByText(/Homebrew|\.dmg/)).toHaveCount(0);
 });
+
+// R5.S2: the changelog page before the first release.
+test('with no release, the changelog page says so', async ({ page }) => {
+	await page.goto('./changelog/');
+	await expect(page.getByTestId('changelog')).toContainText('No release yet.');
+	await expect(page.getByTestId('release')).toHaveCount(0);
+});

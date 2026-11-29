@@ -6,8 +6,6 @@
 	import Video from '../lib/Video.svelte';
 	import Share from '../lib/layout/Share.svelte';
 
-	let { data } = $props();
-
 	const description =
 		'Spec Studio is a Mac app for spec-driven development with Claude Code. Write a spec with Claude, then plan, build, review and merge it in one window.';
 </script>
@@ -28,7 +26,7 @@
 		<Video />
 	</section>
 	<Stages />
-	<Details notes={data.notes} />
+	<Details />
 </main>
 
 <Footer />

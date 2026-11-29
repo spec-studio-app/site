@@ -11,6 +11,7 @@
 	</a>
 	<nav aria-label="Site">
 		<a href={resolve('/guides')}>Guides</a>
+		<a href={resolve('/changelog')}>Changelog</a>
 	</nav>
 </header>
 
@@ -35,6 +36,11 @@
 
 	.brand :global(.logo) {
 		width: max(40px, calc(4.4 * var(--u)));
+	}
+
+	nav {
+		display: flex;
+		gap: calc(2.4 * var(--u));
 	}
 
 	nav a {

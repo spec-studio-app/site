@@ -39,3 +39,12 @@ All in `tests/changelog.spec.ts`, run with `npm test` (Playwright, against the b
 - The fixture changes (a second notes line on 0.2.0, a third release 0.1.1). The hero and the other tests read only the newest version and its dmg, so this changes nothing for them; the full suite runs to confirm.
 - `{@html}` with tag text: the `html` renderer escapes every raw HTML token, and the tag messages come from the maintainer's own release pipeline.
 - A `<summary>` with block content: it keeps `display: block` and its own `list-style: none` so Safari shows no default triangle; the webkit project does not run this test, so a manual check in Safari is noted in the summary.
+
+## Change after the first review: titles on the home page, a changelog page
+
+The user found the home section still too long and asked for a list of titles that links to another page.
+
+- The home page's changelog section (`src/lib/sections/Details.svelte`) lists the five newest releases as links (heading row and summary, through the new shared `src/lib/ReleaseHead.svelte`) to `/changelog/#v<version>`, and a link "All N releases". The `<details>` controls go away. Covers R1, R6.
+- A new route `src/routes/changelog/` shows every release with its notes. Its `+page.server.ts` renders the notes with `src/lib/server/notes.ts` at build time, so marked stays out of the browser; the home page's `+page.server.ts` goes away. Covers R1, R2, R4, R5, R7.
+- The footer (`src/lib/layout/Footer.svelte`) and the top bar (`src/lib/layout/TopBar.svelte`) link to the page. `scripts/share-cards.ts` gets a `changelog` card (`static/share/changelog.png`). Covers R7.
+- Tests: `tests/changelog.spec.ts` covers both pages; `tests/fixtures/two.json` gets three older one-line releases (six in all); `tests/links.spec.ts`, `tests/share.spec.ts` and `tests/empty.spec.ts` add the changelog page. Covers R6.S1, R6.S2, R6.S3, R7.S1, R7.S2, and R1, R2, R4, R5 on the new page.
