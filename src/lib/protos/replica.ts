@@ -14,7 +14,7 @@
  * shows its end. `transient` marks what only shows for a while: reduced
  * motion hides it.
  */
-import { critter, type Mood } from './critter';
+import { critter, type Mood } from '../critters/critter';
 
 export const esc = (text: string) =>
 	text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -93,9 +93,9 @@ export class Replica {
 	}
 }
 
-/** A spec's creature, with the paper look of the app. */
+/** A spec's critter, as the app draws it (src/lib/critters/critter.ts): the name picks it. */
 export function crit(name: string, mood: Mood, size: number, animated = true): string {
-	return critter(name, mood, size, animated);
+	return critter(name, mood, size, { animated });
 }
 
 /** The three traffic lights and the title of a window. */

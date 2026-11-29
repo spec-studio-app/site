@@ -5,7 +5,7 @@ import { Replica, crit, esc, icon, stages, tick, titlebar, todo } from './replic
  * `![<label>](proto:<name>)`: the label is what a screen reader says.
  * Each draws one part of the Spec Studio window as version 0.1 shows it,
  * with the demo repo `notes` and its spec `open-count`. The creatures are
- * the specs' own (critter.ts), so they look as they do in the app.
+ * the specs' own (src/lib/critters/critter.ts), so they look as they do in the app.
  */
 
 const SPEC = 'open-count';
