@@ -1,6 +1,6 @@
 # Screenshots and clips of the app
 
-These scripts make the screen clips and stills of the video (`video/clips/`, `video/stills/`) from a test copy of Spec Studio with the demo repo `spec-studio-app/notes-demo` (cloned to `/Users/Shared/spec-studio-demo/notes`, so no home folder name shows). Most figures of the guides are live SVG prototypes (`src/lib/protos/`). The only guide stills are the stills of areas and collections (`static/shots/`, see "Areas and collections" below).
+These scripts make the screen clips and stills of the video (`video/clips/`, `video/stills/`) from a test copy of Spec Studio with the demo repo `spec-studio-app/notes-demo` (cloned to `/Users/Shared/spec-studio-demo/notes`, so no home folder name shows). Most figures of the guides are live SVG prototypes (`src/lib/protos/`). The only guide still is the sidebar still (`static/shots/`, see "Areas and collections" below).
 
 1. Build the test copy from the app repo: `OUT="$HOME/Library/Caches/Spec Studio/try/marketing" ./scripts/bundle.sh`.
 2. Make its support folder with only the demo repo: `support/repos.json` with `[{"path": "/Users/Shared/spec-studio-demo/notes"}]`.
@@ -33,8 +33,10 @@ The test copy shares its settings store with the installed app. `launch` saves t
 The stills of areas and collections (`static/shots/` for the guides, `video/stills/` for the video) use their own demo data, never your support folder. Set `TRY` to the folder of the test copy when it is not `try/marketing`, for each script below and for `launch` (`launch` reads the same variable).
 
 1. `./demo-areas` makes the support folder `$TRY/support-areas`: two more demo repos (`/Users/Shared/spec-studio-demo/notes-web` and `notes-sync`, local git repos with demo specs), three areas ("Notes app", "Website" and "Sync"), the demo collections "Shared lists" and "Website launch", and a spec that waits for another spec. Run it again to start from the same data.
-2. `./shoot-areas "TokyoNight Day" ""` and `./shoot-areas "TokyoNight Storm" -dark` take `areas-sidebar` (the Collections section and the three areas) and `areas-folded` (the Website area folded, with its badge) into `shots/`. The test copy starts no Claude session, so the script hides the empty Claude pane with Hide Claude (⌃⌘C), through `./press`.
+2. `./shoot-areas "TokyoNight Day" ""` and `./shoot-areas "TokyoNight Storm" -dark` take `areas-folded` (the Website area folded, with its badge) into `shots/`. The test copy starts no Claude session, so the script hides the empty Claude pane with Hide Claude (⌃⌘C), through `./press`.
 3. `./restore`.
-4. Convert with `cwebp -q 82`. The guide still `areas-sidebar` is the sidebar only, so its text stays readable on a phone: `-crop 0 0 520 1220`, light and dark, to `static/shots/areas-sidebar.webp` and `areas-sidebar-dark.webp`. The dark stills get `-resize 1600 0`, to `video/stills/<name>.webp`.
+4. Convert with `cwebp -q 82 -resize 1600 0` to `video/stills/<name>.webp`.
+
+The guide still `areas-sidebar` (the sidebar with the rail and the Active view) comes from the app itself, from a fixture with no real repo: in the app repo, run `SPEC_STUDIO_NO_SESSIONS=1 SPEC_STUDIO_SUPPORT=<empty folder> .build/debug/SpecStudio --sidebar-shots <folder> "TokyoNight Storm" "TokyoNight Day"`. It writes the sidebar of each view at 680 × 1400 (2× scale). Convert `sidebar-light-active.png` and `sidebar-dark-active.png` with `cwebp -q 90` to `static/shots/areas-sidebar.webp` and `areas-sidebar-dark.webp`.
 
 The `project-view` still (`video/stills/project-view.webp`) is from the time of projects. Only the video uses it now, until the video gets new narration.

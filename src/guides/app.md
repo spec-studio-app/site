@@ -61,9 +61,9 @@ Each spec has a shell beside its Claude session, in the spec's worktree. Use it 
 
 ## The sidebar: views
 
-A **view** is a named rule over your specs. The sidebar shows one view at a time. Its header shows the view's name, and its rule as one dim line under it, for example "Paused · vendgogh".
+A **view** is a named rule over your specs. The sidebar shows one view at a time. Its header shows the view's name, and its rule as one dim line under it, for example "Paused · Website".
 
-- **The rule.** Each view chooses values in four rows: **Status** (Active, Paused, Shipped, Archived), **Areas**, **Collections**, and **More** (needs you, the mode and the stage). A spec matches when it matches any value inside a row, and every row that has a choice. For example, "Shipped or Paused" and "vendgogh" shows the shipped and the paused specs of the vendgogh area.
+- **The rule.** Each view chooses values in four rows: **Status** (Active, Paused, Shipped, Archived), **Areas**, **Collections**, and **More** (needs you, the mode and the stage). A spec matches when it matches any value inside a row, and every row that has a choice. For example, "Shipped or Paused" and "Website" shows the shipped and the paused specs of the Website area. In **More**, needs you, the modes and the stages are three separate choices: "Needs you" and "Build" shows only the specs that need you and are in Build.
 - **The status of a spec.** A merged spec is Shipped. A spec of an archived repo is Archived. A paused spec is Paused. All the other specs are Active.
 - **Built-in views.** **Active** (the default) shows the active specs of all areas. **Priority** shows the active specs that need you first, as the Priority panel did. **Shipped** shows the merged specs, newest first. You can move and unpin a built-in view, but you cannot delete it.
 - **The rail.** The pinned views are a slim rail at the left edge of the sidebar: the built-in views, a line, your views, then **＋**. Each button has a badge with the number of its specs that need you. The Priority badge is yellow. ⌃⌘1 to ⌃⌘9 choose the first nine pins. The rail scrolls when it holds more views than fit.
@@ -95,7 +95,7 @@ An **area** is a group of repos, for example all the repos of one client. A repo
 
 - Make an area with **New Area…** in **⋯** at the top of the sidebar, or in the context menu of the list. Rename it, pick its color or delete it from the context menu of its header. When you delete an area, its repos stay in Spec Studio.
 - Drag a repo into an area, between areas, or below the last area to remove it from all areas. Drag an area header to change the order.
-- Click a header to fold the area. Option-click a header to fold all the other areas. A folded area shows how many of its specs need you. Your folds stay in each view.
+- Click a header to fold the area. Option-click a header to fold all the other areas. A folded area shows how many of its specs need you. The fold of an area with matching specs applies in every view. When you open an area that has no matching spec, it stays open in that view only.
 - When you add a repo, Spec Studio can suggest an area: an area with the same GitHub owner, the same parent folder, or shared specs. Click **Add** or **Dismiss**. Spec Studio never moves a repo by itself.
 - A view can show one or more areas only: choose them in the **Areas** row of its rule. A notification names the area of its spec.
 
@@ -149,7 +149,7 @@ Archive a repo that you do not use now. Archive never deletes a file.
 ### Archive a collection
 
 - Choose **Archive** in the context menu of the collection. A collection whose open specs are all paused, or all shipped, archives at once. Else Spec Studio asks you to pause the open specs first, or to cancel.
-- An archived collection is read-only until you choose **Unarchive**. Its specs keep their chips. The view of a collection that was archived before views came starts unpinned: pin it in Manage Views.
+- An archived collection is read-only until you choose **Unarchive**. Its specs keep their chips. Its view leaves the rail and moves to the **Archived** folder of Manage Views. **Unarchive** pins the view again.
 - In a terminal, run `studio collection archive <name>` (add `--pause-specs` to pause the open specs) or `studio collection unarchive <name>`. `studio collection list --archived` lists the archived collections.
 
 ## Settings
