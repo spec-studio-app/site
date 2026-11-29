@@ -3,6 +3,10 @@
 	import { asset, resolve } from '$app/paths';
 	import Sketch from '../Sketch.svelte';
 	import { latest, installCommand, downloadUrl } from '../releases';
+	import type { Snippet } from 'svelte';
+
+	// A mockup can put its own art beside the intro, and more under the install line.
+	let { peek, below }: { peek?: Snippet; below?: Snippet } = $props();
 
 	// The result of the last copy: 'copied', 'failed', or '' after 2 seconds.
 	let result = $state<'' | 'copied' | 'failed'>('');
@@ -38,14 +42,14 @@
 		<h1>Spec-driven development with Claude Code, in one window.</h1>
 		<div class="aside">
 			<p>Write a spec with Claude. Claude plans it, builds it, reviews it and merges it. You choose where it stops.</p>
-			<Sketch
+			{#if peek}{@render peek()}{:else}<Sketch
 				class="peek"
 				light={asset('stages/hero.webp')}
 				dark={asset('stages/hero-dark.webp')}
 				alt=""
 				width={520}
 				height={274}
-			/>
+			/>{/if}
 		</div>
 	</div>
 
@@ -76,6 +80,7 @@
 		<p class="soon" data-testid="coming-soon">Coming soon</p>
 	{/if}
 	<p class="fine">Free. macOS 26 or later. Apple silicon.</p>
+	{#if below}{@render below()}{/if}
 </header>
 
 <style>

@@ -1,6 +1,10 @@
 <script lang="ts">
 	import { asset } from '$app/paths';
 	import Sketch from '../Sketch.svelte';
+	import type { Snippet } from 'svelte';
+
+	// A mockup can draw its own art for each stage.
+	let { art }: { art?: Snippet<[string, number]> } = $props();
 
 	const stages = [
 		{
@@ -56,7 +60,7 @@
 					<h3>{stage.name}</h3>
 					<p>{stage.text}</p>
 				</div>
-				<Sketch class="art" light={stage.light} dark={stage.dark} alt={stage.alt} width={600} height={400} loading="lazy" />
+				{#if art}{@render art(stage.id, i)}{:else}<Sketch class="art" light={stage.light} dark={stage.dark} alt={stage.alt} width={600} height={400} loading="lazy" />{/if}
 			</li>
 		{/each}
 	</ol>
