@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.6.1",
+    "date": "2026-11-29",
+    "notes": "Correct Priority rows, a usage ring, and the History fix.\n\n- The Priority panel and the sidebar always show the same state as the spec's header. Only the selected spec has the selected look.\n- A small ring in the sidebar shows how much of your weekly Claude budget you used, how much remains, and when it resets.\n- A click on History no longer crashes the app.\n- This release has everything from 0.6.0: one built-in store, with no plugin process.",
+    "dmg": "Spec-Studio-0.6.1.dmg"
+  },
+  {
     "version": "0.5.2",
     "date": "2026-11-29",
     "notes": "A click on History no longer crashes the app.\n\n- The history scrubber's replay terminal works again. In 0.5.0 and 0.5.1, a click on History crashed the app.",
