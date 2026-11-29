@@ -64,10 +64,10 @@ No text of the changelog, on the home page or on the changelog page, runs out of
 The home page and the changelog page read their data at build time and make no request to the GitHub API. The Markdown parser does not load in the browser. Both show "No release yet." when there is no release.
 
 #### R5.S1 No GitHub API call
-- Given requests to api.github.com fail
-- When a reader opens the home page
-- Then the changelog shows all releases
-- And the page makes no request to api.github.com
+- Given the site with six releases, and requests to api.github.com fail
+- When a reader opens the home page or the changelog page
+- Then the home page shows its five newest releases, and the changelog page shows all six
+- And neither page makes a request to api.github.com
 
 #### R5.S2 No release yet
 - Given the site with no release

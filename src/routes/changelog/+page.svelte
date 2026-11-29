@@ -33,7 +33,7 @@
 				{@const html = data.notes[release.version] ?? ''}
 				<li id={`v${release.version}`} data-testid="release">
 					<div class="head">
-						<ReleaseHead version={release.version} date={release.date} summary={splitNotes(release.notes).first} />
+						<ReleaseHead tag="h2" version={release.version} date={release.date} summary={splitNotes(release.notes).first} />
 					</div>
 					{#if html}<div class="more" data-testid="release-more">{@html html}</div>{/if}
 				</li>

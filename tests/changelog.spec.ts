@@ -69,6 +69,8 @@ test('the changelog page shows every release with its heading row', async ({ pag
 	}
 	await expect(releases.nth(0).getByTestId('release-more')).toBeVisible();
 	await expect(releases.nth(2).getByTestId('release-more')).toBeVisible();
+	// Each release row is a heading, so a screen reader can move from release to release.
+	await expect(page.getByRole('heading', { level: 2 })).toHaveText(all.map(([v, d]) => new RegExp(`^${v.replace(/\./g, '\\.')}\\s*${d}$`)));
 });
 
 // R7.S2: the footer links to the changelog page.
@@ -133,7 +135,7 @@ for (const path of ['./', './changelog/']) {
 }
 
 // R5.S1: no GitHub API call, and the Markdown parser is not in the pages' scripts.
-for (const path of ['./', './changelog/']) {
+for (const [path, count] of [['./', 5], ['./changelog/', 6]] as const) {
 	test(`${path} needs no GitHub API call and loads no Markdown parser`, async ({ page }) => {
 		const apiCalls: string[] = [];
 		const scripts: Promise<string>[] = [];
@@ -146,7 +148,7 @@ for (const path of ['./', './changelog/']) {
 		await page.route('https://api.github.com/**', (route) => route.abort());
 		await page.goto(path);
 		await page.waitForLoadState('networkidle');
-		await expect(page.getByTestId('release').first()).toBeVisible();
+		await expect(page.getByTestId('changelog').getByTestId('release')).toHaveCount(count);
 		expect(apiCalls).toEqual([]);
 		expect(scripts.length).toBeGreaterThan(0);
 		for (const body of await Promise.all(scripts)) expect(body).not.toContain('inRawBlock');

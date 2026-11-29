@@ -3,14 +3,20 @@
 
 	// The heading row of a release (the version, then the date) and its
 	// summary, the first line of the notes. The home page and the changelog
-	// page both use it.
-	let { version, date, summary }: { version: string; date: string; summary: string } = $props();
+	// page both use it. On the changelog page the row is a heading (`tag`), so
+	// a screen reader can move from release to release.
+	let {
+		version,
+		date,
+		summary,
+		tag = 'span'
+	}: { version: string; date: string; summary: string; tag?: 'span' | 'h2' | 'h3' } = $props();
 </script>
 
-<span class="heading">
+<svelte:element this={tag} class="heading">
 	<span class="version">{version}</span>
 	<time datetime={date}>{formatDate(date)}</time>
-</span>
+</svelte:element>
 <span class="notes">{summary}</span>
 
 <style>
@@ -19,6 +25,12 @@
 		flex-wrap: wrap;
 		align-items: baseline;
 		gap: 0.25em 0.9em;
+		/* As a heading, it keeps the look of the row. */
+		margin: 0;
+		font-size: inherit;
+		font-weight: 400;
+		letter-spacing: normal;
+		line-height: inherit;
 	}
 
 	.version {
