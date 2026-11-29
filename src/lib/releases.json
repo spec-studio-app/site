@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.5.2",
+    "date": "2026-11-29",
+    "notes": "A click on History no longer crashes the app.\n\n- The history scrubber's replay terminal works again. In 0.5.0 and 0.5.1, a click on History crashed the app.",
+    "dmg": "Spec-Studio-0.5.2.dmg"
+  },
+  {
     "version": "0.6.0",
     "date": "2026-11-28",
     "notes": "One built-in store, no plugin process.\n\n- Spec Studio keeps its state in a store inside the app and the studio CLI. No backend plugin process starts, so the app cannot freeze or lose its connection while it waits for one.\n- The data folder stays the same (~/Library/Application Support/Spec Studio/backend/json). No migration. An older build can still open the folder.\n- A change from a Claude session shows in the app within one second, and the store uses almost no CPU when nothing changes.\n- A damaged file affects only its own data. The app names the file, and the other specs keep working.\n- A click on History no longer crashes the app.\n- Session recording and the history scrubber stay. Recordings that were queued before the update still upload.\n- Settings > Backend now shows only the recording settings and the data folder, with Reveal in Finder.\n- Temporal and the other backend plugins are removed. If you used Temporal, the app tells you one time, and your Temporal data stays in Temporal.",
