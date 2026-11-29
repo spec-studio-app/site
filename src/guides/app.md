@@ -21,7 +21,7 @@ Hide or show each part from the **View** menu: the spec list (⌃⌘S), the read
 
 Each spec goes through five stages, in order. Each stage ends at a gate.
 
-1. **Spec.** Claude writes `spec.md`: a summary, the scope, and requirements with Given/When/Then scenarios. It also shows **the result**: the finished feature in use, as a walkthrough with a clickable prototype that opens in the browser, a command transcript, or before and after. Each choice that you will see goes into **Decisions**, and Claude asks you each open decision before the gate. At the gate you approve what the change does.
+1. **Spec.** Claude writes `spec.md`: a summary, the scope, and requirements with Given/When/Then scenarios. It also shows the result: the finished feature in use, as a walkthrough with a clickable prototype that opens in the browser, a command transcript, or before and after. Each choice that you will see goes into the Decisions section, and Claude asks you each open decision before the gate. At the gate you approve what the change does.
 2. **Plan.** Claude studies the code and writes `plan.md`: the approach, the repos that change and their merge order, the steps and the test for each scenario. At the gate you approve how it is built.
 3. **Build.** Claude builds each step in a worktree on the branch `spec/<slug>`, commits, pushes and opens a draft pull request in each repo. At the gate you approve the build for review.
 4. **Check.** Claude runs the self review on each pull request, proves each scenario, and shows the built feature beside the result of the spec. At the gate you approve the result, and the pull requests become ready for review.
