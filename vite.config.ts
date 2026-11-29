@@ -22,7 +22,7 @@ export default defineConfig({
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
 			// GitHub Pages serves the site at /site/.
-			paths: { base: '/site' },
+			paths: { base: '/site', relative: false },
 			adapter: adapter({ pages: out, assets: out, strict: true })
 		})
 	]
