@@ -115,12 +115,15 @@ function newSpec(label: string): string {
 	return r.svg(540, 540, label, html, 'rp-backdrop');
 }
 
+/** The hourglass of a turn that waits for the user (the app's "Waiting for you"). */
+const hourglass = `<svg class="rp-icon" width="12" height="15" viewBox="0 0 12 15"><path d="M1.5 1h9M1.5 14h9M2.5 1c0 4 7 4.5 7 6.5S2.5 10 2.5 14M9.5 1c0 4-7 4.5-7 6.5s7 2.5 7 6.5" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>`;
+
 /** The header of a spec in Autopilot: your turn at the Spec gate, then the stages fill in while Claude works, then your turn again. */
 function autopilot(label: string): string {
 	const r = new Replica('autopilot', 14);
-	const phases: Array<[number, number, number, string, string, 'working' | 'yours']> = [
+	const phases: Array<[number, number, number, string, string, 'working' | 'waiting' | 'yours']> = [
 		[0, 0.14, 0, 'Claude is working', 'Writing the spec from your description.', 'working'],
-		[0.14, 0.3, 0, 'Waiting for you', 'Review the result and answer the decisions.', 'yours'],
+		[0.14, 0.3, 0, 'Waiting for you', 'Review the result and answer the decisions.', 'waiting'],
 		[0.3, 0.42, 1, 'Claude is working', 'Planning.', 'working'],
 		[0.42, 0.57, 2, 'Claude is working', 'Building step 2 of 3.', 'working'],
 		[0.57, 0.72, 3, 'Claude is working', 'Self review: round 1 on notes.', 'working'],
@@ -133,8 +136,8 @@ function autopilot(label: string): string {
 				`<div class="rp-layer ${r.at(from, to)}${last ? '' : ' transient'}">` +
 				`<div class="rp-header">${icon.sidebar}${crit(SPEC, mood, 34)}<span class="rp-spectitle">Count the open notes</span>` +
 				`<span class="mono faint">${SPEC}</span><span class="rp-chip">Autopilot</span><span style="flex:1"></span>${stages(stage)}</div>` +
-				`<div class="rp-banner">${mood === 'yours' ? `<span class="yellow">${icon.person}</span>` : `<span class="rp-spinner"></span>`}` +
-				`<div><div class="rp-banner-head ${mood === 'yours' ? 'yellow' : 'accent'}">${head}</div><div class="rp-banner-note">${note}</div></div></div>` +
+				`<div class="rp-banner">${mood === 'yours' ? `<span class="yellow">${icon.person}</span>` : mood === 'waiting' ? `<span class="yellow">${hourglass}</span>` : `<span class="rp-spinner"></span>`}` +
+				`<div><div class="rp-banner-head ${mood === 'working' ? 'accent' : 'yellow'}">${head}</div><div class="rp-banner-note">${note}</div></div></div>` +
 				`</div>`
 			);
 		})
