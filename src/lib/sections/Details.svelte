@@ -1,13 +1,21 @@
 <script lang="ts">
-	import { releases, formatDate } from '../releases';
+	import { releases, formatDate, splitNotes, renderNotes } from '../releases';
 
-	// The notes are the whole tag message. The first line goes on the row with
-	// the version and the date, as in the concept; the rest goes below it.
-	function split(notes: string) {
-		const [first, ...rest] = notes.split('\n');
-		return { first, rest: rest.join('\n').trim() };
-	}
+	// The first line of the notes is the summary under the heading row; the
+	// rest is Markdown, rendered at build time. Only the newest release is open.
+	const items = releases.map((release, index) => {
+		const { first, rest } = splitNotes(release.notes);
+		return { release, first, html: renderNotes(rest), open: index === 0 };
+	});
 </script>
+
+{#snippet head(version: string, date: string, first: string)}
+	<span class="heading">
+		<span class="version">{version}</span>
+		<time datetime={date}>{formatDate(date)}</time>
+	</span>
+	<span class="notes">{first}</span>
+{/snippet}
 
 <section class="details page">
 	<div class="requirements" data-testid="requirements">
@@ -25,15 +33,19 @@
 			<p class="empty">No release yet.</p>
 		{:else}
 			<ol>
-				{#each releases as release (release.version)}
-					{@const notes = split(release.notes)}
+				{#each items as item (item.release.version)}
 					<li data-testid="release">
-						<span class="version">{release.version}</span>
-						<span class="dot" aria-hidden="true">·</span>
-						<time datetime={release.date}>{formatDate(release.date)}</time>
-						<span class="dot" aria-hidden="true">·</span>
-						<span class="notes">{notes.first}</span>
-						{#if notes.rest}<span class="more" data-testid="release-more">{notes.rest}</span>{/if}
+						{#if item.html}
+							<details open={item.open}>
+								<summary>
+									{@render head(item.release.version, item.release.date, item.first)}
+									<span class="chevron" aria-hidden="true"></span>
+								</summary>
+								<div class="more" data-testid="release-more">{@html item.html}</div>
+							</details>
+						{:else}
+							<div class="row">{@render head(item.release.version, item.release.date, item.first)}</div>
+						{/if}
 					</li>
 				{/each}
 			</ol>
@@ -81,28 +93,130 @@
 		list-style: none;
 	}
 
-	/* Inline text, so that a long first line wraps after the dot like a sentence. */
-	ol li {
-		padding-block: calc(0.25 * var(--u));
-		padding-left: 0.2em;
+	.details > div {
+		min-width: 0;
 	}
 
+	ol li {
+		border-top: 1px solid var(--rule);
+	}
+
+	ol li:last-child {
+		border-bottom: 1px solid var(--rule);
+	}
+
+	summary,
+	.row {
+		position: relative;
+		display: block;
+		padding-block: calc(1.1 * var(--u));
+		padding-right: 2em;
+	}
+
+	summary {
+		cursor: pointer;
+		list-style: none;
+	}
+
+	summary::-webkit-details-marker {
+		display: none;
+	}
+
+	summary:focus-visible {
+		outline: 2px solid var(--rule-strong);
+		outline-offset: 2px;
+	}
+
+	.heading {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0.25em 0.9em;
+	}
+
+	.version {
+		font-family: var(--mono);
+		font-weight: 600;
+		font-size: 0.9em;
+	}
+
+	time {
+		font-family: var(--mono);
+		font-size: 0.78em;
+		color: var(--ink-soft);
+	}
 
 	.version,
 	time {
 		font-variant-numeric: tabular-nums lining-nums;
 	}
 
-	.dot {
-		margin-inline: 0.3em;
-		color: var(--ink-soft);
+	.notes {
+		display: block;
+		margin-top: 0.25em;
+		overflow-wrap: anywhere;
+	}
+
+	/* A small chevron that turns when the release opens. */
+	.chevron {
+		position: absolute;
+		top: calc(1.1 * var(--u) + 0.45em);
+		right: 0.3em;
+		width: 0.5em;
+		height: 0.5em;
+		border-right: 1.5px solid var(--ink-soft);
+		border-bottom: 1.5px solid var(--ink-soft);
+		transform: rotate(45deg);
+		transition: transform 160ms ease;
+	}
+
+	details[open] .chevron {
+		transform: translateY(0.2em) rotate(-135deg);
+	}
+
+	summary:hover .chevron {
+		border-color: var(--ink);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.chevron {
+			transition: none;
+		}
 	}
 
 	.more {
-		display: block;
-		margin-top: 0.2em;
-		white-space: pre-line;
+		padding-bottom: calc(1.3 * var(--u));
+		font-size: 0.86em;
+		line-height: 1.45;
 		color: var(--ink-soft);
+		overflow-wrap: anywhere;
+	}
+
+	.more :global(p) {
+		margin: 0 0 0.6em;
+	}
+
+	.more :global(ul) {
+		margin: 0;
+		padding-left: 1.1em;
+		list-style: disc;
+	}
+
+	.more :global(li) {
+		margin-bottom: 0.45em;
+		padding-left: 0.2em;
+	}
+
+	.more :global(li::marker) {
+		color: var(--ink-soft);
+	}
+
+	.more :global(:last-child) {
+		margin-bottom: 0;
+	}
+
+	.more :global(a) {
+		color: inherit;
 	}
 
 	.empty {
