@@ -1,6 +1,7 @@
 <script lang="ts">
 	import Critter from '../critters/Critter.svelte';
-	import { LOGO, type Mood, type Options } from '../critters/critter';
+	import { LOGO } from '../critters/logo';
+	import type { Mood, Options } from '../critters/critter';
 
 	// Each stage has a critter in the mood of that stage (direction A, the stage cast):
 	// a different cast critter for Spec, Plan, Build and Check, and the logo critter for Merge.
@@ -21,7 +22,7 @@
 		},
 		{
 			id: 'build',
-			cast: { mood: 'working', options: { character: 1, color: 0 } } as Cast,
+			cast: { mood: 'working', options: { character: 1, color: 0, laptop: true } } as Cast,
 			name: 'Build',
 			text: 'Claude builds in its own worktrees and opens draft PRs.'
 		},

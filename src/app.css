@@ -671,6 +671,8 @@ img {
 	.tc-live .tc-dot3 { animation-delay: -1s; }
 	.tc-live .tc-bang { animation: tc-bang 2.2s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
 	.tc-live .tc-confetti { animation: tc-dot 1.6s ease-in-out infinite; }
+	/* A lost critter looks to one side, then the other. */
+	.tc-live .tc-look { animation: tc-look 4s ease-in-out infinite; }
 	/* Each critter starts at its own point. */
 	.tc.tc-live .tc-move { animation-delay: var(--tc-delay, 0s); }
 	/* A hop when the pointer moves over a critter, once. */
@@ -711,6 +713,11 @@ img {
 @keyframes tc-shut { 0% { opacity: 0; } 97% { opacity: 1; } }
 @keyframes tc-z { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
 @keyframes tc-dot { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+@keyframes tc-look {
+	0%, 15%, 85%, 100% { transform: translateX(0); }
+	25%, 40% { transform: translateX(calc(-1 * var(--tc-look, 0px))); }
+	60%, 75% { transform: translateX(var(--tc-look, 0px)); }
+}
 @keyframes tc-bang {
 	0%, 60%, 100% { transform: rotate(0) scale(1); }
 	70% { transform: rotate(-12deg) scale(1.12); }

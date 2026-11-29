@@ -11,8 +11,8 @@
 </svelte:head>
 
 <main class="page lost" data-testid="not-found">
-	<!-- A lost critter of the cast looks around. -->
-	<div class="who"><Critter name="lost" mood="waiting" size={160} options={{ character: 9, color: 2, motion: 'breathe' }} /></div>
+	<!-- A lost critter of the cast looks around: its eyes go from side to side. -->
+	<div class="who"><Critter name="lost" mood="waiting" size={160} options={{ character: 9, color: 2, motion: 'breathe', look: true }} /></div>
 	<h1>This page is not here.</h1>
 	<p>The critter looked everywhere. <a href={resolve('/')}>Go to the start</a> or <a href={resolve('/guides')}>read the guides</a>.</p>
 </main>

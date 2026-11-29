@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { existsSync, readFileSync } from 'node:fs';
-import { critterBytes, oldBytes } from '../scripts/critter-weight';
+import { critterBytes, OLD_BYTES } from '../scripts/critter-weight';
 import { pick, traits } from '../src/lib/critters/critter';
 
 // The tests of specs/site-critters. The test server serves the build in test-out/two (scripts/serve-tests.sh).
@@ -28,6 +28,19 @@ test('the logo critter leads the hero, with a cast critter at each side', async 
 	expect(left.width).toBeLessThan(logo.width);
 	expect(right.width).toBeLessThan(logo.width);
 	expect(requests.some((u) => u.includes('stages/hero'))).toBe(false);
+});
+
+// R1.S1: the logo critter keeps the logo's look: a wide body and a blue ball on the antenna.
+test('the logo critter looks like the logo', async ({ page }) => {
+	await page.goto('./');
+	const logo = page.getByTestId('hero-cast').locator('[data-critter=logo]');
+	const fills = await logo.locator('path[fill]').evaluateAll((els) => els.map((e) => e.getAttribute('fill')));
+	// No yellow part (the traced antenna ball is yellow; the logo's is blue).
+	expect(fills.filter((f) => f && /^#f[ef][cdef][0-9a-f]{3}$/i.test(f) && !/^#ff8c9e$/i.test(f))).toEqual([]);
+	// The trace is lower than it is wide, as the logo is: its scale in height is 0.8 of its scale in width.
+	const fit = (await logo.locator('.tc-move > g').first().getAttribute('transform'))!;
+	const [, sx, sy] = fit.match(/scale\(([\d.]+) ([\d.]+)\)/)!.map(Number);
+	expect(sy / sx).toBeCloseTo(0.8, 2);
 });
 
 // R1.S2
@@ -65,6 +78,20 @@ test('each stage has its critter, in the mood of that stage', async ({ page }) =
 	await expect(stages.nth(3).locator('.tc-bang')).toHaveCount(1);
 });
 
+// R2.S1: the "!" stays at the top right of the Check critter while it wiggles.
+test('the "!" of the Check critter stays at its top right with motion on', async ({ page }) => {
+	await page.goto('./');
+	const critter = page.getByTestId('stage').nth(3).locator('svg.tc');
+	await critter.scrollIntoViewIfNeeded();
+	const box = (await critter.boundingBox())!;
+	for (let i = 0; i < 4; i++) {
+		const bang = (await critter.locator('.tc-bang').boundingBox())!;
+		expect(bang.x + bang.width / 2).toBeGreaterThan(box.x + box.width * 0.7);
+		expect(bang.y + bang.height / 2).toBeLessThan(box.y + box.height * 0.4);
+		await page.waitForTimeout(500);
+	}
+});
+
 // R2.S2
 test('no page loads the old stage art, and the build has none', async ({ page }) => {
 	const requests: string[] = [];
@@ -73,6 +100,17 @@ test('no page loads the old stage art, and the build has none', async ({ page })
 	await page.getByTestId('footer').scrollIntoViewIfNeeded();
 	expect(requests.filter((u) => u.includes('/stages/'))).toEqual([]);
 	expect(existsSync(`${SITE}/stages`)).toBe(false);
+});
+
+// R1, R2: after a move inside the site, the home page draws its critters in the browser.
+test('the critters show after a move back from a guide', async ({ page }) => {
+	await page.goto('./');
+	await page.getByRole('navigation', { name: 'Site' }).getByRole('link', { name: 'Guides' }).click();
+	await page.waitForURL(/guides/);
+	await page.locator('a.brand').click();
+	await page.waitForURL(/\/site\/$/);
+	await expect(page.getByTestId('hero-cast').locator('svg.tc')).toHaveCount(3);
+	await expect(page.getByTestId('stage').locator('svg.tc')).toHaveCount(5);
 });
 
 // R3.S1: the values come from the app's hashes (CritterTraits, Swift), run for these names.
@@ -135,6 +173,9 @@ test('the guide replicas draw the new critters', async ({ page }) => {
 	await expect(crew.nth(0)).toHaveAttribute('data-character', 'c08-bean-plain');
 	await expect(crew.nth(1)).toHaveAttribute('data-character', 'c09-square-stripes');
 	await expect(page.locator('.proto svg.critter:not(.tc)')).toHaveCount(0);
+	// The app's working critter has no laptop: only the Build stage of the home page draws one.
+	await expect(page.locator('.proto svg.tc-working')).not.toHaveCount(0);
+	await expect(page.locator('.proto .tc-laptop')).toHaveCount(0);
 });
 
 // R5.S1: python's http.server does not serve 404.html for a missing path; GitHub Pages does (a manual check).
@@ -142,6 +183,9 @@ test('the not-found page has a lost critter and the way back', async ({ page }) 
 	await page.goto('./404.html');
 	const lost = page.getByTestId('not-found');
 	await expect(lost.locator('svg.tc')).toHaveAttribute('data-mood', 'waiting');
+	// It looks around: its eyes move from side to side.
+	const looks = await lost.locator('.tc-look').evaluate((el) => el.getAnimations().map((a) => (a as CSSAnimation).animationName));
+	expect(looks).toEqual(['tc-look']);
 	await expect(lost.getByRole('heading', { level: 1 })).toHaveText('This page is not here.');
 	await expect(lost.getByRole('link', { name: 'Go to the start' })).toHaveAttribute('href', '/site/');
 	await expect(lost.getByRole('link', { name: 'read the guides' })).toHaveAttribute('href', '/site/guides');
@@ -267,10 +311,11 @@ test('screen readers do not hear the critters', async ({ page }) => {
 
 // R11.S1
 test('the critter art of the home page is lighter than the old stage art', () => {
-	const now = critterBytes(readFileSync(`${SITE}/index.html`, 'utf8'));
-	const before = oldBytes();
-	expect(now).toBeLessThan(150 * 1024);
-	expect(now).toBeLessThan(before);
+	// The inline SVG and every critter script that the page loads at start.
+	const now = critterBytes(SITE);
+	expect(now.script).toBe(0);
+	expect(now.total).toBeLessThan(150 * 1024);
+	expect(now.total).toBeLessThan(OLD_BYTES);
 });
 
 // R12.S1

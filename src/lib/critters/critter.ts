@@ -23,8 +23,9 @@ export const COLORS: [number, number, number][] = [
 	[0.47, 0.52, 0.84], [0.31, 0.28, 0.97], [0.2, 0.58, 0.95], [0.3, 0.24, 0.86]
 ];
 
-/** The logo critter: the antenna character in the sky blue of the logo. */
-export const LOGO = { character: 1, color: 7 } as const;
+export { LOGO } from './logo';
+/** How much the logo critter's trace is squashed in height, to the proportions of the logo. */
+const LOGO_HEIGHT = 0.8;
 
 const MASK = (1n << 64n) - 1n;
 const mul = (a: bigint, b: bigint) => (a * b) & MASK;
@@ -100,6 +101,12 @@ export type Options = {
 	class?: string;
 	/** A role for tests and styles, as data-critter (for example "logo"). */
 	role?: string;
+	/** Draw the logo critter: the logo's proportions, and the antenna ball in the body colour (LOGO). */
+	logo?: boolean;
+	/** A working critter at its laptop (the Build stage): a little smaller and to the left, the laptop in front. */
+	laptop?: boolean;
+	/** The eyes look from side to side (the lost critter of the 404 page). */
+	look?: boolean;
 };
 
 /** One critter as an SVG string, `size` pixels square. */
@@ -114,20 +121,27 @@ export function critter(name: string, mood: Mood, size = 22, options: Options = 
 
 	// The fit (TracedCritter2Drawing.draw): smaller and lower for a mood with a mark.
 	const marked = mood === 'asleep' || mood === 'permission' || mood === 'waiting' || mood === 'shipped';
-	const box = mood === 'shipped' ? 72 : mood === 'asleep' ? 78 : marked ? 80 : mood === 'working' ? 82 : 92;
-	const [cx, cy] = mood === 'shipped' ? [50, 62] : mood === 'asleep' ? [50, 59] : marked ? [44, 56] : mood === 'working' ? [42, 50] : [50, 50];
+	// The laptop is this site's own: the app's working critter has no mark.
+	const laptopOn = mood === 'working' && !!options.laptop;
+	const box = mood === 'shipped' ? 72 : mood === 'asleep' ? 78 : marked ? 80 : laptopOn ? 82 : 92;
+	const [cx, cy] = mood === 'shipped' ? [50, 62] : mood === 'asleep' ? [50, 59] : marked ? [44, 56] : laptopOn ? [42, 50] : [50, 50];
 	const [bx, by, bw, bh] = c.bounds;
-	const k = Math.min(box / bw, box / bh);
+	// The logo critter's trace is lower; its face keeps round eyes, at the places the squash moves them to.
+	const sy = options.logo ? LOGO_HEIGHT : 1;
+	const k = Math.min(box / bw, box / (bh * sy));
 	const bmx = bx + bw / 2;
 	const bmy = by + bh / 2;
-	const toFrame = (x: number, y: number) => [cx + k * (x - bmx), cy + k * (y - bmy)];
+	const toFrame = (x: number, y: number) => [cx + k * (x - bmx), cy + k * sy * (y - bmy)];
 
 	// The colours.
 	const [th, ts, tb] = COLORS[color % COLORS.length];
 	const dim = mood === 'asleep' ? 0.88 : mood === 'waking' ? 0.94 : 1;
 	const source = hsbOf(c.body);
 	const body = hex(th, ts * dim, tb);
-	const cheek = th > 0.88 || th < 0.03 ? '#ed5c78' : BLUSH;
+	// Critter2.cheekColor: a deeper pink on pink and rose critters; else the blush at 85%.
+	const deep = th > 0.88 || th < 0.03;
+	const cheek = deep ? '#ed5c78' : BLUSH;
+	const cheekOpacity = deep ? '' : ' fill-opacity=".85"';
 
 	let trace = `<path fill="${body}" d="${c.underlay}"/>`;
 	for (const p of c.parts) {
@@ -140,13 +154,23 @@ export function critter(name: string, mood: Mood, size = 22, options: Options = 
 			const own = hsbOf([parseInt(p.fill.slice(1, 3), 16) / 255, parseInt(p.fill.slice(3, 5), 16) / 255, parseInt(p.fill.slice(5, 7), 16) / 255]);
 			fill = hex(th, Math.min(1, (ts * dim * own.s) / Math.max(source.s, 0.01)), Math.min(1, (tb * own.b) / Math.max(source.b, 0.01)));
 			stroke = ` stroke="${fill}" stroke-width="3"`;
-		} else if (p.role === 'cheek') fill = cheek;
+		} else if (p.role === 'cheek') {
+			fill = cheek;
+			stroke = cheekOpacity;
+		} else if (p.role === 'other' && options.logo) fill = body;
 		trace += `<path fill="${fill}"${stroke} d="${p.d}"/>`;
 	}
 
-	const faceSvg = face(c, mood, t, k, small, cheek, animated);
-	const fit = `translate(${n(cx)} ${n(cy)}) scale(${+k.toPrecision(5)}) translate(${n(-bmx)} ${n(-bmy)})`;
-	const carried = mood === 'shipped' ? hat(c, toFrame, small) : mood === 'working' ? laptop() : '';
+	// The face boxes, moved with the squash of the logo critter (their sizes stay).
+	const fy = (r: number[]) => [r[0], bmy + (r[1] + r[3] / 2 - bmy) * sy - r[3] / 2, r[2], r[3]];
+	const shaped: Character = sy === 1 ? c : { ...c, eyes: c.eyes.map(fy), cheeks: c.cheeks.map(fy), mouth: c.mouth && fy(c.mouth) };
+	const faceSvg = face(shaped, mood, t, k, small, cheek, cheekOpacity, animated, !!options.look);
+	const place = `translate(${n(cx)} ${n(cy)})`;
+	const back = `translate(${n(-bmx)} ${n(-bmy)})`;
+	const kk = +k.toPrecision(5);
+	const fit = `${place} scale(${kk}${sy === 1 ? '' : ' ' + +(k * sy).toPrecision(5)}) ${back}`;
+	const faceFit = `${place} scale(${kk}) ${back}`;
+	const carried = mood === 'shipped' ? hat(c, toFrame, small) : laptopOn ? laptop() : '';
 	const marks = mark(mood, small);
 
 	const delay = -((pick(name, 40) / 10) || 0);
@@ -155,12 +179,22 @@ export function critter(name: string, mood: Mood, size = 22, options: Options = 
 	return (
 		`<svg class="${classes}" viewBox="0 0 100 100" width="${size}" height="${size}" data-character="${c.stem}" data-mood="${mood}"${role}` +
 		` style="--tc-delay:${delay}s" aria-hidden="true" focusable="false">` +
-		`<g class="tc-hover"><g class="tc-move"><g transform="${fit}">${trace}${faceSvg}</g>${carried}</g></g>${marks}</svg>`
+		`<g class="tc-hover"><g class="tc-move"><g transform="${fit}">${trace}</g><g transform="${faceFit}">${faceSvg}</g>${carried}</g></g>${marks}</svg>`
 	);
 }
 
 /** The face (TracedCritter2Drawing.drawFace), in trace space. */
-function face(c: Character, mood: Mood, t: { eyeGap: number; cheek: number }, k: number, small: boolean, cheek: string, animated: boolean): string {
+function face(
+	c: Character,
+	mood: Mood,
+	t: { eyeGap: number; cheek: number },
+	k: number,
+	small: boolean,
+	cheek: string,
+	cheekOpacity: string,
+	animated: boolean,
+	lookAround: boolean
+): string {
 	const [l, r] = c.eyes;
 	const unit = 1 / k;
 	const eyeW = (l[2] + r[2]) / 2;
@@ -179,10 +213,11 @@ function face(c: Character, mood: Mood, t: { eyeGap: number; cheek: number }, k:
 	let out = '';
 	const scale = [0.9, 1, 1.12][t.cheek % 3];
 	for (const ch of c.cheeks) {
-		out += `<ellipse fill="${cheek}" cx="${n(ch[0] + ch[2] / 2)}" cy="${n(ch[1] + ch[3] / 2)}" rx="${n((ch[2] * scale) / 2)}" ry="${n((ch[3] * scale) / 2)}"/>`;
+		out += `<ellipse fill="${cheek}"${cheekOpacity} cx="${n(ch[0] + ch[2] / 2)}" cy="${n(ch[1] + ch[3] / 2)}" rx="${n((ch[2] * scale) / 2)}" ry="${n((ch[3] * scale) / 2)}"/>`;
 	}
 
-	const look = mood === 'working' ? [rad * 0.3, rad * 0.55] : mood === 'waiting' ? [rad * 0.4, -rad * 0.4] : [0, 0];
+	// A critter that looks around starts from the middle; CSS moves its eyes (.tc-look).
+	const look = lookAround ? [0, 0] : mood === 'working' ? [rad * 0.3, rad * 0.55] : mood === 'waiting' ? [rad * 0.4, -rad * 0.4] : [0, 0];
 	let open = '';
 	let shut = '';
 	for (const [ex, ey] of eyes) {
@@ -200,7 +235,8 @@ function face(c: Character, mood: Mood, t: { eyeGap: number; cheek: number }, k:
 		}
 	}
 	// The blink: the open eyes and the shut eyes take turns (src/app.css, .tc-open and .tc-shut).
-	out += shut && animated ? `<g class="tc-open">${open}</g><g class="tc-shut">${shut}</g>` : open;
+	const eyesSvg = shut && animated ? `<g class="tc-open">${open}</g><g class="tc-shut">${shut}</g>` : open;
+	out += lookAround ? `<g class="tc-look" style="--tc-look:${n(rad * 0.7)}px">${eyesSvg}</g>` : eyesSvg;
 
 	const mx = m[0] + m[2] / 2;
 	const my = m[1];
@@ -263,9 +299,10 @@ function mark(mood: Mood, small: boolean): string {
 	}
 	if (mood === 'permission') {
 		return (
-			`<g class="tc-bang" transform="translate(90 17) rotate(14)">` +
+			// The place is on an outer group: the wiggle animates the inner one, and a CSS transform would replace the attribute.
+			`<g transform="translate(90 17) rotate(14)"><g class="tc-bang">` +
 			`<path d="M-4.5-9.5A4.5 4.5 0 0 1 4.5-9.5V.5A4.5 4.5 0 0 1-4.5 .5Z" fill="${YELLOW}" stroke="${INK}" stroke-width="${small ? 3 : 2.4}" stroke-linejoin="round"/>` +
-			`<circle cx="0" cy="11.5" r="4" fill="${YELLOW}" stroke="${INK}" stroke-width="${small ? 3 : 2.4}"/></g>`
+			`<circle cx="0" cy="11.5" r="4" fill="${YELLOW}" stroke="${INK}" stroke-width="${small ? 3 : 2.4}"/></g></g>`
 		);
 	}
 	if (mood === 'waiting') {

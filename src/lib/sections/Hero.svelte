@@ -3,7 +3,7 @@
 	import { asset, resolve } from '$app/paths';
 	import Sketch from '../Sketch.svelte';
 	import Critter from '../critters/Critter.svelte';
-	import { LOGO } from '../critters/critter';
+	import { LOGO } from '../critters/logo';
 	import { latest, installCommand, downloadUrl } from '../releases';
 
 	// The result of the last copy: 'copied', 'failed', or '' after 2 seconds.
