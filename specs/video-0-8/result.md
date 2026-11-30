@@ -5,14 +5,14 @@ This change has no screen to click. A visitor watches the app video and reads th
 ## The app video
 
 1. A visitor opens the launch page and clicks play on the app video. The caption under it says: "Spec Studio in 3 minutes: the window, the five stages, the three modes, the review, views, benches and sessions that talk."
-2. **01 One window.** Before: the old sidebar, one line for each spec. After: the rail of views at the left edge, the Active view, and two lines for each spec row. The demo repos only: `acme-web`, `acme-api`.
+2. **01 One window.** Before: the old sidebar, one line for each spec. After: the rail of views at the left edge, the Active view, and two lines for each spec row. The demo repos only: `notes`, `notes-web` and `notes-sync`.
 3. **02 Describe the change.** Before: "Autopilot goes to reviewed draft pull requests with no question in between." After: "Autopilot writes the spec, stops at the Spec gate for your approval, then goes to reviewed draft pull requests."
 4. **03 Spec.** After: the reader's Result section with the walkthrough and the decision cards. The narration says that Claude writes what you will see, and asks each open decision.
 5. **04 to 07 Plan, Build, Shell, Check.** The same narration. The stills show the new sidebar.
 6. **08 Over to you.** Before: the Priority panel. After: the turn strip, the Priority view on the rail (the view, not the old panel), and the result page.
 7. **09 Views and collections** (was "Areas and projects"). Areas with their colors, the rule editor of a view, a collection view, and a spec that waits for another spec.
 8. **10 Benches** (new, the `files` critter). A repo bench, an area bench, and the reach of the selected bench in the sidebar.
-9. **11 Sessions talk** (new, the `envelope` critter). One session runs `studio send`. The other session shows "Message from acme-api (via Spec Studio …)" and triages it.
+9. **11 Sessions talk** (new, the `envelope` critter). One session runs `studio send`. The other session shows "Message from bench (via Spec Studio …)" and triages it.
 10. **12 Your colors, 13 outro, 14 end.** As before, with the new sidebar in the stills.
 
 The video is at most 30 seconds longer than now. The contact sheet shows no private repo, spec, session, account or home-folder path.
