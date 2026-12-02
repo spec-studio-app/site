@@ -5,7 +5,7 @@ test('the five stages show in order, each with a text and a critter', async ({ p
 	await page.goto('./');
 	const stages = page.getByTestId('stage');
 	await expect(stages).toHaveCount(5);
-	const names = ['Spec', 'Plan', 'Build', 'Check', 'Merge'];
+	const names = ['Spec', 'Plan', 'Build', 'Check', 'Review'];
 	for (const [i, name] of names.entries()) {
 		const stage = stages.nth(i);
 		await expect(stage.getByRole('heading', { level: 3 })).toHaveText(name);
