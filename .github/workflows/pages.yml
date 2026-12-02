@@ -17,8 +17,11 @@ on:
 permissions:
   contents: read
 
+# A release ping and the hourly run have their own group, so they never
+# replace a pending push run (and its tests). The deploy job has one group
+# for all runs, so two deploys never run at the same time.
 concurrency:
-  group: pages-${{ github.ref }}
+  group: pages-${{ github.ref }}-${{ (github.event_name == 'repository_dispatch' || github.event_name == 'schedule') && 'ping' || 'run' }}
   # A PR run gives way to a newer push; a main run never cancels a deploy.
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
@@ -45,8 +48,9 @@ jobs:
 
   test:
     needs: gate
+    # A push, a PR and a manual run always test, also when the gate fails.
     # A release ping or the hourly run tests only when it deploys.
-    if: github.event_name == 'push' || github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch' || needs.gate.outputs.deploy == 'true'
+    if: ${{ !cancelled() && (github.event_name == 'push' || github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch' || needs.gate.outputs.deploy == 'true') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -82,6 +86,9 @@ jobs:
 
   deploy:
     needs: build
+    concurrency:
+      group: pages-deploy
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     permissions:
       pages: write
