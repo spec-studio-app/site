@@ -45,7 +45,7 @@ export function parseWaits(text) {
 		const n = i + 1;
 		const parts = line.split(/\s+/);
 		const [product, version] = parts;
-		if (!(product in PRODUCTS)) {
+		if (!Object.hasOwn(PRODUCTS, product)) {
 			errors.push(`waits-for line ${n}: unknown product ${product} (use ${Object.keys(PRODUCTS).join(' or ')})`);
 			return;
 		}

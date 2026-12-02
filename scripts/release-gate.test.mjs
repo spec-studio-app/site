@@ -1,4 +1,4 @@
-// Tests of scripts/release-gate.mjs: `node --test scripts/`.
+// Tests of scripts/release-gate.mjs: `npm run test:gate`.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { decide, lineFor, parseWaits, GateError } from './release-gate.mjs';
@@ -94,6 +94,12 @@ test('a ping holds the deploy while a wait is open', async () => {
 
 test('an unknown product fails with its line', () => {
 	assert.throws(() => parseWaits('plugin-sdk 1.0.0'), new GateError('waits-for line 1: unknown product plugin-sdk (use app or relay)'));
+});
+
+test('a built-in object name is an unknown product, with its line', () => {
+	for (const name of ['constructor', 'toString', '__proto__', 'hasOwnProperty']) {
+		assert.throws(() => parseWaits(`${name} 1.0.0`), new GateError(`waits-for line 1: unknown product ${name} (use app or relay)`));
+	}
 });
 
 test('a bad version fails with its line', () => {
