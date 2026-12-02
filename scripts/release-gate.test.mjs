@@ -13,7 +13,7 @@ function stub({ site = [], relay = [], live = [], fail = false, tags = {} } = {}
 		if (fail) throw new Error('getaddrinfo ENOTFOUND api.github.com');
 		if (url.includes('/repos/spec-studio-app/site/releases')) return json(site);
 		if (url.includes('/repos/spec-studio-app/relay/releases')) return json(relay);
-		if (url.includes('/repos/spec-studio-app/app/tags')) return tags.app ? json(tags.app) : json({ message: 'Not Found' }, 404);
+		if (url.includes('/repos/spec-studio-app/app/tags')) return tags.app === null ? json({ message: 'Not Found' }, 404) : json(tags.app ?? []);
 		if (url.includes('/repos/spec-studio-app/relay/tags')) return json(tags.relay ?? []);
 		const dep = url.match(/deployments\?environment=github-pages&sha=(\w+)/);
 		if (dep) return json(live.includes(dep[1]) ? [{ id: 7 }] : []);
@@ -137,4 +137,8 @@ test('line: a version tag whose release still runs counts', async () => {
 	const f = stub({ site: rel('v0.9.0'), tags: { app: [{ name: 'v0.9.1' }, { name: 'v0.9.0' }, { name: 'nightly' }] } });
 	assert.equal(await lineFor('spec-studio-app/app', { fetchImpl: f }), 'app 0.9.2');
 	assert.equal(await lineFor('spec-studio-app/relay', { fetchImpl: stub({ relay: rel('v0.10.0'), tags: { relay: [{ name: 'v0.9.9' }] } }) }), 'relay 0.10.1');
+});
+
+test('line: a failed tag lookup fails, and names the token', async () => {
+	await assert.rejects(lineFor('spec-studio-app/app', { fetchImpl: stub({ site: rel('v0.9.0'), tags: { app: null } }) }), /HTTP 404.*GITHUB_TOKEN/);
 });

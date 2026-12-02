@@ -169,16 +169,18 @@ export async function decide(text, { mode = 'main', repo, sha, fetchImpl = fetch
 }
 
 /**
- * The newest version tag of a product's source repo, or null. A tag counts
- * while its release workflow still runs. The app repo is private: without a
- * token that reads it, this is null.
+ * The newest version tag of a product's source repo, or null when it has
+ * none. A tag counts while its release workflow still runs. A failed lookup
+ * (the app repo is private, a rate limit, a server error) throws: the line
+ * must not miss a release that still runs.
  */
 export async function newestTag(product, { fetchImpl = fetch, token } = {}) {
+	const repo = PRODUCTS[product].source;
 	let tags;
 	try {
-		tags = await getJSON(fetchImpl, `https://api.github.com/repos/${PRODUCTS[product].source}/tags?per_page=100`, token);
-	} catch {
-		return null;
+		tags = await getJSON(fetchImpl, `https://api.github.com/repos/${repo}/tags?per_page=100`, token);
+	} catch (e) {
+		throw new GateError(`${e.message}. Set GITHUB_TOKEN to a token that reads ${repo}, for example GITHUB_TOKEN=$(gh auth token).`);
 	}
 	let newest = null;
 	for (const t of Array.isArray(tags) ? tags : []) {
