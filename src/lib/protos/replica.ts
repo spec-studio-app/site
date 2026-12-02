@@ -108,7 +108,7 @@ export function titlebar(title: string, x = 0): string {
 }
 
 /** The stage strip of the header: done stages get a green check, the current one an accent ring. */
-export function stages(current: number, shown = ['Spec', 'Plan', 'Build', 'Check', 'Merge']): string {
+export function stages(current: number, shown = ['Spec', 'Plan', 'Build', 'Check', 'Review']): string {
 	return (
 		`<div class="rp-stages">` +
 		shown

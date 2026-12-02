@@ -92,14 +92,14 @@ function newSpec(label: string): string {
 		`<div class="rp-sheet-title">New spec in notes</div>` +
 		`<label>Mode</label>` +
 		`<div class="rp-segmented"><span class="on">Autopilot</span><span>Guided</span><span>Loop</span></div>` +
-		`<p class="rp-help">Claude writes the spec and shows you its result and its decisions. After you approve the spec, Claude plans, builds, opens draft PRs and reviews them. You approve again at the end.</p>` +
+		`<p class="rp-help">Claude writes the spec and shows you its concept and its decisions. After you approve the spec, Claude plans, builds, opens draft PRs and reviews them. You approve again at the end.</p>` +
 		`<label>Title</label>` +
 		`<div class="rp-field"><span class="${title}">Count the open notes</span></div>` +
 		`<p class="rp-help">A few words. They become the spec's title.</p>` +
 		`<label>Describe the change</label>` +
 		`<div class="rp-field rp-area"><span class="${d1}">Show how many notes are still open: a small badge</span><br/>` +
 		`<span class="${d2}">next to the Notes heading, and the count in the page title.</span></div>` +
-		`<p class="rp-help">Claude writes the spec and shows you its result, with no interview. You answer its decisions, then Claude continues to reviewed draft PRs.</p>` +
+		`<p class="rp-help">Claude writes the spec and shows you its concept, with no interview. You answer its decisions, then Claude continues to reviewed draft PRs.</p>` +
 		`<label>Slug</label>` +
 		`<div class="rp-field mono rp-swap"><span class="transient ${slugAuto}">count-the-open-notes</span><span class="${slugTyped}">open-count</span></div>` +
 		`<p class="rp-help rp-swap"><span class="transient ${slugAuto}">The folder name: specs/count-the-open-notes. Lowercase letters, digits and hyphens.</span><span class="${r.at(0.72)}">The folder name: specs/open-count. Lowercase letters, digits and hyphens.</span></p>` +
@@ -123,7 +123,7 @@ function autopilot(label: string): string {
 	const r = new Replica('autopilot', 14);
 	const phases: Array<[number, number, number, string, string, 'working' | 'waiting' | 'yours']> = [
 		[0, 0.14, 0, 'Claude is working', 'Writing the spec from your description.', 'working'],
-		[0.14, 0.3, 0, 'Waiting for you', 'Review the result and answer the decisions.', 'waiting'],
+		[0.14, 0.3, 0, 'Waiting for you', 'Review the concept and answer the decisions.', 'waiting'],
 		[0.3, 0.42, 1, 'Claude is working', 'Planning.', 'working'],
 		[0.42, 0.57, 2, 'Claude is working', 'Building step 2 of 3.', 'working'],
 		[0.57, 0.72, 3, 'Claude is working', 'Self review: round 1 on notes.', 'working'],

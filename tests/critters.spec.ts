@@ -69,7 +69,7 @@ test('each stage has its critter, in the mood of that stage', async ({ page }) =
 		await expect(critter).toHaveClass(new RegExp(motions[i]));
 		characters.push((await critter.getAttribute('data-character'))!);
 	}
-	// Spec, Plan and Check are three different cast critters; Build is the antenna critter; Merge is the logo critter.
+	// Spec, Plan and Check are three different cast critters; Build is the antenna critter; Review is the logo critter.
 	expect(new Set([characters[0], characters[1], characters[3]]).size).toBe(3);
 	expect(characters[2]).toBe('c02-square-antenna');
 	await expect(stages.nth(4).locator('svg.tc')).toHaveAttribute('data-critter', 'logo');
@@ -324,7 +324,7 @@ test('screen readers do not hear the critters', async ({ page }) => {
 	await page.goto('./');
 	for (const el of await page.locator('svg.tc').all()) await expect(el).toHaveAttribute('aria-hidden', 'true');
 	const tree = await page.locator('.stages').ariaSnapshot();
-	for (const name of ['Spec', 'Plan', 'Build', 'Check', 'Merge']) expect(tree.match(new RegExp(`heading "${name}"`, 'g'))).toHaveLength(1);
+	for (const name of ['Spec', 'Plan', 'Build', 'Check', 'Review']) expect(tree.match(new RegExp(`heading "${name}"`, 'g'))).toHaveLength(1);
 	expect(tree).not.toMatch(/\bimg\b/);
 });
 

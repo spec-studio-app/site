@@ -4,7 +4,7 @@
 	import type { Mood, Options } from '../critters/critter';
 
 	// Each stage has a critter in the mood of that stage (direction A, the stage cast):
-	// a different cast critter for Spec, Plan, Build and Check, and the logo critter for Merge.
+	// a different cast critter for Spec, Plan, Build and Check, and the logo critter for Review.
 	type Cast = { mood: Mood; options: Options };
 
 	const stages = [
@@ -33,10 +33,10 @@
 			text: 'New Claude agents review each pull request, and Claude checks each scenario in the spec.'
 		},
 		{
-			id: 'merge',
+			id: 'review',
 			cast: { mood: 'shipped', options: { ...LOGO, role: 'logo' } } as Cast,
-			name: 'Merge',
-			text: 'Claude answers the review comments and merges in order. Then the critter gets a party hat.'
+			name: 'Review',
+			text: 'Claude shows you the build beside the concept, answers the review comments and merges in order. Then the critter gets a party hat.'
 		}
 	];
 </script>
