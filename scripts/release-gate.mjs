@@ -11,7 +11,8 @@
 //     pr:   reports what the deploy will wait for after the merge; deploy=false.
 //     main: deploys when every wait is released (a push or a manual run).
 //     ping: as main, but no deploy when the live site is already at $GITHUB_SHA
-//           (a release ping or the hourly run).
+//           (a release ping or the hourly run). Also writes tested=true|false:
+//           whether a push run of this workflow passed for $GITHUB_SHA.
 //   node scripts/release-gate.mjs line <owner/repo>
 //     Prints the line for that repo's product, with the next patch version
 //     after its newest release, for example "app 0.9.1". Exits 2 when the
@@ -115,6 +116,16 @@ export async function liveAt(repo, sha, { fetchImpl = fetch, token } = {}) {
 	return false;
 }
 
+/** Whether a push run of the Pages workflow passed for the sha. */
+export async function testedAt(repo, sha, { fetchImpl = fetch, token } = {}) {
+	const runs = await getJSON(
+		fetchImpl,
+		`https://api.github.com/repos/${repo}/actions/workflows/pages.yml/runs?head_sha=${sha}&event=push&status=success&per_page=1`,
+		token
+	);
+	return (runs.total_count ?? 0) > 0;
+}
+
 /**
  * The decision of the gate: { deploy, summary }.
  * mode: pr | main | ping.
@@ -181,13 +192,14 @@ async function main(args) {
 	if (!['pr', 'main', 'ping'].includes(mode)) throw new GateError(`unknown mode ${mode} (use pr, main or ping)`);
 	const file = argValue(args, '--file', 'waits-for');
 	const text = existsSync(file) ? readFileSync(file, 'utf8') : '';
-	const { deploy, summary } = await decide(text, {
-		mode,
-		repo: process.env.GITHUB_REPOSITORY,
-		sha: process.env.GITHUB_SHA,
-		token
-	});
+	const repo = process.env.GITHUB_REPOSITORY;
+	const sha = process.env.GITHUB_SHA;
+	const { deploy, summary } = await decide(text, { mode, repo, sha, token });
 	report(summary, deploy);
+	// A ping can replace a pending push run; then its commit has no passed tests.
+	if (mode === 'ping' && repo && sha && process.env.GITHUB_OUTPUT) {
+		appendFileSync(process.env.GITHUB_OUTPUT, `tested=${await testedAt(repo, sha, { token })}\n`);
+	}
 	return 0;
 }
 

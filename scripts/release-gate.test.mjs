@@ -1,7 +1,7 @@
 // Tests of scripts/release-gate.mjs: `npm run test:gate`.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { decide, lineFor, parseWaits, GateError } from './release-gate.mjs';
+import { decide, lineFor, parseWaits, testedAt, GateError } from './release-gate.mjs';
 
 const json = (body, status = 200) => ({ ok: status < 400, status, json: async () => body });
 
@@ -119,4 +119,13 @@ test('line: the next patch version after the newest release', async () => {
 	assert.equal(await lineFor('spec-studio-app/app', { fetchImpl: stub({ site: rel('v0.9.1', 'v0.9.0') }) }), 'app 0.9.2');
 	assert.equal(await lineFor('spec-studio-app/relay', { fetchImpl: stub({ relay: rel('v0.10.0') }) }), 'relay 0.10.1');
 	assert.equal(await lineFor('spec-studio-app/plugin-sdk', { fetchImpl: stub() }), null);
+});
+
+test('tested: whether a push run passed for the commit', async () => {
+	const runs = (n) => async (url) => {
+		assert.match(url, /\/actions\/workflows\/pages\.yml\/runs\?head_sha=abc&event=push&status=success/);
+		return json({ total_count: n, workflow_runs: [] });
+	};
+	assert.equal(await testedAt('spec-studio-app/site', 'abc', { fetchImpl: runs(1) }), true);
+	assert.equal(await testedAt('spec-studio-app/site', 'abc', { fetchImpl: runs(0) }), false);
 });
