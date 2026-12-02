@@ -1,20 +1,52 @@
 name: Pages
 
+# The site deploys at each push to main, unless the `waits-for` file names an
+# app or relay version that is not released yet (scripts/release-gate.mjs).
+# The app and relay releases send a `release` event, and an hourly run catches
+# a lost one, so a held deploy goes out after its release.
 on:
   push:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  repository_dispatch:
+    types: [release]
+  schedule:
+    - cron: '17 * * * *'
 
 permissions:
   contents: read
 
 concurrency:
   group: pages-${{ github.ref }}
-  cancel-in-progress: true
+  # A PR run gives way to a newer push; a main run never cancels a deploy.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  gate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      deployments: read
+    outputs:
+      deploy: ${{ steps.gate.outputs.deploy }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: node --test scripts/release-gate.test.mjs
+      - name: Release gate
+        id: gate
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MODE: ${{ github.event_name == 'pull_request' && 'pr' || ((github.event_name == 'repository_dispatch' || github.event_name == 'schedule') && 'ping' || 'main') }}
+        run: node scripts/release-gate.mjs check --mode "$MODE"
+
   test:
+    needs: gate
+    # A release ping or the hourly run tests only when it deploys.
+    if: github.event_name == 'push' || github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch' || needs.gate.outputs.deploy == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -33,8 +65,8 @@ jobs:
           path: playwright-report
 
   build:
-    needs: test
-    if: github.event_name != 'pull_request'
+    needs: [gate, test]
+    if: github.event_name != 'pull_request' && needs.gate.outputs.deploy == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
