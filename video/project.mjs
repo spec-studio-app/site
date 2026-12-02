@@ -83,8 +83,8 @@ export default {
       async run({ page, plan }) { await page.evaluate((s) => window.play(s), spoken(plan, '07-check')); },
     },
     {
-      name: '08-turn', card: { critter: 'handover' }, step: '08', title: 'Over to you', subtitle: 'Then Merge, when you say so',
-      narration: 'The strip at the top says whose turn it is. The Priority panel lists the specs that need you, across all your repos. In Merge, Claude works through the reviewers\' comments with you, and merges when you say so.',
+      name: '08-turn', card: { critter: 'handover' }, step: '08', title: 'Over to you', subtitle: 'Then Review, when you say so',
+      narration: 'The strip at the top says whose turn it is. The Priority panel lists the specs that need you, across all your repos. In Review, Claude shows you the result, works through the reviewers\' comments with you, and merges when you say so.',
       before: (api) => show(api, still('priority', '30,10,1.35')),
       async run({ page, plan }) { await page.evaluate((s) => window.play(s), spoken(plan, '08-turn')); },
     },

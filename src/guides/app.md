@@ -1,6 +1,6 @@
 ---
 title: The app
-summary: The five stages, the three modes, the review, the sidebar's views, areas and collections, pause and archive, and the studio command.
+summary: The five stages, the three modes, the self review, the sidebar's views, areas and collections, pause and archive, and the studio command.
 order: 2
 ---
 
@@ -25,11 +25,11 @@ Each spec goes through five stages, in order. Each stage ends at a gate.
 2. **Plan.** Claude studies the code and writes `plan.md`: the approach, the repos that change and their merge order, the steps and the test for each scenario. At the gate you approve how it is built.
 3. **Build.** Claude builds each step in a worktree on the branch `spec/<slug>`, commits, pushes and opens a draft pull request in each repo. At the gate you approve the build for review.
 4. **Check.** Claude runs the self review on each pull request and checks each scenario of the spec. The Check section lists the findings of the self review first, and the failed CI checks after them. At the gate you approve the build, and the pull requests become ready for review.
-5. **Review.** Claude writes the Result, in `result.md`: the built feature, with a screenshot or the real output for each scene of the concept, the tests that ran, and each difference from the concept. Click "Open the build" in the Result to try a test copy of the build, when the repo supports it. Then Claude asks whether to get outside reviews. You can skip them, or skip them in this repo from now on (turn them back on in Settings > Repos). Claude works through the reviewers' comments with you, merges the pull requests in merge order when you say so, and does the deploy step when the repo needs one. Then the spec is Shipped.
+5. **Review.** Claude writes the Result, in `result.md`: the built feature, with a screenshot or the real output for each scene of the concept, the tests that ran, and each difference from the concept. Click "Open the build" in the Result to try a test copy of the build, when the repo supports it. Then Claude asks whether to get outside reviews. You can skip them, or skip them in this repo from now on (turn them back on in Settings > Repos). Claude works through the reviewers' comments with you, merges the pull requests in merge order when you say so, and offers the deploy step when the repo needs one: then the spec stays in Review, with the note "Merged. The deploy waits for …", until the deploy is done. Then the spec is Shipped.
 
 ![The reader on a plan while Claude writes it: the approach, the steps and the tests come in](proto:plan)
 
-A spec can go back to an earlier stage, for example when the review finds a change that the plan missed. The data of a later stage stays visible, under a line that says the build changed since then.
+A spec can go back to an earlier stage, for example when the self review finds a change that the plan missed. The data of a later stage stays visible, under a line that says the build changed since then.
 
 ## The three modes
 
@@ -47,7 +47,7 @@ Claude interviews you one question at a time, writes the spec with you, and stop
 
 No interview and no plan. You ask for one small change at a time, and each change gets its commit and its proof. When you leave the loop, the spec goes to Check. Choose Loop to polish something with quick turns, for example the details of a screen. You can also start a loop from any stage: tell Claude "let's loop".
 
-## The review
+## The self review
 
 In Check, the self review reads each pull request with parallel finder agents. A second group of agents votes on each candidate, and a finding needs two of three votes. Confirmed findings go to the triage list of the spec, with their file and their severity. A failed CI check is a finding too.
 
@@ -64,8 +64,8 @@ Each spec has a shell beside its Claude session, in the spec's worktree. Use it 
 A **view** is a named rule over your specs. The sidebar shows one view at a time. Its header shows the view's name, and its rule as one dim line under it, for example "Paused · Website".
 
 - **The rule.** Each view chooses values in four rows: **Status** (Active, Paused, Shipped, Archived), **Areas**, **Collections**, and **More** (needs you, the mode and the stage). A spec matches when it matches any value inside a row, and every row that has a choice. For example, "Shipped or Paused" and "Website" shows the shipped and the paused specs of the Website area. In **More**, needs you, the modes and the stages are three separate choices: "Needs you" and "Build" shows only the specs that need you and are in Build.
-- **The status of a spec.** A merged spec is Shipped. A spec of an archived repo is Archived. A paused spec is Paused. All the other specs are Active.
-- **Built-in views.** **Active** (the default) shows the active specs of all areas. **Priority** shows the active specs that need you first, as the Priority panel did. **Shipped** shows the merged specs, newest first. You can move and unpin a built-in view, but you cannot delete it.
+- **The status of a spec.** A spec is Shipped after Review: its pull requests merged, and deployed when the repo needs a deploy step. A merged spec that waits for its deploy is still Active. A spec of an archived repo is Archived. A paused spec is Paused. All the other specs are Active.
+- **Built-in views.** **Active** (the default) shows the active specs of all areas. **Priority** shows the active specs that need you first, as the Priority panel did. **Shipped** shows the shipped specs, newest first. You can move and unpin a built-in view, but you cannot delete it.
 - **The rail.** The pinned views are a slim rail at the left edge of the sidebar: the built-in views, a line, your views, then **＋**. Each button has a badge with the number of its specs that need you. The Priority badge is yellow. ⌃⌘1 to ⌃⌘9 choose the first nine pins. The rail scrolls when it holds more views than fit.
 - **Edit the rule.** Press ⌘E, or choose **⋯ › Edit Rule**. The editor opens over the list, with each value as a token. Click a token to turn it on or off: the list under the editor changes at once, with a count such as "2 specs match". **Save** keeps the change. **Done** or Esc closes the editor, and asks first when you changed the rule. **Save as…** makes a new view with the rule.
 - **A new view.** Click **＋** at the end of the rail. The editor starts with the rule of the current view, and has a name, an icon and **Pin to the sidebar** (on by default).
