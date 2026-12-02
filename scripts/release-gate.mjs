@@ -15,7 +15,7 @@
 //           whether a run of this workflow passed for $GITHUB_SHA.
 //   node scripts/release-gate.mjs line <owner/repo>
 //     Prints the line for that repo's product, with the next patch version
-//     after its newest release, for example "app 0.9.1". Exits 2 when the
+//     after its newest release or version tag, for example "app 0.9.1". Exits 2 when the
 //     repo is not a product. Spec Studio's Build and Merge skills use it.
 //
 // Needs GITHUB_TOKEN (any token that reads public repos) and, for the ping
@@ -168,11 +168,35 @@ export async function decide(text, { mode = 'main', repo, sha, fetchImpl = fetch
 	return { deploy: true, summary: released };
 }
 
-/** The `waits-for` line for a repo of a spec, or null when the repo is not a product. */
+/**
+ * The newest version tag of a product's source repo, or null. A tag counts
+ * while its release workflow still runs. The app repo is private: without a
+ * token that reads it, this is null.
+ */
+export async function newestTag(product, { fetchImpl = fetch, token } = {}) {
+	let tags;
+	try {
+		tags = await getJSON(fetchImpl, `https://api.github.com/repos/${PRODUCTS[product].source}/tags?per_page=100`, token);
+	} catch {
+		return null;
+	}
+	let newest = null;
+	for (const t of Array.isArray(tags) ? tags : []) {
+		const v = String(t.name || '').replace(/^v/, '');
+		if (VERSION.test(v) && (newest === null || compareVersions(v, newest) > 0)) newest = v;
+	}
+	return newest;
+}
+
+/**
+ * The `waits-for` line for a repo of a spec, or null when the repo is not a
+ * product: the next patch version after the newest release or version tag.
+ */
 export async function lineFor(repo, { fetchImpl = fetch, token } = {}) {
 	const product = Object.keys(PRODUCTS).find((p) => PRODUCTS[p].source.toLowerCase() === repo.toLowerCase());
 	if (!product) return null;
-	const newest = await newestRelease(product, { fetchImpl, token });
+	const versions = [await newestRelease(product, { fetchImpl, token }), await newestTag(product, { fetchImpl, token })].filter(Boolean);
+	const newest = versions.sort(compareVersions).at(-1) ?? null;
 	return `${product} ${newest === null ? '0.0.1' : nextPatch(newest)}`;
 }
 

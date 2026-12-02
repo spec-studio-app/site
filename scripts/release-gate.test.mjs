@@ -6,13 +6,15 @@ import { decide, lineFor, parseWaits, testedAt, GateError } from './release-gate
 const json = (body, status = 200) => ({ ok: status < 400, status, json: async () => body });
 
 /** A stub fetch: the releases of each repo, and the deployments at a sha. */
-function stub({ site = [], relay = [], live = [], fail = false } = {}) {
+function stub({ site = [], relay = [], live = [], fail = false, tags = {} } = {}) {
 	const calls = [];
 	const fetchImpl = async (url) => {
 		calls.push(url);
 		if (fail) throw new Error('getaddrinfo ENOTFOUND api.github.com');
 		if (url.includes('/repos/spec-studio-app/site/releases')) return json(site);
 		if (url.includes('/repos/spec-studio-app/relay/releases')) return json(relay);
+		if (url.includes('/repos/spec-studio-app/app/tags')) return tags.app ? json(tags.app) : json({ message: 'Not Found' }, 404);
+		if (url.includes('/repos/spec-studio-app/relay/tags')) return json(tags.relay ?? []);
 		const dep = url.match(/deployments\?environment=github-pages&sha=(\w+)/);
 		if (dep) return json(live.includes(dep[1]) ? [{ id: 7 }] : []);
 		if (url.includes('/deployments/7/statuses')) return json([{ state: 'success' }]);
@@ -129,4 +131,10 @@ test('tested: whether a run passed for the commit; an error counts as not tested
 	assert.equal(await testedAt('spec-studio-app/site', 'abc', { fetchImpl: runs(1) }), true);
 	assert.equal(await testedAt('spec-studio-app/site', 'abc', { fetchImpl: runs(0) }), false);
 	assert.equal(await testedAt('spec-studio-app/site', 'abc', { fetchImpl: async () => json({}, 502) }), false);
+});
+
+test('line: a version tag whose release still runs counts', async () => {
+	const f = stub({ site: rel('v0.9.0'), tags: { app: [{ name: 'v0.9.1' }, { name: 'v0.9.0' }, { name: 'nightly' }] } });
+	assert.equal(await lineFor('spec-studio-app/app', { fetchImpl: f }), 'app 0.9.2');
+	assert.equal(await lineFor('spec-studio-app/relay', { fetchImpl: stub({ relay: rel('v0.10.0'), tags: { relay: [{ name: 'v0.9.9' }] } }) }), 'relay 0.10.1');
 });
