@@ -121,11 +121,12 @@ test('line: the next patch version after the newest release', async () => {
 	assert.equal(await lineFor('spec-studio-app/plugin-sdk', { fetchImpl: stub() }), null);
 });
 
-test('tested: whether a push run passed for the commit', async () => {
+test('tested: whether a run passed for the commit; an error counts as not tested', async () => {
 	const runs = (n) => async (url) => {
-		assert.match(url, /\/actions\/workflows\/pages\.yml\/runs\?head_sha=abc&event=push&status=success/);
+		assert.match(url, /\/actions\/workflows\/pages\.yml\/runs\?head_sha=abc&status=success/);
 		return json({ total_count: n, workflow_runs: [] });
 	};
 	assert.equal(await testedAt('spec-studio-app/site', 'abc', { fetchImpl: runs(1) }), true);
 	assert.equal(await testedAt('spec-studio-app/site', 'abc', { fetchImpl: runs(0) }), false);
+	assert.equal(await testedAt('spec-studio-app/site', 'abc', { fetchImpl: async () => json({}, 502) }), false);
 });

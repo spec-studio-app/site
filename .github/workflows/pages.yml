@@ -51,8 +51,8 @@ jobs:
   test:
     needs: gate
     # A push, a PR and a manual run always test, also when the gate fails.
-    # A release ping or the hourly run tests when it deploys, or when no push
-    # run passed for its commit (a ping replaced the pending push run).
+    # A release ping or the hourly run tests when it deploys, or when no run
+    # passed for its commit (a ping replaced the pending push run).
     if: ${{ !cancelled() && (github.event_name == 'push' || github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch' || needs.gate.outputs.deploy == 'true' || needs.gate.outputs.tested == 'false') }}
     runs-on: ubuntu-latest
     steps:

@@ -12,7 +12,7 @@
 //     main: deploys when every wait is released (a push or a manual run).
 //     ping: as main, but no deploy when the live site is already at $GITHUB_SHA
 //           (a release ping or the hourly run). Also writes tested=true|false:
-//           whether a push run of this workflow passed for $GITHUB_SHA.
+//           whether a run of this workflow passed for $GITHUB_SHA.
 //   node scripts/release-gate.mjs line <owner/repo>
 //     Prints the line for that repo's product, with the next patch version
 //     after its newest release, for example "app 0.9.1". Exits 2 when the
@@ -116,14 +116,22 @@ export async function liveAt(repo, sha, { fetchImpl = fetch, token } = {}) {
 	return false;
 }
 
-/** Whether a push run of the Pages workflow passed for the sha. */
+/**
+ * Whether a run of the Pages workflow passed for the sha. Any event counts: a
+ * passed push or manual run tested it, and a passed ping run either tested it
+ * or found it tested. An error counts as not tested, so the tests run.
+ */
 export async function testedAt(repo, sha, { fetchImpl = fetch, token } = {}) {
-	const runs = await getJSON(
-		fetchImpl,
-		`https://api.github.com/repos/${repo}/actions/workflows/pages.yml/runs?head_sha=${sha}&event=push&status=success&per_page=1`,
-		token
-	);
-	return (runs.total_count ?? 0) > 0;
+	try {
+		const runs = await getJSON(
+			fetchImpl,
+			`https://api.github.com/repos/${repo}/actions/workflows/pages.yml/runs?head_sha=${sha}&status=success&per_page=1`,
+			token
+		);
+		return (runs.total_count ?? 0) > 0;
+	} catch {
+		return false;
+	}
 }
 
 /**
@@ -196,7 +204,7 @@ async function main(args) {
 	const sha = process.env.GITHUB_SHA;
 	const { deploy, summary } = await decide(text, { mode, repo, sha, token });
 	report(summary, deploy);
-	// A ping can replace a pending push run; then its commit has no passed tests.
+	// A ping can replace a pending push run; then its commit may have no passed tests.
 	if (mode === 'ping' && repo && sha && process.env.GITHUB_OUTPUT) {
 		appendFileSync(process.env.GITHUB_OUTPUT, `tested=${await testedAt(repo, sha, { token })}\n`);
 	}
