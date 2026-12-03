@@ -18,8 +18,9 @@
 //     after its newest release or version tag, for example "app 0.9.1". Exits 2 when the
 //     repo is not a product. Spec Studio's Build and Merge skills use it.
 //
-// Needs GITHUB_TOKEN (any token that reads public repos) and, for the ping
-// mode, GITHUB_REPOSITORY and GITHUB_SHA.
+// Needs GITHUB_TOKEN: for `check`, any token that reads public repos; for
+// `line`, a token that reads the private app repo (GITHUB_TOKEN=$(gh auth token)).
+// The ping mode also needs GITHUB_REPOSITORY and GITHUB_SHA.
 
 import { readFileSync, appendFileSync, existsSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';

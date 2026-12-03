@@ -17,4 +17,4 @@ The Pages workflow deploys main only when each named version, or a higher one, i
 - A line that the gate cannot read (an unknown product, a version that is not `X.Y.Z`) fails the workflow, and nothing deploys.
 - Remove a line when you no longer want to wait for it. A line that is released can stay: it never holds the site again.
 
-`node scripts/release-gate.mjs line spec-studio-app/app` prints the line for the next app release (the next patch version after the newest release or version tag). Spec Studio adds it when a spec changes the app and the site together. `npm run test:gate` runs the tests of the gate.
+`GITHUB_TOKEN=$(gh auth token) node scripts/release-gate.mjs line spec-studio-app/app` prints the line for the next app release (the next patch version after the newest release or version tag). It needs a token that reads the private app repo; without one it stops with an error. Spec Studio adds it when a spec changes the app and the site together. `npm run test:gate` runs the tests of the gate.
