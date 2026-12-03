@@ -1,20 +1,59 @@
 name: Pages
 
+# The site deploys at each push to main, unless the `waits-for` file names an
+# app or relay version that is not released yet (scripts/release-gate.mjs).
+# The app and relay releases send a `release` event, and an hourly run catches
+# a lost one, so a held deploy goes out after its release.
 on:
   push:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  repository_dispatch:
+    types: [release]
+  schedule:
+    - cron: '17 * * * *'
 
 permissions:
   contents: read
 
+# One group for all runs of a ref, so main deploys one run at a time and in
+# order. A release ping or the hourly run can replace a pending push run: then
+# it runs the tests that the push run did not (the gate's `tested` output).
 concurrency:
   group: pages-${{ github.ref }}
-  cancel-in-progress: true
+  # A PR run gives way to a newer push; a main run never cancels a deploy.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  gate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      deployments: read
+      actions: read
+    outputs:
+      deploy: ${{ steps.gate.outputs.deploy }}
+      tested: ${{ steps.gate.outputs.tested }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: node --test scripts/release-gate.test.mjs
+      - name: Release gate
+        id: gate
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MODE: ${{ github.event_name == 'pull_request' && 'pr' || ((github.event_name == 'repository_dispatch' || github.event_name == 'schedule') && 'ping' || 'main') }}
+        run: node scripts/release-gate.mjs check --mode "$MODE"
+
   test:
+    needs: gate
+    # A push, a PR and a manual run always test, also when the gate fails.
+    # A release ping or the hourly run tests when it deploys, or when no run
+    # passed for its commit (a ping replaced the pending push run).
+    if: ${{ !cancelled() && (github.event_name == 'push' || github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch' || needs.gate.outputs.deploy == 'true' || needs.gate.outputs.tested == 'false') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -33,8 +72,8 @@ jobs:
           path: playwright-report
 
   build:
-    needs: test
-    if: github.event_name != 'pull_request'
+    needs: [gate, test]
+    if: github.event_name != 'pull_request' && needs.gate.outputs.deploy == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
