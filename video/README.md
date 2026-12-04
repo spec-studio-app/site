@@ -2,7 +2,7 @@
 
 Two `demo-video-tool` projects. The site serves their output from `static/video/`, and `src/lib/videos.ts` lists them.
 
-- `project.mjs`: the app video, on the launch page and the guides page. The window, the New Spec sheet and its three modes, the five stages, the shell, the review, the Priority panel, areas and projects, and the themes. No relay.
+- `project.mjs`: the app video of Spec Studio 0.11, on the launch page and the guides page. The core flow, at most 2:30: 00 intro, 01 One window, 02 Describe the change (the New Spec sheet and its three modes), 03 Spec (with the concept), 04 Plan, 05 Build, 06 Check, 07 Review (with the Result), 08 outro, 09 end. Benches, references, token spend and the views are in the guides, not in the video.
 - `relay/project.mjs`: the relay video, on the relay guide. A message from Claude AI and its answer, how the relay connects, the pluggable store (JSON files by default, Temporal as an option), the attachment bucket, and the ways to run it.
 
 Both record `stage.html`, which shows one thing for each scene:
@@ -17,7 +17,7 @@ Both record `stage.html`, which shows one thing for each scene:
 
 ## The footage
 
-- `stills/`: the test copy of the app on the demo spec, made with `scripts/shots/` (see its README). `areas-sidebar`, `areas-folded` and `project-view` use the demo data of `scripts/shots/demo-areas`.
+- `stills/`: captures of the actual app: the test copy of `v0.11.0` on the demo spec `open-count`, with the demo data of `scripts/shots/demo-review`. Its README names the command for each still. Each still that `project.mjs` uses is in the folder, and no other.
 - `clips/relay-message.webm`: a message from Claude Code through the local relay arriving in the demo spec's session, and the answer. Cut so no other session's name shows.
 - `clips/stages.webm`: the reader moving through Spec, Plan, Build and Check (not used now).
 - `transcripts.json`: the real `claude -p` runs against the relay (`--output-format stream-json`).

@@ -26,7 +26,7 @@ export default {
   async setup({ settle }) {
     serve(root, 4210);
     await new Promise((r) => setTimeout(r, 800));
-    await settle(`${stage}?${still('first-open-dark')}`);
+    await settle(`${stage}?${still('window')}`);
   },
   async teardown() {
     stopServers();
@@ -39,77 +39,59 @@ export default {
     },
     {
       name: '01-window', card: { critter: 'window' }, step: '01', title: 'One window', subtitle: 'Your repos, the reader and Claude',
-      narration: 'Add a repo, and its specs show in the sidebar, each with its stage and whose turn it is. Beside it are the reader, which shows the spec\'s documents, and the spec\'s Claude session, a real terminal.',
-      before: (api) => show(api, still('plan', '10,14,1.45')),
+      narration: 'Add a repo, and its specs show in the sidebar, each with its stage and whose turn it is. Views at the left edge show the specs you choose. Beside them are the reader and the spec\'s Claude session, a real terminal.',
+      before: (api) => show(api, still('window', '10,14,1.45')),
       async run({ page, plan }) { await page.evaluate((s) => window.play(s), spoken(plan, '01-window')); },
     },
     {
       name: '02-new', card: { critter: 'describe' }, step: '02', title: 'Describe the change', subtitle: 'A title, a few sentences and a mode',
-      narration: 'Make a spec with a title and a few sentences about what the user sees when it is done. Then choose a mode. Autopilot goes to reviewed draft pull requests with no question in between. Guided interviews you, and stops for your approval at each stage. Loop takes one small change at a time.',
-      before: (api) => show(api, still('new-autopilot,new-guided,new-loop')),
-      async run({ page, plan }) {
-        const s = spoken(plan, '02-new');
-        await page.evaluate((t) => window.play(t), [s * 0.6, s * 0.8]);
-      },
+      narration: 'Make a spec with a title and a few sentences about what the user sees when it is done. Then choose a mode. Autopilot writes the spec, stops at the Spec gate for your approval, then goes to reviewed draft pull requests. Guided interviews you, and stops for your approval at each stage. Loop takes one small change at a time.',
+      // One still: the New Spec sheet of 0.11, with the three modes in its Mode picker.
+      // It zooms in on the picker. (The sheet takes no input in 0.11.0, so there is no
+      // still of each mode: reported to the Studio bench.)
+      before: (api) => show(api, still('new', '40,20,1.4')),
+      async run({ page, plan }) { await page.evaluate((s) => window.play(s), spoken(plan, '02-new')); },
     },
     {
-      name: '03-spec', card: { critter: 'spec' }, step: '03', title: 'Spec', subtitle: 'Requirements with scenarios',
-      narration: 'In Spec, Claude writes the spec: a summary, the scope, and requirements with Given, When, Then scenarios. The reader shows each document as Claude writes it.',
-      before: (api) => show(api, still('spec-scenarios', '22,45,1.3')),
-      async run({ page, plan }) { await page.evaluate((s) => window.play(s), spoken(plan, '03-spec')); },
+      name: '03-spec', card: { critter: 'spec' }, step: '03', title: 'Spec', subtitle: 'Requirements and the concept',
+      narration: 'In Spec, Claude writes requirements with Given, When, Then scenarios, and the concept: what you will see when the change is done, and each open decision for you to answer.',
+      before: (api) => show(api, still('spec,concept')),
+      // silencedetect on build/audio/03-spec.mp3 (10.40 s): "and the concept" starts at 5.75 s.
+      // Less the 0.6 s crossfade: the concept still comes in at 5.15 s.
+      async run({ page }) { await page.evaluate((t) => window.play(t), [5.15]); },
     },
     {
       name: '04-plan', card: { critter: 'plan' }, step: '04', title: 'Plan', subtitle: 'The approach, the steps and the tests',
       narration: 'In Plan, Claude studies the code. It writes the approach, the repos that change, the steps, and a test for each scenario.',
-      before: (api) => show(api, still('plan,plan-steps')),
-      async run({ page, plan }) { await page.evaluate((s) => window.play([s * 0.5]), spoken(plan, '04-plan')); },
+      before: (api) => show(api, still('plan', '22,40,1.3')),
+      async run({ page, plan }) { await page.evaluate((s) => window.play(s), spoken(plan, '04-plan')); },
     },
     {
       name: '05-build', card: { critter: 'build' }, step: '05', title: 'Build', subtitle: 'A worktree, a branch, a draft pull request',
       narration: 'In Build, Claude works in its own worktree and branch. It commits each step, pushes, and opens a draft pull request. The Changes section shows each file and its diff.',
       before: (api) => show(api, still('build,changes')),
-      async run({ page, plan }) { await page.evaluate((s) => window.play([s * 0.62]), spoken(plan, '05-build')); },
+      // silencedetect on build/audio/05-build.mp3 (11.05 s): "The Changes section" starts at 8.13 s.
+      // Less the 0.6 s crossfade: the changes still comes in at 7.53 s.
+      async run({ page }) { await page.evaluate((t) => window.play(t), [7.53]); },
     },
     {
-      name: '06-shell', card: { critter: 'shell' }, step: '06', title: 'A shell beside Claude', subtitle: 'In the spec\'s worktree',
-      narration: 'Each spec also has a shell in its worktree. Run the tests, the app or git there. The studio command works in any terminal: here it lists the specs that need you.',
-      before: (api) => show(api, still('shell-tests,shell-studio')),
-      async run({ page, plan }) { await page.evaluate((s) => window.play([s * 0.55]), spoken(plan, '06-shell')); },
-    },
-    {
-      name: '07-check', card: { critter: 'check' }, step: '07', title: 'Check', subtitle: 'A review before yours',
-      narration: 'In Check, a self review reads each pull request with parallel finders. Three verifiers vote on each finding, and a finding needs two of three votes. Here, round one found two problems. Claude fixed both, and round two found nothing.',
+      name: '06-check', card: { critter: 'check' }, step: '06', title: 'Check', subtitle: 'A review before yours',
+      narration: 'In Check, a self review reads each pull request with parallel finders. Two verifiers vote on each finding, and a third breaks a tie. Here, round one found two problems. Claude fixed both, and round two found nothing.',
       before: (api) => show(api, still('check', '28,42,1.3')),
-      async run({ page, plan }) { await page.evaluate((s) => window.play(s), spoken(plan, '07-check')); },
+      async run({ page, plan }) { await page.evaluate((s) => window.play(s), spoken(plan, '06-check')); },
     },
     {
-      name: '08-turn', card: { critter: 'handover' }, step: '08', title: 'Over to you', subtitle: 'Then Review, when you say so',
-      narration: 'The strip at the top says whose turn it is. The Priority panel lists the specs that need you, across all your repos. In Review, Claude shows you the result, works through the reviewers\' comments with you, and merges when you say so.',
-      before: (api) => show(api, still('priority', '30,10,1.35')),
-      async run({ page, plan }) { await page.evaluate((s) => window.play(s), spoken(plan, '08-turn')); },
+      name: '07-review', card: { critter: 'handover' }, step: '07', title: 'Review', subtitle: 'The result, then the merge',
+      narration: 'In Review, Claude shows the built feature beside each scene of the concept. It works through the reviewers\' comments with you, and merges when you say so.',
+      before: (api) => show(api, still('result', '30,30,1.3')),
+      async run({ page, plan }) { await page.evaluate((s) => window.play(s), spoken(plan, '07-review')); },
     },
     {
-      name: '09-areas', card: { critter: 'boxes' }, step: '09', title: 'Areas and projects', subtitle: 'Many repos, one goal',
-      narration: 'Put your repos in areas, each with its color. Fold an area, and it shows how many specs need you. A project collects specs from many repos, with milestones, and a spec can wait for another spec.',
-      before: (api) => show(api, still('areas-sidebar,areas-folded,project-view')),
-      // The folded still comes with "Fold an area" (3.1 s into the voice), and the
-      // project view with "A project" (6.2 s), less the 0.6 s crossfade. Measure
-      // again after a new narration: ffmpeg -i build/audio/09-areas.mp3 -af silencedetect=n=-35dB:d=0.15 -f null -
-      async run({ page }) { await page.evaluate((t) => window.play(t), [2.6, 5.7]); },
+      name: '08-outro', card: { critter: 'thumbsup' }, kind: 'outro', subtitle: 'The guides show the rest',
+      narration: 'Install Spec Studio with Homebrew. The guides show the rest: views, benches, references and more.',
     },
     {
-      name: '10-themes', card: { critter: 'palette' }, step: '10', title: 'Your colors', subtitle: 'The app and its terminals',
-      narration: 'Choose the colors of the app and its terminals from the Ghostty themes, light or dark.',
-      before: (api) => show(api, still('theme,theme-day')),
-      async run({ page, plan }) { await page.evaluate((s) => window.play([s * 0.5]), spoken(plan, '10-themes')); },
-      minSeconds: 9,
-    },
-    {
-      name: '11-outro', card: { critter: 'thumbsup' }, kind: 'outro', subtitle: 'The guides take you through each step',
-      narration: 'Install Spec Studio with Homebrew. The guides on the site take you through each step.',
-    },
-    {
-      name: '12-end', card: { critter: 'merge' }, kind: 'end',
+      name: '09-end', card: { critter: 'merge' }, kind: 'end',
       lines: ['brew install --cask spec-studio-app/tap/spec-studio', 'Guides: spec-studio-app.github.io/site/guides'],
     },
   ],
