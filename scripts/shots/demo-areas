@@ -11,9 +11,9 @@
 # Run it again to start from the same data. TRY names the test copy's folder,
 # SUPPORT the support folder and DEMO the folder of the demo repos (demo-review sets both).
 set -e
-TRY="${TRY:-$HOME/Library/Caches/Spec Studio/try/marketing}"
+TRY="${TRY:-$HOME/Library/Caches/Spec Studio/try/video-0-8}"
 SUPPORT="${SUPPORT:-$TRY/support-areas}"
-DEMO="${DEMO:-/Users/Shared/spec-studio-demo}"
+DEMO="${DEMO:-/Users/Shared/spec-studio-demo/v0.11}"
 NOTES=$DEMO/notes WEB=$DEMO/notes-web SYNC=$DEMO/notes-sync
 st() { SPEC_STUDIO_SUPPORT="$SUPPORT" "$TRY/Spec Studio.app/Contents/Helpers/studio" "$@"; }
 
