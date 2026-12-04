@@ -1,73 +1,73 @@
 WEBVTT
 
-00:00:02.715 --> 00:00:07.171
+00:00:02.715 --> 00:00:06.696
 Spec Studio is a Mac app for spec-driven development with Claude Code.
 
-00:00:07.171 --> 00:00:14.046
+00:00:06.696 --> 00:00:12.839
 Each spec gets its own Claude session, and goes through five stages, from a spec to reviewed pull requests.
 
-00:00:20.223 --> 00:00:25.576
+00:00:17.808 --> 00:00:22.796
 Add a repo, and its specs show in the sidebar, each with its stage and whose turn it is.
 
-00:00:25.576 --> 00:00:28.618
+00:00:22.796 --> 00:00:25.631
 Views at the left edge show the specs you choose.
 
-00:00:28.618 --> 00:00:33.180
+00:00:25.631 --> 00:00:29.882
 Beside them are the reader and the spec's Claude session, a real terminal.
 
-00:00:37.127 --> 00:00:41.091
+00:00:34.712 --> 00:00:38.443
 Make a spec with a title and a few sentences about the change.
 
-00:00:41.091 --> 00:00:42.370
+00:00:38.443 --> 00:00:39.646
 Then choose a mode.
 
-00:00:42.370 --> 00:00:49.723
+00:00:39.646 --> 00:00:46.567
 Autopilot writes the spec, stops at the Spec gate for your approval, then goes on to reviewed draft pull requests.
 
-00:00:49.723 --> 00:00:52.791
+00:00:46.567 --> 00:00:49.455
 Guided interviews you, and stops at each stage.
 
-00:00:52.791 --> 00:00:55.285
+00:00:49.455 --> 00:00:51.802
 Loop takes one small change at a time.
 
-00:00:58.861 --> 00:01:09.403
+00:00:56.446 --> 00:01:06.849
 In Spec, Claude writes requirements with Given, When, Then scenarios, and the concept: what you will see when the change is done, and each open decision for you to answer.
 
-00:01:13.350 --> 00:01:15.579
+00:01:10.935 --> 00:01:13.151
 In Plan, Claude studies the code.
 
-00:01:15.579 --> 00:01:21.523
+00:01:13.151 --> 00:01:19.062
 It writes the approach, the repos that change, the steps, and a test for each scenario.
 
-00:01:25.424 --> 00:01:28.763
+00:01:23.009 --> 00:01:26.423
 In Build, Claude works in its own worktree and branch.
 
-00:01:28.763 --> 00:01:32.596
+00:01:26.423 --> 00:01:30.343
 It commits each step, pushes, and opens a draft pull request.
 
-00:01:32.596 --> 00:01:35.687
+00:01:30.343 --> 00:01:33.504
 The Changes section shows each file and its diff.
 
-00:01:39.914 --> 00:01:44.125
+00:01:37.499 --> 00:01:41.895
 In Check, a self review reads each pull request with parallel finders.
 
-00:01:44.125 --> 00:01:47.854
+00:01:41.895 --> 00:01:45.789
 Two verifiers vote on each finding, and a third breaks a tie.
 
-00:01:47.854 --> 00:01:49.658
+00:01:45.789 --> 00:01:47.673
 Round one found two problems.
 
-00:01:49.658 --> 00:01:52.546
+00:01:47.673 --> 00:01:50.688
 Claude fixed both, and round two found nothing.
 
-00:01:56.818 --> 00:02:00.979
+00:01:54.403 --> 00:01:58.542
 In Review, Claude shows the built feature beside each scene of the concept.
 
-00:02:00.979 --> 00:02:05.363
+00:01:58.542 --> 00:02:02.902
 It works through the reviewers' comments with you, and merges when you say so.
 
-00:02:08.288 --> 00:02:10.534
+00:02:05.874 --> 00:02:08.137
 Install Spec Studio with Homebrew.
 
-00:02:10.534 --> 00:02:14.697
+00:02:08.137 --> 00:02:12.329
 The guides show the rest: views, benches, references and more.

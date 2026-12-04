@@ -7,7 +7,7 @@ export const videos = {
 	app: {
 		file: 'spec-studio',
 		caption: 'Spec Studio in 2½ minutes: the window, the three modes and the five stages, from a spec to a reviewed pull request.',
-		size: '27 MB'
+		size: '26 MB'
 	},
 	relay: {
 		file: 'spec-studio-relay',

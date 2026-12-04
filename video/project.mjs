@@ -56,9 +56,10 @@ export default {
       name: '03-spec', card: { critter: 'spec' }, step: '03', title: 'Spec', subtitle: 'Requirements and the concept',
       narration: 'In Spec, Claude writes requirements with Given, When, Then scenarios, and the concept: what you will see when the change is done, and each open decision for you to answer.',
       before: (api) => show(api, still('spec,concept')),
-      // silencedetect on build/audio/03-spec.mp3 (10.40 s): "and the concept" starts at 5.75 s.
-      // Less the 0.6 s crossfade: the concept still comes in at 5.15 s.
-      async run({ page }) { await page.evaluate((t) => window.play(t), [5.15]); },
+      // The word times of build/audio/03-spec.mp3 (whisper --word_timestamps, base.en): "and the
+      // concept" starts at 4.78 s, with no pause before it. Less the 0.6 s crossfade: the concept
+      // still comes in at 4.18 s. Measure again after each `demo narrate` or `demo all`: each makes a new voice. Then run `demo build` and `demo splash`, which keep it.
+      async run({ page }) { await page.evaluate((t) => window.play(t), [4.18]); },
     },
     {
       name: '04-plan', card: { critter: 'plan' }, step: '04', title: 'Plan', subtitle: 'The approach, the steps and the tests',
@@ -70,9 +71,10 @@ export default {
       name: '05-build', card: { critter: 'build' }, step: '05', title: 'Build', subtitle: 'A worktree, a branch, a draft pull request',
       narration: 'In Build, Claude works in its own worktree and branch. It commits each step, pushes, and opens a draft pull request. The Changes section shows each file and its diff.',
       before: (api) => show(api, still('build,changes')),
-      // silencedetect on build/audio/05-build.mp3 (11.05 s): "The Changes section" starts at 8.13 s.
-      // Less the 0.6 s crossfade: the changes still comes in at 7.53 s.
-      async run({ page }) { await page.evaluate((t) => window.play(t), [7.53]); },
+      // build/audio/05-build.mp3: "The Changes section" starts at 7.74 s, the end of a pause
+      // (silencedetect n=-35dB d=0.15; whisper gives 7.76 s). Less the 0.6 s crossfade: the
+      // changes still comes in at 7.14 s. Measure again after each `demo narrate` or `demo all`: each makes a new voice. Then run `demo build` and `demo splash`, which keep it.
+      async run({ page }) { await page.evaluate((t) => window.play(t), [7.14]); },
     },
     {
       name: '06-check', card: { critter: 'check' }, step: '06', title: 'Check', subtitle: 'A review before yours',
