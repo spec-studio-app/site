@@ -1,0 +1,118 @@
+#!/bin/sh
+# demo-review [setup|review]: the demo data of the app video for Spec Studio 0.11
+# and later, in its own folders, never in your own and never in the shared notes
+# demo.
+#
+# setup (the default) makes:
+#   - $DEMO (default /Users/Shared/spec-studio-demo/v0.11): a local clone of the
+#     notes demo, with origin on GitHub, the run files of the demo spec open-count
+#     (its old state.json, activity.jsonl and review rounds), and its worktree
+#     notes-open-count on spec/open-count. A build with the built-in store
+#     imports these run files once and moves them to a backup folder, so the
+#     shared notes demo stays as it is.
+#   - the repos notes-web and notes-sync, three areas and two collections, with
+#     ./demo-areas, in the support folder $SUPPORT (default $TRY/support-review).
+#   - concept.md (the walkthrough and two answered decisions) and result.md
+#     (the build, scene by scene, with a real screenshot of the notes page) in
+#     the docs of open-count. They are not committed: `git -C
+#     $DEMO/notes-open-count status` shows them.
+# review moves open-count from Check to Review in $SUPPORT, for the Result still. It
+# runs with a stub gh, so the demo PR on GitHub stays a draft.
+# Run setup again to start from the same data.
+set -e
+S=$(cd "$(dirname "$0")" && pwd)
+TRY="${TRY:-$HOME/Library/Caches/Spec Studio/try/video-0-8}"
+export TRY
+export SUPPORT="${SUPPORT:-$TRY/support-review}"
+export DEMO="${DEMO:-/Users/Shared/spec-studio-demo/v0.11}"
+SRC=/Users/Shared/spec-studio-demo/notes
+NOTES=$DEMO/notes WT=$DEMO/notes-open-count DOCS=$DEMO/notes-open-count/specs/open-count
+st() { SPEC_STUDIO_SUPPORT="$SUPPORT" "$TRY/Spec Studio.app/Contents/Helpers/studio" "$@"; }
+
+if [ "${1:-setup}" = review ]; then
+  # The Check gate marks the PRs ready for review with gh. The demo PR on GitHub must
+  # stay a draft, so this approve runs with a gh that does nothing.
+  STUB="$TRY/no-gh"; mkdir -p "$STUB"
+  printf '#!/bin/sh\necho "demo-review: gh $1 $2 skipped" >&2\n' > "$STUB/gh"; chmod +x "$STUB/gh"
+  PATH="$STUB:$PATH" st --home "$NOTES" --spec open-count approve --force "demo data" >/dev/null
+  st --home "$NOTES" --spec open-count status awaiting-approval --note "Review the Result, then merge." >/dev/null
+  st --home "$NOTES" --spec open-count show | head -5
+  exit 0
+fi
+
+rm -rf "$DEMO"
+mkdir -p "$DEMO"
+git clone -q "$SRC" "$NOTES"
+git -C "$NOTES" remote set-url origin "$(git -C "$SRC" remote get-url origin)"
+git -C "$NOTES" fetch -q "$SRC" spec/open-count:spec/open-count
+# The run files are git-ignored, so the clone has none: copy those of open-count.
+mkdir -p "$NOTES/specs/open-count"
+for f in state.json activity.jsonl reviews; do
+  [ -e "$SRC/specs/open-count/$f" ] && cp -R "$SRC/specs/open-count/$f" "$NOTES/specs/open-count/"
+done
+git -C "$NOTES" worktree add -q "$WT" spec/open-count
+# The demo's Claude session runs in this clone: its state names the clone, its
+# conversation is copied to the clone's Claude project folder (so the app resumes
+# it), and a push from the clone fails, so nothing reaches the demo on GitHub.
+sed -i '' -e "s#\"$SRC#\"$NOTES#g" -e "s#\"$(dirname "$SRC")\"#\"$DEMO\"#g" "$NOTES/specs/open-count/state.json"
+git -C "$NOTES" remote set-url --push origin no-push-from-the-video-demo
+ID=$(python3 -c "import json,sys; print(next(s['id'] for s in json.load(open(sys.argv[1]))['sessions'] if s['kind']=='spec'))" "$NOTES/specs/open-count/state.json")
+OLD="$HOME/.claude/projects/$(printf %s "$SRC" | tr '/.' '--')/$ID.jsonl"
+NEW="$HOME/.claude/projects/$(printf %s "$NOTES" | tr '/.' '--')"
+[ -f "$OLD" ] && mkdir -p "$NEW" && cp "$OLD" "$NEW/"
+
+"$S/demo-areas" >/dev/null
+
+# The concept and the result of open-count, as the 0.11 stages write them.
+cat > "$DOCS/concept.md" <<'MD'
+# The concept
+
+1. You open the notes page. Three notes are open and two are done. A badge next to the Notes heading shows **3**, and the tab title is "Notes (3)".
+2. You add the note "Buy milk". The badge changes to **4**, and the title to "Notes (4)".
+3. You mark all four notes done. The badge goes away, and the title is "Notes".
+
+## What does not change
+- The list of notes, and how the notes are stored.
+
+## Decisions
+
+### Where does the count show?
+- Options: a badge next to the heading and the page title; the page title only.
+- Recommended: a badge next to the heading and the page title, because a background tab shows the title only.
+- Answer: a badge next to the heading and the page title.
+
+### What shows when every note is done?
+- Options: no badge; a badge with 0.
+- Recommended: no badge, because 0 open notes needs no mark.
+- Answer: no badge.
+MD
+cat > "$DOCS/result.md" <<'MD'
+# The result: Count the open notes
+
+### 1. The badge on page load
+
+![The notes page with the badge 3 next to the Notes heading](design/result/badge.png)
+
+The tab title is "Notes (3)".
+
+### 2. An added note
+
+The badge changes to 4, and the title to "Notes (4)": the tests "R1.S2: badge counts an added note" and "R2.S2: title follows added and done notes" pass.
+
+### 3. Every note done
+
+The badge goes away, and the title is "Notes": the tests "R1.S4: badge hides when the last open note is done" and "R2.S3: plain title when nothing is open" pass.
+
+## Evidence
+
+- `node --test test/open-count.test.js` passes: 9 tests.
+- The screenshot comes from `index.html` on spec/open-count, with three open notes and two done notes.
+
+## Differences from the concept
+
+None.
+MD
+mkdir -p "$DOCS/design/result"
+# A real screenshot of the build: the notes page on the spec branch, with demo notes in localStorage.
+( cd "$S/../.." && node "$S/notes-shot.mjs" "$WT/index.html" "$DOCS/design/result/badge.png" )
+ls "$DOCS" "$DOCS/design/result"

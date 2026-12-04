@@ -1,0 +1,11 @@
+#!/bin/sh
+# ui <file.applescript>: runs an AppleScript through Ghostty, which has the
+# Accessibility permission. In the script, PID is the test copy's pid (try.pid).
+# The script's result goes to stdout. Example: the New Spec sheet stills (README.md).
+S=$(cd "$(dirname "$0")" && pwd)
+sed "s/PID/$(cat "$S/try.pid")/g" "$1" > "$S/ui-run.scpt"
+printf '#!/bin/sh\nosascript "%s/ui-run.scpt" > "%s/ui.log" 2>&1; echo "exit $?" >> "%s/ui.log"\n' "$S" "$S" "$S" > "$S/ui-run.sh"
+chmod +x "$S/ui-run.sh"; rm -f "$S/ui.log"
+open -na Ghostty --args --quit-after-last-window-closed=true --window-position-x=1400 --window-position-y=700 --window-width=10 --window-height=4 -e "$S/ui-run.sh"
+for i in $(seq 1 120); do grep -qs '^exit' "$S/ui.log" && break; sleep 0.5; done
+cat "$S/ui.log"; grep -q '^exit 0' "$S/ui.log"

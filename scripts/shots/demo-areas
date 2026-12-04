@@ -8,11 +8,12 @@
 #   - the demo collections "Shared lists" and "Website launch", with specs from
 #     the three repos, made with `studio collection`, and a spec that waits for
 #     another spec, made with `studio wait`.
-# Run it again to start from the same data. TRY names the test copy's folder.
+# Run it again to start from the same data. TRY names the test copy's folder,
+# SUPPORT the support folder and DEMO the folder of the demo repos (demo-review sets both).
 set -e
 TRY="${TRY:-$HOME/Library/Caches/Spec Studio/try/marketing}"
-SUPPORT="$TRY/support-areas"
-DEMO=/Users/Shared/spec-studio-demo
+SUPPORT="${SUPPORT:-$TRY/support-areas}"
+DEMO="${DEMO:-/Users/Shared/spec-studio-demo}"
 NOTES=$DEMO/notes WEB=$DEMO/notes-web SYNC=$DEMO/notes-sync
 st() { SPEC_STUDIO_SUPPORT="$SUPPORT" "$TRY/Spec Studio.app/Contents/Helpers/studio" "$@"; }
 
@@ -27,11 +28,16 @@ for repo in "$WEB" "$SYNC"; do
   git -C "$repo" -c user.name=Demo -c user.email=demo@example.com commit -qm "First commit"
 done
 printf '[\n  {"path": "%s"},\n  {"path": "%s"},\n  {"path": "%s"}\n]\n' "$NOTES" "$WEB" "$SYNC" > "$SUPPORT/repos.json"
+# Spec Studio 0.6 and later: the CLI imports the old run files of its home repo
+# (the notes demo's open-count) into the store before its first call.
+st --home "$NOTES" specs >/dev/null 2>&1
 
 # spec <repo> <slug> <title> <stage> <status>: a demo spec at a stage, with its status.
 spec() {
   printf 'A demo spec.\n\n## Scope\n\n### In scope\n- %s\n\n## Requirements\n\n### R1 %s\nThe notes app does it.\n\n#### R1.S1 It works\n- Given a list\n- When the user asks\n- Then the app does it\n' "$3" "$3" |
     st new "$3" --home "$1" --slug "$2" --mode guided --description - >/dev/null
+  # Spec Studio 0.10 and later approve a spec only with a concept.
+  printf '# The concept\n\n1. You open the notes app, and it does it: %s.\n\n## Decisions\n\nNo decision.\n' "$3" > "$1/specs/$2/concept.md"
   [ "$4" = spec ] || printf '# Plan: %s\n\n## Approach\nA demo plan.\n\n## Steps\n1. %s: the change. Covers R1.\n\n## Tests\n- R1.S1: a test.\n' "$3" "$(basename "$1")" > "$1/specs/$2/plan.md"
   for next in plan build; do
     [ "$4" = spec ] && break

@@ -1,13 +1,20 @@
 #!/bin/sh
-# shoot <suffix>: the reader on each section, one window capture each, into shots/.
+# shoot <suffix> [section:name ...]: the reader on each section, one window capture each,
+# into shots/<name><suffix>.png. With no sections: spec, concept, plan, build, changes
+# and check. TRY, SUPPORT and DEMO name the test copy, its support folder and the demo
+# repos (see demo-review). Take the Result after `./demo-review review`:
+#   ./shoot -dark result:result
 S=$(cd "$(dirname "$0")" && pwd)
-TRY="$HOME/Library/Caches/Spec Studio/try/marketing"
-st() { SPEC_STUDIO_SUPPORT="$TRY/support" "$TRY/Spec Studio.app/Contents/Helpers/studio" --home /Users/Shared/spec-studio-demo/notes --spec open-count "$@"; }
+TRY="${TRY:-$HOME/Library/Caches/Spec Studio/try/video-0-8}"
+SUPPORT="${SUPPORT:-$TRY/support-review}"
+DEMO="${DEMO:-/Users/Shared/spec-studio-demo/v0.11}"
+st() { SPEC_STUDIO_SUPPORT="$SUPPORT" "$TRY/Spec Studio.app/Contents/Helpers/studio" --home "$DEMO/notes" --spec open-count "$@"; }
 mkdir -p "$S/shots"
 W=$("$S/windows" "$(cat "$S/try.pid")" | head -1 | cut -d' ' -f1)
-for pair in "spec:autopilot" "plan:plan" "check:review" "build:window"; do
+suffix=$1; shift
+[ $# -gt 0 ] || set -- spec:spec concept:concept plan:plan build:build changes:changes check:check
+for pair in "$@"; do
   st focus "${pair%%:*}" >/dev/null; sleep 2
-  "$S/cap" -x -o -l "$W" "$S/shots/${pair#*:}$1.png" >/dev/null
+  "$S/cap" -x -o -l "$W" "$S/shots/${pair#*:}$suffix.png" >/dev/null
 done
-"$S/cap" -x -o -l "$W" "$S/shots/repo-added$1.png" >/dev/null
 ls "$S/shots"
