@@ -56,8 +56,6 @@ To use plugin-temporal, make the payload keys. plugin-temporal encrypts every Te
 docker run --rm ghcr.io/spec-studio-app/relay keys
 ```
 
-When the Mac uses plugin-temporal on the same Temporal server, namespace, deploy ID, payload keys and bucket, the Mac and the relay share one store. See [Share the store with the Mac](/guides/backends/#share-the-store-with-the-mac).
-
 You have a relay older than 0.8.0? Upgrade the image and keep your settings. The first start moves your data one time, and you do not pair again. See [Upgrade from a relay with a built-in store](/guides/backends/#upgrade-from-a-relay-with-a-built-in-store).
 
 ## Step 3: Choose a bucket (optional)
@@ -139,19 +137,19 @@ The session answers with `studio message`, and you read the answer with `read_me
 
 ## Messages between sessions
 
-The sessions on your Mac can also talk to each other. These messages go directly from one session to the other on the Mac, so they also work with no relay. Each session knows this from its start. A session sends a message when it helps the work: its spec waits for another spec, two specs change the two sides of an API, it has a question for the desk of a repo, or it hands off work.
+The sessions on your Mac can also talk to each other. These messages go directly from one session to the other on the Mac, so they also work with no relay. Each session knows this from its start. A session sends a message when it helps the work: its spec waits for another spec, two specs change the two sides of an API, it has a question for the bench of a repo, an area or a view, or it hands off work.
 
-- `studio sessions` lists the specs and desks with a running session, with the address of each one.
-- `studio send --to <address> "<text>"` sends a message. The address is a slug, `<repo path>#<slug>` for a spec of another repo, `desk`, or `desk:<repo path>`. `--urgent` and `--fyi` are hints; the receiver decides the priority.
+- `studio sessions` lists the specs and benches with a running session, with the address of each one.
+- `studio send --to <address> "<text>"` sends a message. The address is a slug, `<repo path>#<slug>` for a spec of another repo, `bench` for the bench of this repo, `bench:<repo path>`, or `view-<id>`, `area-<id>` and `workspace` for the bench of a view, an area or the workspace. `--urgent` and `--fyi` are hints; the receiver decides the priority.
 - `studio send --reply-to <id> "<text>"` answers. `--ack` marks a pure acknowledgment, which gets no answer.
 
-The message reaches the other session as "Message from spec `<slug>` (via Spec Studio, id …)", or "Message from desk of `<repo>` (via Spec Studio, id …)" from a desk, with the same priority rules as a message from Claude AI. An acknowledgment (`--ack`) gets no answer. A chain of replies between two sessions stops after 6 messages, and the session asks you before it sends more. The Activity tab of each spec shows the messages that it sent and got, with the time of the delivery and the answer. These messages do not go into the inbox of Claude AI, and `read_messages` does not show them. Their text is in the activity of each spec, which the relay syncs, so `read_spec` can show it in the recent events.
+The message reaches the other session as "Message from spec `<slug>` (via Spec Studio, id …)", or "Message from `<name>` bench (via Spec Studio, id …)" from a bench, with the same priority rules as a message from Claude AI. An acknowledgment (`--ack`) gets no answer. A chain of replies between two sessions stops after 6 messages, and the session asks you before it sends more. The Activity tab of each spec shows the messages that it sent and got, with the time of the delivery and the answer. These messages do not go into the inbox of Claude AI, and `read_messages` does not show them. Their text is in the activity of each spec, which the relay syncs, so `read_spec` can show it in the recent events.
 
 ## The Temporal Web UI
 
 This section is for plugin-temporal only. A relay on plugin-json has no codec endpoints.
 
-The payloads in Temporal are encrypted. The Web UI can show the payloads of the spec and desk workflows through the relay's codec endpoints:
+The payloads in Temporal are encrypted. The Web UI can show the payloads of the spec workflows and of the bench workflows (their type is still `deskWorkflow`) through the relay's codec endpoints:
 
 1. Set `UI_ORIGIN` to the origin of the Web UI, for example `https://cloud.temporal.io` or `http://localhost:8233`.
 2. Open `https://relay.example.com/codec/signin` and sign in with the owner password. The sign-in lasts 12 hours.
