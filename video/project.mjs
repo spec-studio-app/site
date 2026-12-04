@@ -21,7 +21,7 @@ export default {
   music: { path: process.env.MUSIC ?? null },
   browser: { profile: null, headless: true, viewport: { width: 1920, height: 1080 } },
   video: { background: '#16161e' },
-  timing: { cardBeats: 6, holdBeats: 4 },
+  timing: { cardBeats: 5, holdBeats: 4, gap: 0.3, endBars: 3 },
 
   async setup({ settle }) {
     serve(root, 4210);
@@ -45,7 +45,7 @@ export default {
     },
     {
       name: '02-new', card: { critter: 'describe' }, step: '02', title: 'Describe the change', subtitle: 'A title, a few sentences and a mode',
-      narration: 'Make a spec with a title and a few sentences about what the user sees when it is done. Then choose a mode. Autopilot writes the spec, stops at the Spec gate for your approval, then goes to reviewed draft pull requests. Guided interviews you, and stops for your approval at each stage. Loop takes one small change at a time.',
+      narration: 'Make a spec with a title and a few sentences about the change. Then choose a mode. Autopilot writes the spec, stops at the Spec gate for your approval, then goes on to reviewed draft pull requests. Guided interviews you, and stops at each stage. Loop takes one small change at a time.',
       // One still: the New Spec sheet of 0.11, with the three modes in its Mode picker.
       // It zooms in on the picker. (The sheet takes no input in 0.11.0, so there is no
       // still of each mode: reported to the Studio bench.)
@@ -76,7 +76,7 @@ export default {
     },
     {
       name: '06-check', card: { critter: 'check' }, step: '06', title: 'Check', subtitle: 'A review before yours',
-      narration: 'In Check, a self review reads each pull request with parallel finders. Two verifiers vote on each finding, and a third breaks a tie. Here, round one found two problems. Claude fixed both, and round two found nothing.',
+      narration: 'In Check, a self review reads each pull request with parallel finders. Two verifiers vote on each finding, and a third breaks a tie. Round one found two problems. Claude fixed both, and round two found nothing.',
       before: (api) => show(api, still('check', '28,42,1.3')),
       async run({ page, plan }) { await page.evaluate((s) => window.play(s), spoken(plan, '06-check')); },
     },
