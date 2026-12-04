@@ -2,7 +2,8 @@
 # demo-areas: the demo data of the areas and collections stills, in its own
 # support folder ($TRY/support-areas), never in your own. It makes:
 #   - two more demo repos next to the notes demo, local git repos with no remote:
-#     /Users/Shared/spec-studio-demo/notes-web and notes-sync, each with demo specs;
+#     $DEMO/notes-web and $DEMO/notes-sync (default DEMO: /Users/Shared/spec-studio-demo/v0.11),
+#     each with demo specs. A new run deletes and makes them again;
 #   - repos.json with the three repos;
 #   - areas.json with three areas: "Notes app", "Website" and "Sync";
 #   - the demo collections "Shared lists" and "Website launch", with specs from

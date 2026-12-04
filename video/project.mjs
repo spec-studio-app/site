@@ -3,6 +3,9 @@
 //
 //   MUSIC=<bed.mp3> <demo-video-tool>/bin/demo all video
 //
+// `demo all` makes a new voice: then measure the still times of 03-spec and
+// 05-build again, and build with `demo build` (video/README.md, Build).
+//
 // video/README.md says how the stills and clips were made.
 import { root, serve, show, spoken, stage, stopServers } from './stage.mjs';
 

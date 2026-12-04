@@ -28,6 +28,15 @@ Both record `stage.html`, which shows one thing for each scene:
 export MUSIC=<an instrumental bed, at least 3 minutes> PLAYWRIGHT_DIR=$PWD
 <demo-video-tool>/bin/demo all video
 <demo-video-tool>/bin/demo all video/relay
+```
+
+`demo all` (and `demo narrate`) makes a NEW voice each time, so the times of the stills in turn (scenes 03 and 05 of `project.mjs`) are then wrong. After each new voice:
+
+1. Find the words in the new voice: `whisper video/build/audio/<scene>.mp3 --model base.en --word_timestamps True --output_format json`, and `ffmpeg -i video/build/audio/<scene>.mp3 -af silencedetect=n=-35dB:d=0.15 -f null -` for the pauses.
+2. Set each time in `project.mjs` to the start of its words, less the 0.6 s crossfade, and update the comment of the scene.
+3. Build again with `demo build video` and `demo splash video`. They keep the voice.
+
+```sh
 node video/check-frames.mjs video          # video/build/contact-sheet.png
 node video/check-frames.mjs video/relay    # video/relay/build/contact-sheet.png
 video/publish.sh          # static/video/spec-studio.*
