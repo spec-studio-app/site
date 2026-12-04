@@ -1,6 +1,6 @@
-# The app video and guides for 0.8
+# The app video and guides for 0.11
 
-The app video (`video/project.mjs`) shows Spec Studio as it was on 2026-11-28. Fifteen app PRs merged after that, and most of them change what the video shows: the sidebar, the Priority panel, projects, autopilot and the backend. This change makes the app video again for Spec Studio 0.8, at about its current length, and corrects the guides that describe the old backend. The relay video does not change.
+The app video (`video/project.mjs`) shows Spec Studio as it was on 2026-11-28. Since then, Spec Studio 0.5 to 0.11 changed most of what the video shows: the sidebar, the Priority panel, projects, autopilot, the stages and the backend. This change makes the app video again for Spec Studio 0.11, at about its current length, and corrects the guides that describe the old backend. The relay video does not change.
 
 ## Problem
 
@@ -10,9 +10,12 @@ The app video (`video/project.mjs`) shows Spec Studio as it was on 2026-11-28. F
   - Scene 02 says that autopilot "goes to reviewed draft pull requests with no question in between". Since app #59, autopilot stops at the Spec gate.
   - Scene 08 shows the Priority panel. Views replaced it (app #56).
   - Scene 09 is "Areas and projects". Collections replaced projects (app #48), and collections are now views (app #56). `scripts/shots/README.md` says that the `areas-folded` still is old.
-  - Benches (app #60) and sessions that talk to each other (app #58) are not in the video.
+  - Benches (app #60, view benches in 0.9) and sessions that talk to each other (app #58) are not in the video.
+  - Scene 08 says "In Merge". Since 0.10, Review replaces Merge: Claude writes the Result, then works through the reviewers' comments and merges.
+  - Scene 03 shows the spec only. Since 0.10, the Spec stage also shows the Concept (the walkthrough, the prototype and the decisions), in a tab beside the spec.
+  - Scene 07 says that three verifiers vote on each finding. Since 0.11, the third verifier votes only when the first two disagree, and the Check panel shows one part for each repo.
   - The guides `backend-plugins.md`, `backends.md` and `app.md` say that the app runs a backend plugin. Since app #52, the app has one built-in store and runs no plugin.
-- The result we want: each frame of the app video shows the app as it is in 0.8, each sentence of the narration is true for 0.8, and the guides describe the built-in store.
+- The result we want: each frame of the app video shows the app as it is in 0.11, each sentence of the narration is true for 0.11, and the guides describe the built-in store.
 
 ## The scenes
 
@@ -21,11 +24,12 @@ The app video (`video/project.mjs`) shows Spec Studio as it was on 2026-11-28. F
 | 00 | Intro | None | As now |
 | 01 | One window | New stills: the rail, a view, two-line spec rows | "Add a repo, and its specs show in the sidebar, each with its stage and whose turn it is. Views at the left edge show the specs you choose. Beside them are the reader and the spec's Claude session, a real terminal." |
 | 02 | Describe the change | New stills of the three modes. New narration. | "...Autopilot writes the spec, stops at the Spec gate for your approval, then goes to reviewed draft pull requests. Guided interviews you, and stops for your approval at each stage. Loop takes one small change at a time." |
-| 03 | Spec | New still that shows the result and the decisions. New narration. | "In Spec, Claude writes what you will see when the change is done, asks each open decision, and writes requirements with Given, When, Then scenarios." |
-| 04–07 | Plan, Build, Shell, Check | New stills, with the new sidebar | As now |
-| 08 | Over to you | New stills: the turn strip, the Priority view, the result page (app #61). New narration. | "The strip at the top says whose turn it is. A view lists the specs that need you, across all your repos. The result page shows what the change gives you. In Merge, Claude works through the reviewers' comments with you, and merges when you say so." |
+| 03 | Spec | New stills: the spec, and the Concept tab with its decisions. New narration. | "In Spec, Claude writes requirements with Given, When, Then scenarios, and the concept: what you will see when the change is done, and each open decision for you to answer." |
+| 04–06 | Plan, Build, Shell | New stills, with the new sidebar | As now |
+| 07 | Check | New stills: the Check panel with one part for each repo. New narration. | "In Check, a self review reads each pull request with parallel finders. Two verifiers vote on each finding, and a third breaks a tie. Here, round one found two problems. Claude fixed both, and round two found nothing." |
+| 08 | Over to you | New stills: the turn strip, the Priority view, the Result in Review. New title "Over to you", new subtitle "Then Review, when you say so". New narration. | "The strip at the top says whose turn it is. A view lists the specs that need you, across all your repos. In Review, Claude shows the built feature beside the concept, works through the reviewers' comments with you, and merges when you say so." |
 | 09 | Views and collections (was Areas and projects) | New stills: areas with colors, the rule editor, a collection view, a spec that waits for another spec. New narration and new timings. | "Put your repos in areas, each with its color. A view is a rule over status, areas and collections, pinned to the rail. A collection gathers specs from many repos, and a spec can wait for another spec." |
-| 10 | Benches (new) | New stills: a repo bench, an area bench and the reach in the sidebar | "A bench is a Claude session for a repo, an area or your whole workspace. Use it to chat, find things, run one-off tasks, or manage specs." |
+| 10 | Benches (new) | New stills: a repo bench, a view bench and the reach in the sidebar | "A bench is a Claude session for a repo, an area, a view or your whole workspace. Use it to chat, find things, run one-off tasks, or manage specs." |
 | 11 | Sessions talk (new) | New stills: `studio send` in one session, the message in another, and triage | "Sessions send each other messages, and Claude AI can message them through the relay. Each session triages what comes in." |
 | 12 | Your colors (was 10) | New stills, with the new sidebar | As now |
 | 13–14 | Outro, end (were 11–12) | None | As now |
@@ -34,19 +38,20 @@ The app video (`video/project.mjs`) shows Spec Studio as it was on 2026-11-28. F
 
 ### In scope
 - New stills for scenes 01 to 12. Changes to `scripts/shots/` and its demo data for views, benches and messages.
-- New narration and new timings for scenes 01, 02, 03, 08, 09, 10 and 11.
+- New narration and new timings for scenes 01, 02, 03, 07, 08, 09, 10 and 11.
 - The new scenes 10 and 11 in `video/project.mjs`.
 - `video/README.md`, `scripts/shots/README.md`, and the length and size of the video in `src/lib/videos.ts`.
 - The guides `backend-plugins.md`, `backends.md` and `app.md`: the built-in store in place of the backend plugin.
+- In `relay.md`, only the sentence that links to "Share the store with the Mac", which goes.
 
 ### Out of scope
-- The relay video and the relay guide.
+- The relay video, and the relay guide except that one sentence.
 - New critters or a new theme.
-- Scenes for pause and archive, recording, the history scrubber or the usage ring.
+- Scenes for pause and archive, recording, the history scrubber, the usage ring, token spend, references or the All view.
 
 ## Requirements
 
-### R1 Each frame shows the app as it is in 0.8
+### R1 Each frame shows the app as it is in 0.11
 #### R1.S1 The sidebar
 - Given the built video
 - When a person looks at each frame of the contact sheet that shows the app window
@@ -58,7 +63,7 @@ The app video (`video/project.mjs`) shows Spec Studio as it was on 2026-11-28. F
 - When `node video/check-frames.mjs video` runs
 - Then the check passes
 
-### R2 Each sentence of the narration is true for 0.8
+### R2 Each sentence of the narration is true for 0.11
 #### R2.S1 Autopilot
 - Given the narration of scene 02
 - When a person compares it with the app's mode text
@@ -66,7 +71,7 @@ The app video (`video/project.mjs`) shows Spec Studio as it was on 2026-11-28. F
 
 #### R2.S2 No old names
 - Given the narration and the titles of all scenes
-- When a person searches them for "Priority panel", "project" and "plugin"
+- When a person searches them for "Priority panel", "project", "plugin", "In Merge" and "three verifiers"
 - Then no result is found
 
 #### R2.S3 The timings follow the narration
@@ -78,7 +83,7 @@ The app video (`video/project.mjs`) shows Spec Studio as it was on 2026-11-28. F
 #### R3.S1 Benches
 - Given scene 10
 - When it plays
-- Then it shows a repo bench and an area bench, and the sidebar shows the reach of the selected bench
+- Then it shows a repo bench and a view bench, and the sidebar shows the reach of the selected bench
 
 #### R3.S2 Messages
 - Given scene 11
@@ -114,16 +119,16 @@ The app video (`video/project.mjs`) shows Spec Studio as it was on 2026-11-28. F
 
 ## Edge cases
 
-- The app changes again before the video is published: the stills use 0.8. A later change gets its own spec.
-- `backend-plugins.md` has no purpose without plugins in the app. Its URL stays, and the page describes the built-in store (see the decision in `result.md`).
+- The app changes again before the video is published: the stills use 0.11. A later change gets its own spec.
+- `backend-plugins.md` has no purpose without plugins in the app. Its URL stays, and the page describes the built-in store (see the decision in `concept.md`).
 - `backends.md` has the section "Share the store with the Mac". The Mac has no plugin-temporal now, so the section goes, and each link to its anchor goes too.
 - The demo data needs a running bench and a message between two sessions: start two demo Claude sessions in the test copy, and capture the actual app. Do not use a mock, a prototype or the site's SVG animations. `scripts/shots/README.md` says how.
 
 ## Assumptions
 
 - The narration in the scene table is a draft. Each sentence is checked against the app before the voice is made.
-- The test copy of 0.8 can show views, benches and the result page with the demo data.
+- The test copy of 0.11 can show views, benches, the Concept and the Result with the demo data.
 
 ## Depends on
 
-- The app at Spec Studio 0.8 (app #43 to #63).
+- The app at Spec Studio 0.11.0 (tag `v0.11.0`).
