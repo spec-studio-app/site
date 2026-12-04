@@ -1,7 +1,7 @@
 import { expect, test, type APIRequestContext } from '@playwright/test';
 
 // R7.S4: every link and image of the launch page and the guides works.
-const pages = ['./', './changelog/', './guides/', './guides/get-started/', './guides/app/', './guides/relay/', './guides/backends/'];
+const pages = ['./', './changelog/', './guides/', './guides/get-started/', './guides/app/', './guides/relay/', './guides/backends/', './guides/backend-plugins/'];
 
 async function status(request: APIRequestContext, url: string): Promise<number> {
 	for (let attempt = 0; ; attempt++) {

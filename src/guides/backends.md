@@ -97,19 +97,6 @@ TEMPORAL_AUTH=plain
 
 To try plugin-temporal on one machine, Docker Compose can run a local Temporal dev server for you (see [Docker Compose](#docker-compose)).
 
-### Share the store with the Mac
-
-plugin-temporal gives a store ID: `temporal:<namespace>/<namespace ID>/<deploy ID>`. The relay sends it to the Mac in its welcome. When the Mac's plugin-temporal gives the same store ID, the Mac and the relay use one store.
-
-To get the same store ID on the Mac, open **Spec Studio > Settings > Backend**, choose plugin-temporal, and set:
-
-- the same Temporal server, namespace (`TEMPORAL_NAMESPACE`) and `deploy_id` (`DEPLOY_ID`). The store ID holds the namespace ID, which comes from the server, so a namespace of the same name on another server gives another store ID;
-- the same payload keys (`PAYLOAD_KEYS`);
-- the same task queue (`TASK_QUEUE`, `task_queue`), when you set one: each side starts and runs the workflows on its own task queue;
-- the same bucket (`BUCKET_*`), so that each side can read the blobs and the exports of the other;
-- the same plugin-temporal version as the relay image;
-- an address of that Temporal that the Mac can reach. The address is not part of the store ID.
-
 Keep the Temporal frontend private. Reach it over a VPN or a private network, or use TLS with mTLS or an API key (`TEMPORAL_AUTH`). Do not open a frontend with `TEMPORAL_AUTH=plain` to the internet: anyone who reaches it can read the workflow list and stop or delete the workflows, and these workflows are the only store of your specs.
 
 ## Another plugin
