@@ -12,7 +12,7 @@ const SPEC = 'open-count';
 /** The crew of the empty window, as in CritterParty.swift. */
 const CREW = ['maple', 'gizmo', 'poppy', 'pickle', 'truffle', 'dumpling', 'waffle'];
 
-/** The rail of pinned views at the left edge of the sidebar: Active (selected), Priority with its badge, Shipped, and ＋. */
+/** The rail of pinned views at the left edge of the sidebar: All (selected), Priority with its badge, Shipped, and ＋. */
 function rail(badge = 0): string {
 	return (
 		`<div class="rp-rail"><span class="on">${icon.folder}</span>` +
@@ -22,7 +22,7 @@ function rail(badge = 0): string {
 
 /** The head of the sidebar, as in the app: the view's name, its rule as a dim line under it, and "⋯". */
 const viewHead = (moreClass = '') =>
-	`<div class="rp-viewhead"><div><div class="rp-viewname">Active</div><div class="rp-viewrule">Active · all areas</div></div>` +
+	`<div class="rp-viewhead"><div><div class="rp-viewname">All</div><div class="rp-viewrule">Every open spec</div></div>` +
 	`<span class="rp-more ${moreClass}">⋯</span></div>`;
 
 /** A spec row of the sidebar. */
@@ -71,9 +71,8 @@ function repoAdded(label: string): string {
 		titlebar('Spec Studio') +
 		`<aside class="rp-sidebar rp-withrail" style="height:302px">${rail()}<div class="rp-sidebody">` +
 		viewHead(press) +
-		// As in the app: a repo with no spec folds into one line of the Active view.
-		`<div class="rp-none ${repo}">No specs match this view.</div>` +
-		`<div class="rp-none ${repo}">+ 1 repo with no open specs</div>` +
+		// As in the app (0.11): a repo with no spec folds into one line of the All view.
+		`<div class="rp-none ${repo}">+ 1 quiet repo</div>` +
 		`<div style="flex:1"></div></div></aside>`;
 	return r.svg(320, 330, label, html, 'rp-window');
 }

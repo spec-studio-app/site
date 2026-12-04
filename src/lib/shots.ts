@@ -11,7 +11,7 @@ import { asset } from '$app/paths';
 type Shot = { width: number; height: number; narrow?: boolean };
 
 export const shots = {
-	// The sidebar only: the Active view with the rail (SpecStudio --sidebar-shots, 680 × 1400 at 2× scale).
+	// The sidebar only: the All view with the rail (SpecStudio --sidebar-shots, 680 × 1400 at 2× scale).
 	'areas-sidebar': { width: 680, height: 1400, narrow: true }
 } satisfies Record<string, Shot>;
 
