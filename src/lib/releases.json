@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.11.3",
+    "date": "2026-12-05",
+    "notes": "0.11.3: the reader and Claude start at equal widths (#78)\n\nThe reader and the Claude session now start at half of the width each, on the spec page, the bench page and the history replays. A drag of the divider stays until the app quits; a hidden pane comes back at half.",
+    "dmg": "Spec-Studio-0.11.3.dmg"
+  },
+  {
     "version": "0.11.2",
     "date": "2026-12-05",
     "notes": "0.11.2: studio review run finds its prompts when a shell runs it from PATH (#79)",
