@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.11.2",
+    "date": "2026-12-05",
+    "notes": "0.11.2: studio review run finds its prompts when a shell runs it from PATH (#79)",
+    "dmg": "Spec-Studio-0.11.2.dmg"
+  },
+  {
     "version": "0.11.1",
     "date": "2026-12-05",
     "notes": "Sheets scroll when taller than the window: every sheet keeps its title and buttons in view and scrolls its content in a short window. New Spec takes input in a short window.\nStop and resume the sessions of shipped specs.",
