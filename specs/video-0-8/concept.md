@@ -6,7 +6,7 @@ This change has no screen to click. A visitor watches the app video and reads th
 
 1. A visitor opens the launch page and clicks play on the app video. The caption under it says: "Spec Studio in 2½ minutes: the window, the three modes and the five stages, from a spec to a reviewed pull request." The video is about 50 seconds shorter than before.
 2. **01 One window.** Before: the old sidebar, one line for each spec. After: the rail of views at the left edge, the All view, two lines for each spec row, and the turn strip. The demo repos only: `notes`, `notes-web` and `notes-sync`.
-3. **02 Describe the change.** Before: "Autopilot goes to reviewed draft pull requests with no question in between." After: "Autopilot writes the spec, stops at the Spec gate for your approval, then goes to reviewed draft pull requests."
+3. **02 Describe the change.** Before: "Autopilot goes to reviewed draft pull requests with no question in between." After: "Autopilot writes the spec, stops at the Spec gate for your approval, then goes on to reviewed draft pull requests."
 4. **03 Spec.** After: the spec, then the Concept tab beside it, with the walkthrough and the decision cards. The narration says that Claude writes the requirements and the concept, and that you answer each open decision.
 5. **04 Plan, 05 Build.** The same narration. The stills show the new sidebar.
 6. **06 Check.** Before: "Three verifiers vote on each finding." After: "Two verifiers vote on each finding, and a third breaks a tie." The still shows the Check panel with one part for each repo.
@@ -78,3 +78,8 @@ The scenes "A shell beside Claude", "Areas and projects" and "Your colors" are g
 - Options: the critters that exist; new critters.
 - Recommended: the critters that exist, because new art is out of scope.
 - Answer: the critters that exist (from the earlier interview).
+
+### The narration of 02 Describe the change, shorter than the walkthrough
+- Options: keep the shorter narration of the build ("a few sentences about the change", "then goes on to reviewed draft pull requests"); change it to the words of the walkthrough.
+- Recommended: keep the build, because the words of the walkthrough make the video longer, and the narration still says that Autopilot stops at the Spec gate.
+- Answer: keep the build (from the user, 2026-12-04, in Review).

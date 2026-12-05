@@ -120,4 +120,4 @@ relay: "bench" 9 times, "desk" 0 times
 
 ## Differences from the concept
 
-- 02 Describe the change: the narration says "then goes on to reviewed draft pull requests" in place of "then goes to reviewed draft pull requests", and the first sentence is shorter ("a few sentences about the change"), to keep the video under 2:30. The scene has one still of the New Spec sheet, with the three modes in its picker, because the sheet of 0.11.0 takes no input.
+- 02 Describe the change: the narration says "then goes on to reviewed draft pull requests" in place of "then goes to reviewed draft pull requests", and the first sentence is shorter ("a few sentences about the change"), to keep the video under 2:30. The scene has one still of the New Spec sheet, with the three modes in its picker, because the sheet of 0.11.0 takes no input. The user kept the build; the concept changed.
