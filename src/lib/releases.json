@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.11.1",
+    "date": "2026-12-05",
+    "notes": "Sheets scroll when taller than the window: every sheet keeps its title and buttons in view and scrolls its content in a short window. New Spec takes input in a short window.\nStop and resume the sessions of shipped specs.",
+    "dmg": "Spec-Studio-0.11.1.dmg"
+  },
+  {
     "version": "0.11.0",
     "date": "2026-12-04",
     "notes": "Cheaper reviews, self review rounds per repo, references, and Claude Code behind one harness interface.\n\n- Spend less on each spec: verifier C votes only when A and B disagree (16% to 30% fewer verifier tokens). A small change (at most 5 files and 150 lines, no UI) skips the security finder and UAT. A guided spec asks before a 5th review round. The self review runs in one subagent, so the main session keeps only the summary. Each round summary ends with its minutes and tokens. The new `fast` preset is Opus at medium effort.\n- Self review rounds per repo: the Check panel shows one part for each repo and one for the contract pass. Earlier rounds fold under the latest card.\n- References: a spec records its outside sources (a ticket, a thread, an artifact, a doc, a PR) with a title, a link and a status. `studio reference add|update|remove|list`, chips in the status strip, and a References section in the reader (\u23189).\n- Harness adapter: Spec Studio no longer reads Claude Code's internal files. The turn comes from the plugin's hooks (`studio turn`), and the review swarm no longer needs the Agent tool.\n- The site deploys itself after an app or relay release.",
