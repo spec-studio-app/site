@@ -27,7 +27,7 @@ Open Spec Studio from Applications. The first time, the window is empty: there i
 
 Click **Add a Repo…** (in **⋯** at the top of the sidebar), or choose **File > Add Repository…** (⌘O), and choose the folder of a git repo. Spec Studio keeps the specs of a repo in its `specs/` folder, one folder for each spec. You can add as many repos as you like.
 
-![The sidebar: after Add a Repo… in ⋯, the Active view folds the new repo, which has no spec yet, into the line "+ 1 repo with no open specs"](proto:repo-added)
+![The sidebar: after Add a Repo… in ⋯, the All view folds the new repo, which has no spec yet, into the line "+ 1 quiet repo"](proto:repo-added)
 
 ## Your first spec
 

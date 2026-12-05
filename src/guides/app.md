@@ -65,14 +65,15 @@ A **view** is a named rule over your specs. The sidebar shows one view at a time
 
 - **The rule.** Each view chooses values in four rows: **Status** (Active, Paused, Shipped, Archived), **Areas**, **Collections**, and **More** (needs you, the mode and the stage). A spec matches when it matches any value inside a row, and every row that has a choice. For example, "Shipped or Paused" and "Website" shows the shipped and the paused specs of the Website area. In **More**, needs you, the modes and the stages are three separate choices: "Needs you" and "Build" shows only the specs that need you and are in Build.
 - **The status of a spec.** A spec is Shipped after Review: its pull requests merged, and deployed when the repo needs a deploy step. A merged spec that waits for its deploy is still Active. A spec of an archived repo is Archived. A paused spec is Paused. All the other specs are Active.
-- **Built-in views.** **Active** (the default) shows the active specs of all areas. **Priority** shows the active specs that need you first, as the Priority panel did. **Shipped** shows the shipped specs, newest first. You can move and unpin a built-in view, but you cannot delete it.
+- **Built-in views.** **All** (the default) shows every open spec: the active, the paused and the archived ones. Its rule is fixed. **Priority** shows the active specs that need you first. **Shipped** shows the shipped specs, newest first. You can move and unpin a built-in view, but you cannot delete it. A built-in view shows no empty-state block.
+- **An empty view.** A view of your own with no matching spec says why it is empty, with **Add Specs…**, **Show Shipped** (for this visit only) or **Edit Rule**.
 - **The rail.** The pinned views are a slim rail at the left edge of the sidebar: the built-in views, a line, your views, then **＋**. Each button has a badge with the number of its specs that need you. The Priority badge is yellow. ⌃⌘1 to ⌃⌘9 choose the first nine pins. The rail scrolls when it holds more views than fit.
 - **Edit the rule.** Press ⌘E, or choose **⋯ › Edit Rule**. The editor opens over the list, with each value as a token. Click a token to turn it on or off: the list under the editor changes at once, with a count such as "2 specs match". **Save** keeps the change. **Done** or Esc closes the editor, and asks first when you changed the rule. **Save as…** makes a new view with the rule.
 - **A new view.** Click **＋** at the end of the rail. The editor starts with the rule of the current view, and has a name, an icon and **Pin to the sidebar** (on by default).
 - **The menu of a pin.** Right-click a rail button for **Edit Rule**, **Rename**, **Icon and Color**, **Duplicate**, **Move Up**, **Move Down**, **Unpin**, **Manage Views…** and **Delete View**. Drag a button to change the order.
 - **Manage Views.** **Manage Views…** (in **⋯**, in the menu of a pin, and in the **Go** menu) lists every view, with its icon, its rule, when you last opened it, and a pin. Make folders, for example Mine or Collections, and drag views between them. The rail follows the folder order, with a thin line between the folders. Click views to select them, then pin, unpin, move or delete them together. **Unused 30 d+** shows only the views that you did not open for 30 days.
 - **Quiet rows.** A spec's row has one line (its critter, its slug, and its stage at the right) while Claude is idle or asleep. It has a second line only while Claude works, or when the spec needs you: that line is yellow, with the reason. Point to a row to see its title, its turn and the spec that it waits for.
-- **Calm areas.** In a view that groups by area, the repos with no matching spec fold into one line at the end of their area, for example "+ 4 repos with no open specs". Click it to show them, to start a spec or a desk. An area with no matching spec starts folded. An area with a spec that needs you is always open.
+- **Calm areas.** In a view that groups by area, the repos with no matching spec fold into one line at the end of their area, for example "+ 4 quiet repos". Click it to show them, to start a spec or to open a repo's bench. In the All view, an area with no open spec starts open, with the line "Nothing open here". In the other views, an area with no matching spec starts folded. An area with a spec that needs you is always open.
 
 `studio view list`, `studio view new "Hot" --needs-you`, `studio view show "Hot"` and `studio specs --view "Hot"` work with the views in a terminal. Run `studio view --help` for all the options.
 
@@ -99,31 +100,31 @@ An **area** is a group of repos, for example all the repos of one client. A repo
 - When you add a repo, Spec Studio can suggest an area: an area with the same GitHub owner, the same parent folder, or shared specs. Click **Add** or **Dismiss**. Spec Studio never moves a repo by itself.
 - A view can show one or more areas only: choose them in the **Areas** row of its rule. A notification names the area of its spec.
 
-![The sidebar with the Active view: the rail of pinned views at the left edge with badges, the header "Active" with the rule "Active · all areas", then three areas. Each area shows its repos with matching specs, one line per idle spec, a second line while Claude works or when the spec needs you, and a line such as "+ 2 repos with no open specs". An area with no match shows "none".](shot:areas-sidebar "The Active view: the rail at the left edge, then the areas with their repos and specs.")
+![The sidebar with the All view: the rail of pinned views at the left edge with badges, the header "All" with the rule "Every open spec", then three areas. Each area shows its repos with matching specs, one line per idle spec, a second line while Claude works or when the spec needs you, and a line such as "+ 2 quiet repos". A paused spec shows dimmed, with "Paused".](shot:areas-sidebar "The All view: the rail at the left edge, then the areas with their repos and specs.")
 
 A **collection** is a set of specs from any repo and any area, open or shipped. A spec can be in many collections. A collection has a name, a color, an optional description and an optional link, for example to a Linear project. It has no status and no dates: it is not a second tracker.
 
-- **Each collection is a view.** It is pinned to the rail with the collection's name and color, and its list groups the specs by collection. A view can mix a collection with other values, for example the collection and Status Active. In the rule editor, **These specs…** under Collections makes a hand-picked collection for the view.
-- Make a collection with **New Collection…** in **⋯** at the top of the sidebar. It gets its pinned view.
-- The header of a spec shows a small chip for each of its collections. Click a chip to show the collection's view.
+- **The view of a collection.** A view with one collection in its rule shows the collection's name, color and count once, and its list groups the specs by collection. Spec Studio made a pinned view of each collection that you had when views came. A view can mix a collection with other values, for example the collection and Status Active. In the rule editor, **These specs…** under Collections makes a hand-picked collection for the view.
+- Make a collection with **New Collection…** in **⋯** at the top of the sidebar. A new collection gets no view of its own: click its chip, or use **New View…**, to make a view with the collection in its rule.
+- The header of a spec shows a small chip for each of its collections. Click a chip to show the collection's view, or to make one when the collection has none.
 - Add a spec to a collection, or take it out, with **Collections ▸** in the context menu of the spec. You can also drag a spec onto the rail button of a collection view, check collections in the New Spec sheet, or pick **Add Specs…** in **Collection ▸** of the view's menu. A spec that you make while a collection view shows goes into that collection.
 - **Collection ▸** in the menu of a collection view has **Rename**, **Color**, **Description and Link…**, **Add Specs…**, **Archive** and **Delete**. Delete keeps the specs.
 
 A spec can **wait for** another spec in any repo, in a collection or not. The header of a waiting spec, and the tooltip of its row, show a line such as "waits for sync-lists". Spec Studio does not start a spec by itself.
 
-Areas and collections are personal. They are in the backend plugin, not in your repos. With the JSON plugin they are on your Mac. With the Temporal plugin they are in Temporal. See [Backend plugins](/guides/backend-plugins/). The `studio collection` and `studio wait` commands change them from any terminal, and Claude AI reads them through the relay:
+Areas and collections are personal. They are in the built-in store on your Mac, not in your repos. See [The built-in store](/guides/backend-plugins/). The `studio collection` and `studio wait` commands change them from any terminal, and Claude AI reads them through the relay:
 
 ```sh
 studio specs --area Acme
-studio collection new "Backend plugins" --description "Plugins for the backend."
-studio collection add "Backend plugins" plugin-json --repo ~/code/plugin-json
-studio specs --collection "Backend plugins"
-studio wait plugin-json --on plugin-protocol
+studio collection new "Shared lists" --description "Lists that more people edit."
+studio collection add "Shared lists" share-a-list --repo ~/code/notes-web
+studio specs --collection "Shared lists"
+studio wait share-a-list --on sync-lists
 ```
 
-The first time it starts with views, Spec Studio makes a pinned view of each collection, and opens on the view of the panel that you used last: Priority, Shipped, or Active for Repos. A second start changes nothing.
+The first time it starts with views, Spec Studio makes a pinned view of each collection, and opens on the view of the panel that you used last: Priority, Shipped, or All for Repos. A second start changes nothing.
 
-If you used projects before, Spec Studio makes a collection of each project the first time it starts, with the same specs and the color of its area. The status, the dates, the milestones and the updates go to a backup in the backend plugin. For one release, `studio project` still works as `studio collection`.
+If you used projects before, Spec Studio makes a collection of each project the first time it starts, with the same specs and the color of its area. The status, the dates, the milestones and the updates go to a backup in the built-in store. For one release, `studio project` still works as `studio collection`.
 
 ### Pause a spec
 
@@ -132,7 +133,7 @@ Pause a spec when it must wait, for example for an API that is not ready. A paus
 - Pick **Pause…** in the context menu of the spec, or in its header. You can type a reason. In a terminal, run `studio pause --note "Waiting for the API"`. Add `--spec <slug>` outside the session of the spec.
 - The session of the spec stops at the next safe point. The worktree, the branch, the pull requests, the documents and the history stay. The spec keeps its stage and its status.
 - A paused spec never counts as "needs you". It is not in the Priority view, the badges of the rail, the area badge, the Dock badge or a notification. Autopilot does not move it, and it does not start when you open the app.
-- A paused spec leaves the Active view. It shows dimmed, with a pause mark, in a view whose rule has **Paused**. You can still open it and read it. Its terminal shows the last screen and a **Resume** button.
+- A paused spec shows dimmed, with a pause mark, in the All view and in a view whose rule has **Paused**. You can still open it and read it. Its terminal shows the last screen and a **Resume** button.
 - Messages from the relay wait in the inbox of the spec. Claude AI gets the answer "The spec is paused", with the reason.
 - Choose **Resume** in the menu, in the header or in the terminal, or run `studio resume`. The session starts again, and the app types the messages that came while the spec was paused.
 
@@ -141,7 +142,7 @@ Pause a spec when it must wait, for example for an API that is not ready. A paus
 Archive a repo that you do not use now. Archive never deletes a file.
 
 - Choose **Archive…** in the context menu of the repo. If the repo has open specs that are not paused, the confirmation offers to pause them first. In a terminal, run `studio repo archive <path>`. Add `--pause-specs` to pause the open specs. Run `studio repo unarchive <path>` to undo it.
-- The specs of an archived repo leave the Active view, and show in a view whose rule has **Archived**. The repo has no session, and its specs never count as "needs you".
+- The specs of an archived repo stay in the All view, where the repo folds into the "+ n quiet repos" line of its area, and show in a view whose rule has **Archived**. The repo has no session, and its specs never count as "needs you".
 - The relay leaves an archived repo out of its lists, unless the call has `archived: true`. The relay keeps what it has already.
 - **Unarchive** puts the repo back in its place in the area. Its paused specs stay paused.
 - When a repo has had no open spec and no event for 30 days, Spec Studio shows a quiet "Archive this repo?" suggestion once. Spec Studio never archives a repo by itself.
@@ -152,9 +153,70 @@ Archive a repo that you do not use now. Archive never deletes a file.
 - An archived collection is read-only until you choose **Unarchive**. Its specs keep their chips. Its view leaves the rail and moves to the **Archived** folder of Manage Views. **Unarchive** pins the view again.
 - In a terminal, run `studio collection archive <name>` (add `--pause-specs` to pause the open specs) or `studio collection unarchive <name>`. `studio collection list --archived` lists the archived collections.
 
+## Benches
+
+A **bench** is a Claude session with no spec, no stage and no skill. Use it to chat about your code, find things, run a one-off task, or manage specs. There are four kinds:
+
+| Bench | Where you open it | Its working folder | Its reach |
+|---|---|---|---|
+| A repo bench | The bubble on the repo's header | The repo's main checkout | The repo |
+| An area bench | The bubble on the area's header | A folder of its own in Spec Studio's support folder | Each repo of the area that is not archived |
+| A view bench | The bench row under the header of a view of your own | A folder of its own | The repos of the view's specs |
+| The Workspace bench | The bubble on the header of the All view | A folder of its own | Each repo that is not archived |
+
+- An open bench is a row under its header. The Priority view has a row for each open bench. ⌥⌘N (**Session > Open Bench**) opens the bench of the selection.
+- While a repo, area or view bench is selected, the sidebar dims each area, repo, bench and spec that the bench cannot reach. A line at the top of the list names the bench and its reach. The Workspace bench dims nothing.
+- An area, view or Workspace bench starts with each repo of its reach. When a repo joins the reach while the bench runs, Spec Studio adds it to the session.
+- In an area, view or Workspace bench, `studio new` needs `--home <repo>`, because the bench has more than one repo.
+- A built-in view (All, Priority, Shipped) has no view bench. Delete a view or an area, and its bench goes too.
+
+Each bench has a mailbox. `studio send --to bench` reaches the bench of the current repo, and `studio sessions` lists the address of each running session. See [Messages between sessions](/guides/relay/#messages-between-sessions).
+
+### Link more repos
+
+A spec can change more than one repo. Any session can link another repo to its spec:
+
+```sh
+studio repo link ~/code/notes-web --merge-order 2
+```
+
+Spec Studio makes a worktree of that repo on the spec's branch, and prints its path. The stage skills say when to link a repo, how to set the merge order (a repo that others depend on merges first), and how to keep the Repos section of `spec.md` current. You can also pick repos under **Linked repos (optional)** in the New Spec sheet. Run `studio repo --help` for the other commands.
+
+## References
+
+A spec can record its outside sources: a ticket, a Slack thread, an artifact, a doc or a pull request. Spec Studio only stores the link. It never reads or writes the source.
+
+```sh
+studio reference add https://linear.app/acme/issue/NOTES-12 --title "NOTES-12" --status source
+studio reference update "NOTES-12" --status done
+studio reference list
+```
+
+- The status strip of the spec shows up to three references as chips, with a mark for the source (claude.ai, Linear, Slack, GitHub, Google Docs or a plain link), the title and the status. Click a chip to open the link.
+- With more references, "+N references" opens the **References** section of the reader (⌘9).
+- The app has no edit control. The spec's session and Claude AI add and change the references. Claude records a source when you give it one.
+- A merged spec keeps its references, and they can still change.
+
+## Token spend
+
+**History** (⇧⌘H) shows what each spec cost in tokens. Each stage and each loop band shows its total: the input, the output and the cache writes, with the cache reads apart. Click a band for its breakdown by session, review round and agent. Under the bands, a cost band shows when the spend happened.
+
+The summary of each self-review round also ends with its minutes and tokens, for example "2 important · 4 min, 1.9M tokens".
+
+## The harness
+
+A **harness** is the coding agent that a session runs in. Spec Studio 0.11 has one harness: Claude Code.
+
+Open **Spec Studio > Settings…** (⌘,) and go to the **Agent** pane:
+
+- **Default harness for new specs and benches.** A new spec or bench runs in this harness. The New Spec sheet and the **Harness** item of a spec's or a bench's menu change it for one spec or bench. The change applies at the next start of the session.
+- **Review finders** and **Review voters.** The harness of the finder agents and of the verifiers of a self-review round. **Same as the session** is the default. A harness that is not installed when a round runs falls back to the session's harness, and the round's card says so.
+
+When the harness of a spec or a bench is not installed, no session starts, and the strip says so, with its install command.
+
 ## Settings
 
-**Spec Studio > Settings…** (⌘,) has the **Remote Relay** pane, where you pair this Mac with your relay. See [The relay](/guides/relay/). Choose the colors of the app and its terminals with **View > Theme…**.
+**Spec Studio > Settings…** (⌘,) has the panes **General**, **Appearance**, **Agent** (see [The harness](#the-harness)), **Backend** (see [The built-in store](/guides/backend-plugins/)), **Repos** and **Remote Relay**, where you pair this Mac with your relay (see [The relay](/guides/relay/)). Choose the colors of the app and its terminals with **View > Theme…**.
 
 ## The studio command
 

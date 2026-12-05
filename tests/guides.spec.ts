@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 
 const guides = [
@@ -5,7 +6,7 @@ const guides = [
 	{ slug: 'app', title: 'The app' },
 	{ slug: 'relay', title: 'The relay' },
 	{ slug: 'backends', title: 'Relay backends' },
-	{ slug: 'backend-plugins', title: 'Backend plugins' }
+	{ slug: 'backend-plugins', title: 'The built-in store' }
 ];
 
 /** The h2 headings of the guide, in order. */
@@ -138,7 +139,6 @@ test('the backends guide covers each store, bucket and run choice', async ({ pag
 		'Temporal Cloud with an API key',
 		'Temporal Cloud with mTLS',
 		'Self-hosted Temporal',
-		'Share the store with the Mac',
 		'Cloudflare R2',
 		'AWS S3',
 		'MinIO',
@@ -155,26 +155,24 @@ test('the backends guide covers each store, bucket and run choice', async ({ pag
 	await expect(guide.locator('pre code', { hasText: 'docker compose --profile dev up' })).toHaveCount(1);
 });
 
-// Backend plugin host, R12.S1
-test('the backend plugins guide explains the pane and links to the three plugin repos', async ({ page }) => {
+// specs/video-0-8 R5.S1: the app has one built-in store and runs no plugin.
+test('the built-in store guide describes the data folder and Settings > Backend, and no plugin', async ({ page }) => {
 	await page.goto('./guides/backend-plugins/');
 	const guide = page.getByTestId('guide');
-	for (const name of ['The two official plugins', 'Install the Temporal plugin', 'Choose a plugin in Settings', 'Work offline with Temporal']) {
-		expect(await headings(page)).toContain(name);
-	}
-	for (const repo of ['plugin-json', 'plugin-temporal', 'plugin-sdk']) {
-		await expect(guide.locator(`a[href="https://github.com/spec-studio-app/${repo}"]`)).toHaveCount(1);
-	}
-	await expect(guide).toContainText('Move my data');
-	await expect(guide).not.toContainText('Send Now');
-	await expect(guide).toContainText('Use This Plugin');
-	await expect(guide).toContainText('Try Again');
-	await expect(guide).not.toContainText('choose it again');
-	await expect(guide).toContainText('Move My Data to Temporal…');
-	await expect(guide.locator('pre code', { hasText: 'temporal server start-dev --db-filename' })).toHaveCount(1);
-	await expect(guide.locator('tr', { hasText: 'History and replay' }).locator('td')).toHaveText(['History and replay', 'Yes', 'Yes']);
-	await expect(guide).toContainText('one atomic step');
+	expect(await headings(page)).toEqual(['What the store keeps', 'The data folder', 'Settings > Backend', 'History', 'From a build with plugins', 'The relay']);
 	await expect(guide).toContainText('~/Library/Application Support/Spec Studio/backend/json');
+	await expect(guide).toContainText('Reveal in Finder');
+	await expect(guide).toContainText('Record sessions');
+	for (const old of ['plugin-temporal', 'Use This Plugin', 'Move My Data', 'brew install']) await expect(guide).not.toContainText(old);
+});
+
+// specs/video-0-8 R5.S2: the section about the Mac's plugin-temporal is gone, and no guide links to it.
+test('no guide links to the removed section about the Mac', () => {
+	for (const slug of ['app', 'backends', 'backend-plugins', 'get-started', 'relay']) {
+		const text = readFileSync(new URL(`../src/guides/${slug}.md`, import.meta.url), 'utf8');
+		expect(text, slug).not.toContain('share-the-store-with-the-mac');
+		expect(text, slug).not.toContain('Share the store with the Mac');
+	}
 });
 
 // R7.S1: the guides and their prototypes take the theme from the first paint.
@@ -246,4 +244,40 @@ test('the app guide has the section Areas and collections, and no project view',
 	await expect(guide.locator('h3#archive-a-collection')).toHaveCount(1);
 	await expect(guide.locator('[data-shot="project-view"]')).toHaveCount(0);
 	await expect(guide).toContainText('studio collection new');
+});
+
+// specs/video-0-8 R6.S1 to R6.S3: the features of 0.11 in the app guide.
+test('the app guide has benches, linked repos, references, token spend and the harness', async ({ page }) => {
+	await page.goto('./guides/app/');
+	const guide = page.getByTestId('guide');
+	expect(await headings(page)).toEqual(expect.arrayContaining(['Benches', 'References', 'Token spend', 'The harness']));
+	expect(await headings(page, 'h3')).toContain('Link more repos');
+	for (const kind of ['A repo bench', 'An area bench', 'A view bench', 'The Workspace bench']) {
+		await expect(guide.locator('table td', { hasText: new RegExp(`^${kind}$`) })).toHaveCount(1);
+	}
+	await expect(guide.locator('pre code', { hasText: 'studio repo link' })).toHaveCount(1);
+	await expect(guide.locator('pre code', { hasText: 'studio reference add' })).toHaveCount(1);
+	await expect(guide).toContainText('⌘9');
+	await expect(guide).toContainText('History');
+	await expect(guide).toContainText('Default harness for new specs and benches');
+	await expect(guide).toContainText('Review finders');
+	await expect(guide).toContainText('Review voters');
+});
+
+// specs/video-0-8 R6.S4: the views as they are in 0.11, and benches in place of desks.
+test('the guides name the All view, keep the Priority view and say bench, not desk', async ({ page }) => {
+	const app = readFileSync(new URL('../src/guides/app.md', import.meta.url), 'utf8');
+	expect(app).toContain('**All** (the default)');
+	expect(app).not.toContain('**Active** (the default)');
+	expect(app).not.toContain('Priority panel');
+	expect(app).not.toMatch(/backend plugin/i);
+	expect(app).toContain('**Priority** shows');
+	expect(app).toContain('no empty-state block');
+	expect(app).not.toMatch(/\bdesks?\b/);
+	// The relay's Temporal workflows keep the type deskWorkflow: the only "desk" left.
+	const relay = readFileSync(new URL('../src/guides/relay.md', import.meta.url), 'utf8');
+	expect(relay.replaceAll('deskWorkflow', '')).not.toMatch(/\bdesks?\b/);
+	expect(relay).not.toContain('Priority panel');
+	await page.goto('./guides/app/');
+	await expect(page.getByTestId('guide').locator('h2#the-harness')).toHaveCount(1);
 });

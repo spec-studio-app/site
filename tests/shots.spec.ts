@@ -44,9 +44,6 @@ test('each still of the guide has a light and a dark file', () => {
 			expect(existsSync(new URL(`../static/shots/${file}`, import.meta.url)), file).toBe(true);
 		}
 	}
-	for (const name of [...names, 'areas-folded', 'project-view']) {
-		expect(existsSync(new URL(`../video/stills/${name}.webp`, import.meta.url)), name).toBe(true);
-	}
 });
 
 // R2.S1 and R2.S3

@@ -7,7 +7,8 @@
 # (the selected spec, the window frame). So the first launch saves those keys, and `./restore`
 # puts them back when you are done.
 S=$(cd "$(dirname "$0")" && pwd)
-TRY="${TRY:-$HOME/Library/Caches/Spec Studio/try/marketing}"
+TRY="${TRY:-$HOME/Library/Caches/Spec Studio/try/video-0-8}"
+DEMO="${DEMO:-/Users/Shared/spec-studio-demo/v0.11}"
 DOMAIN=dev.local.spec-studio
 if [ ! -f "$S/defaults-backup.txt" ]; then
   # Each line: key, type and value, so restore writes the value with the type the app reads.
@@ -29,7 +30,7 @@ for entry in "${XDG_CONFIG_HOME:-$HOME/.config}"/*; do
 done
 printf 'theme = %s\n' "$THEME" > "$S/xdg/ghostty/config"
 XDG_CONFIG_HOME="$S/xdg" SPEC_STUDIO_NO_SESSIONS=$NS SPEC_STUDIO_SUPPORT="$SUPPORT" nohup "$TRY/Spec Studio.app/Contents/MacOS/SpecStudio" \
-  -appTheme "$THEME" -selectedSpec "/Users/Shared/spec-studio-demo/notes#open-count" \
+  -appTheme "$THEME" -selectedSpec "$DEMO/notes#open-count" \
   -"NSWindow Frame SpecStudioMain" "100 60 1280 800 0 0 1512 949" "$@" > "$TRY/app.log" 2>&1 &
 echo $! > "$S/try.pid"; sleep 5
 "$S/windows" "$(cat "$S/try.pid")"

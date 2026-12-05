@@ -6,3 +6,7 @@ windows
 *.log
 *-run.sh
 *-run.scpt
+input
+ui-run.*
+ui.log
+win.id
