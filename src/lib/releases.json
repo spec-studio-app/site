@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.11.4",
+    "date": "2026-12-05",
+    "notes": "0.11.4: reviewers and verifiers choose their model (#80)\n\nThe self review now picks a model for each finder and verifier before each round. The new preset auto is the default for a setup with no saved preset. Round 1 of a change that is not small runs every agent on opus. Later rounds and small changes run the finders and verifiers A and B on sonnet, and verifier C on opus. A fix that did not hold, or a later round of unknown size, brings opus back. The security finder, the UAT agent and verifier C always run on opus. The round card shows the reason line. A saved preset, a saved key or --finders and --verifiers still win.",
+    "dmg": "Spec-Studio-0.11.4.dmg"
+  },
+  {
     "version": "0.11.3",
     "date": "2026-12-05",
     "notes": "0.11.3: the reader and Claude start at equal widths (#78)\n\nThe reader and the Claude session now start at half of the width each, on the spec page, the bench page and the history replays. A drag of the divider stays until the app quits; a hidden pane comes back at half.",
