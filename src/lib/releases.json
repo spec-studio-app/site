@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.11.5",
+    "date": "2026-12-06",
+    "notes": "0.11.5: a calmer sidebar (#81)\n\nA selected bench no longer dims the rest of the list. A custom view's bench opens from the chat bubble in the view's header, as on a repo or an area; the bench row under the header is gone. The usage ring shows only its circle, and its popover opens to the right.",
+    "dmg": "Spec-Studio-0.11.5.dmg"
+  },
+  {
     "version": "0.11.4",
     "date": "2026-12-05",
     "notes": "0.11.4: reviewers and verifiers choose their model (#80)\n\nThe self review now picks a model for each finder and verifier before each round. The new preset auto is the default for a setup with no saved preset. Round 1 of a change that is not small runs every agent on opus. Later rounds and small changes run the finders and verifiers A and B on sonnet, and verifier C on opus. A fix that did not hold, or a later round of unknown size, brings opus back. The security finder, the UAT agent and verifier C always run on opus. The round card shows the reason line. A saved preset, a saved key or --finders and --verifiers still win.",
