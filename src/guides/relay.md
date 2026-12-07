@@ -127,6 +127,8 @@ Then ask Claude, for example: "Which of my specs need me?" or "Tell the notes sp
 | `send_message` | The relay keeps the message and sends it to the Mac. Give `repo` and `slug` for a spec, or `chat` for a chat from `list_chats`. | The relay keeps the message until the Mac connects. |
 | `read_messages` | The messages that the sessions sent with `studio message`, each with the address of its spec or chat (`chat-<id>` for a chat). | The same. |
 | `upload_attachment` | Stores a file for `send_message`. | The same. |
+| `set_reference` | The Mac answers: it adds, changes or removes a reference of a spec (a ticket, a thread, an artifact, a doc or a PR). | Fails at once. |
+| `list_benches` | An older name of `list_chats`, for a Spec Studio before 0.11. | The same as `list_chats`. |
 
 A message reaches the Claude session of the spec or the chat as "Message from Claude AI". Spec Studio types it also while Claude works: Claude Code shows it to Claude after its next step, so the session does not wait until the end of its task. Spec Studio never types a message into a question or a permission prompt. The session decides the priority of the message at once:
 
