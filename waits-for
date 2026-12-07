@@ -2,4 +2,4 @@
 # and a version, for example "app 0.10.0". The Pages workflow deploys main
 # only when each version (or a higher one) is released. See the README.
 app 0.11.7
-relay 0.9.1
+relay 0.10.1
