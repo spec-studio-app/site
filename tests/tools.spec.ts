@@ -122,9 +122,10 @@ test('a phone stacks the session first, then the four channels, within the windo
 test('the counts match the data file and name its versions', async ({ page }) => {
 	await page.goto('./');
 	const counts = page.getByTestId('tool-counts');
-	await expect(counts.locator('[data-count="commands"] dd')).toHaveText(String(data.commands.length));
-	await expect(counts.locator('[data-count="mcp"] dd')).toHaveText(String(data.mcp.length));
-	await expect(counts.locator('[data-count="hooks"] dd')).toHaveText(String(data.hooks.length));
+	await expect(counts.locator('[data-count="commands"] dd .num')).toHaveText(String(data.commands.length));
+	await expect(counts.locator('[data-count="mcp"] dd .num')).toHaveText(String(data.mcp.length));
+	await expect(counts.locator('[data-count="hooks"] dd .num')).toHaveText(String(data.hooks.length));
+	await expect(counts.locator('[data-count="commands"] dd .sr-only')).toHaveText(String(data.commands.length));
 	await expect(counts.locator('[data-count="commands"] dt')).toHaveText('studio commands');
 	await expect(page.getByTestId('tool-versions')).toHaveText(`From Spec Studio ${data.app} and relay ${data.relay}.`);
 });

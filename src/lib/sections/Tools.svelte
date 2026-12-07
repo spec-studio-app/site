@@ -69,7 +69,8 @@
 		{#each counts as count (count.id)}
 			<div data-count={count.id}>
 				<dt>{count.label}</dt>
-				<dd>{count.value}</dd>
+				<!-- The tan numeral is decoration (3:1, like the stage numbers); screen readers get the number in ink. -->
+				<dd><span class="num" aria-hidden="true">{count.value}</span><span class="sr-only">{count.value}</span></dd>
 			</div>
 		{/each}
 	</dl>
@@ -192,6 +193,10 @@
 
 	.counts dd {
 		margin: 0;
+	}
+
+	.counts .num {
+		display: block;
 		font-weight: 650;
 		font-size: max(2.5rem, calc(7.5 * var(--u)));
 		line-height: 1;
@@ -518,7 +523,7 @@
 			padding: 10px 8px;
 		}
 
-		.counts dd {
+		.counts .num {
 			font-size: 2.25rem;
 		}
 
