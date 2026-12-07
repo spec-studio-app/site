@@ -8,7 +8,7 @@ order: 3
 
 ![](video:relay)
 
-The relay is a remote MCP server that you host yourself. With it, Claude AI (claude.ai, the Claude app on your phone, or Claude Code on another computer) can list, read, make and start the specs of Spec Studio on your Mac, and send messages to the Claude session of a spec.
+The relay is a remote MCP server that you host yourself. With it, Claude AI (claude.ai, the Claude app on your phone, or Claude Code on another computer) can list, read, make and start the specs of Spec Studio on your Mac, and send messages to the Claude session of a spec or to a chat.
 
 The relay keeps a copy of each spec in a store. A backend plugin keeps the store. The default plugin, plugin-json, keeps JSON files on a volume. You can also use plugin-temporal, with your own Temporal namespace. So Claude AI can read your specs and leave messages while the Mac is offline. The messages wait in the relay, and the Mac gets them when it connects again.
 
@@ -120,14 +120,15 @@ Then ask Claude, for example: "Which of my specs need me?" or "Tell the notes sp
 | `list_repos` | The Mac answers. Each repo shows its area. `area` shows the repos of one area. | The repos from the last connection of the Mac, with its time. The `area` filter needs the Mac online. |
 | `list_specs` | The Mac answers. Each spec shows its area and its collections. `area` and `collection` filter the list. | The relay's copy of each spec, with the time of its last sync. The `area` and `collection` filters need the Mac online. |
 | `list_collections` | The Mac answers: each collection with its color, description, link and progress. | Fails at once. |
+| `list_chats` | The relay answers from the last state that the Mac sent: each chat with its title, its address, its state and the repos that it touched. | The same, with the time of that state. |
 | `read_spec` | The Mac answers. | The state, the turn and the last 20 events. No `spec.md` or `plan.md` text. |
 | `make_spec` | The Mac answers. `collections` puts the new spec in one or more collections. | Fails at once. |
 | `start_spec` | The Mac answers. | Fails at once. |
-| `send_message` | The relay keeps the message and sends it to the Mac. | The relay keeps the message until the Mac connects. |
-| `read_messages` | The messages that the sessions sent with `studio message`. | The same. |
+| `send_message` | The relay keeps the message and sends it to the Mac. Give `repo` and `slug` for a spec, or `chat` for a chat from `list_chats`. | The relay keeps the message until the Mac connects. |
+| `read_messages` | The messages that the sessions sent with `studio message`, each with the address of its spec or chat (`chat-<id>` for a chat). | The same. |
 | `upload_attachment` | Stores a file for `send_message`. | The same. |
 
-A message reaches the spec's Claude session as "Message from Claude AI". Spec Studio types it also while Claude works: Claude Code shows it to Claude after its next step, so the session does not wait until the end of its task. Spec Studio never types a message into a question or a permission prompt. The session decides the priority of the message at once:
+A message reaches the Claude session of the spec or the chat as "Message from Claude AI". Spec Studio types it also while Claude works: Claude Code shows it to Claude after its next step, so the session does not wait until the end of its task. Spec Studio never types a message into a question or a permission prompt. The session decides the priority of the message at once:
 
 - **Urgent** (it changes the current work: stop, a wrong direction, a blocker): the session handles it now.
 - **Normal**: the session acknowledges it in one line now, adds it to its task list, and handles it at the next natural break.
@@ -137,19 +138,19 @@ The session answers with `studio message`, and you read the answer with `read_me
 
 ## Messages between sessions
 
-The sessions on your Mac can also talk to each other. These messages go directly from one session to the other on the Mac, so they also work with no relay. Each session knows this from its start. A session sends a message when it helps the work: its spec waits for another spec, two specs change the two sides of an API, it has a question for the bench of a repo, an area or a view, or it hands off work.
+The sessions on your Mac can also talk to each other. These messages go directly from one session to the other on the Mac, so they also work with no relay. Each session knows this from its start. A session sends a message when it helps the work: its spec waits for another spec, two specs change the two sides of an API, it has a question for a chat, or it hands off work.
 
-- `studio sessions` lists the specs and benches with a running session, with the address of each one.
-- `studio send --to <address> "<text>"` sends a message. The address is a slug, `<repo path>#<slug>` for a spec of another repo, `bench` for the bench of this repo, `bench:<repo path>`, or `view-<id>`, `area-<id>` and `workspace` for the bench of a view, an area or the workspace. `--urgent` and `--fyi` are hints; the receiver decides the priority.
+- `studio sessions` lists the specs and chats with a running session, with the address of each one.
+- `studio send --to <address> "<text>"` sends a message. The address is a slug, `<repo path>#<slug>` for a spec of another repo, or `chat-<id>` for a chat. An old bench address goes to the chat that Spec Studio made from that bench. `--urgent` and `--fyi` are hints; the receiver decides the priority.
 - `studio send --reply-to <id> "<text>"` answers. `--ack` marks a pure acknowledgment, which gets no answer.
 
-The message reaches the other session as "Message from spec `<slug>` (via Spec Studio, id …)", or "Message from `<name>` bench (via Spec Studio, id …)" from a bench, with the same priority rules as a message from Claude AI. An acknowledgment (`--ack`) gets no answer. A chain of replies between two sessions stops after 6 messages, and the session asks you before it sends more. The Activity tab of each spec shows the messages that it sent and got, with the time of the delivery and the answer. These messages do not go into the inbox of Claude AI, and `read_messages` does not show them. Their text is in the activity of each spec, which the relay syncs, so `read_spec` can show it in the recent events.
+The message reaches the other session as "Message from spec `<slug>` (via Spec Studio, id …)", or "Message from chat `<title>` (via Spec Studio, id …)" from a chat, with the same priority rules as a message from Claude AI. An acknowledgment (`--ack`) gets no answer. A chain of replies between two sessions stops after 6 messages, and the session asks you before it sends more. The Activity tab of each spec shows the messages that it sent and got, with the time of the delivery and the answer. These messages do not go into the inbox of Claude AI, and `read_messages` does not show them. Their text is in the activity of each spec, which the relay syncs, so `read_spec` can show it in the recent events.
 
 ## The Temporal Web UI
 
 This section is for plugin-temporal only. A relay on plugin-json has no codec endpoints.
 
-The payloads in Temporal are encrypted. The Web UI can show the payloads of the spec workflows and of the bench workflows (their type is still `deskWorkflow`) through the relay's codec endpoints:
+The payloads in Temporal are encrypted. The Web UI can show the payloads of the spec workflows and of the chat workflows (their type is still `deskWorkflow`) through the relay's codec endpoints:
 
 1. Set `UI_ORIGIN` to the origin of the Web UI, for example `https://cloud.temporal.io` or `http://localhost:8233`.
 2. Open `https://relay.example.com/codec/signin` and sign in with the owner password. The sign-in lasts 12 hours.
