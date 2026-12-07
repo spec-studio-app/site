@@ -265,7 +265,7 @@ test('the app guide has chats, linked repos, references, token spend and the har
 	await expect(guide).toContainText('Review voters');
 });
 
-// specs/video-0-8 R6.S4: the views as they are in 0.11, and benches in place of desks.
+// specs/video-0-8 R6.S4: the views as they are in 0.11, and chats in place of benches and desks.
 test('the guides name the All view, keep the Priority view and say chat, not bench or desk', async ({ page }) => {
 	const app = readFileSync(new URL('../src/guides/app.md', import.meta.url), 'utf8');
 	expect(app).toContain('**Chats** is the first view, above All');
@@ -280,6 +280,8 @@ test('the guides name the All view, keep the Priority view and say chat, not ben
 	const relay = readFileSync(new URL('../src/guides/relay.md', import.meta.url), 'utf8');
 	expect(relay.replaceAll('deskWorkflow', '')).not.toMatch(/\bdesks?\b/);
 	expect(relay).not.toContain('Priority panel');
+	// relay.md may name an old bench address once; nothing else says bench.
+	expect(relay.replaceAll('An old bench address', '')).not.toMatch(/\bbench(es)?\b/i);
 	await page.goto('./guides/app/');
 	await expect(page.getByTestId('guide').locator('h2#the-harness')).toHaveCount(1);
 });
