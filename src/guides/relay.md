@@ -120,11 +120,11 @@ Then ask Claude, for example: "Which of my specs need me?" or "Tell the notes sp
 | `list_repos` | The Mac answers. Each repo shows its area. `area` shows the repos of one area. | The repos from the last connection of the Mac, with its time. The `area` filter needs the Mac online. |
 | `list_specs` | The Mac answers. Each spec shows its area and its collections. `area` and `collection` filter the list. | The relay's copy of each spec, with the time of its last sync. The `area` and `collection` filters need the Mac online. |
 | `list_collections` | The Mac answers: each collection with its color, description, link and progress. | Fails at once. |
-| `list_chats` | The Mac answers: each chat with its title, its state and the repos that it touched. | Fails at once. |
+| `list_chats` | The relay answers from the last state that the Mac sent: each chat with its title, its address, its state and the repos that it touched. | The same, with the time of that state. |
 | `read_spec` | The Mac answers. | The state, the turn and the last 20 events. No `spec.md` or `plan.md` text. |
 | `make_spec` | The Mac answers. `collections` puts the new spec in one or more collections. | Fails at once. |
 | `start_spec` | The Mac answers. | Fails at once. |
-| `send_message` | The relay keeps the message and sends it to the Mac. Give `spec` for a spec, or `chat` for a chat from `list_chats`. | The relay keeps the message until the Mac connects. |
+| `send_message` | The relay keeps the message and sends it to the Mac. Give `repo` and `slug` for a spec, or `chat` for a chat from `list_chats`. | The relay keeps the message until the Mac connects. |
 | `read_messages` | The messages that the sessions sent with `studio message`, each with the address of its spec or chat (`chat-<id>` for a chat). | The same. |
 | `upload_attachment` | Stores a file for `send_message`. | The same. |
 
