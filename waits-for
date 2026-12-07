@@ -1,5 +1,5 @@
 # The versions that the site deploy waits for: one line each, app or relay
 # and a version, for example "app 0.10.0". The Pages workflow deploys main
 # only when each version (or a higher one) is released. See the README.
-app 0.11.6
+app 0.11.7
 relay 0.9.1
