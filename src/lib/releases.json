@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.11.7",
+    "date": "2026-12-07",
+    "notes": "0.11.7: chats replace benches, and Cmd+W closes the focused shell (#84, #86)\n\nBenches are gone. Chats is the first view in the rail, above All, and the app opens on it. A chat has no owner and can work in every repo. Its row shows a bar in the colors of the areas it touched, its state, the title that Claude gives it from the topic, and the repos it touched. A chat that needs you is on top and counts on the Chats icon; the others group by day. Right-click a chat to rename or archive it. All and the other views show only specs. With a chat selected, the repos it touched get its bar in the tree. Each old bench is now a chat with its history and its old name; no bench data is deleted. studio send --to chat-<id> and Claude AI's list_chats address chats; old bench addresses go to the chat made from that bench. Option-Command-N starts a new chat. Command-W closes the focused shell, or the window.",
+    "dmg": "Spec-Studio-0.11.7.dmg"
+  },
+  {
     "version": "0.11.6",
     "date": "2026-12-07",
     "notes": "0.11.6: review by risk, a review budget, stricter severity (#82, #85)\n\nThe self review gives each pull request one full pass, with finders that match the size and the risk of the change, then re-checks only the fixes. Finders run on Sonnet; Opus runs where the risk calls for it, and each agent shows why it got its model. A repo can name its risky paths in .spec-studio/risk. A review budget in Settings > General (20% of the week a day, stop at 90%) makes autopilot reviews and new autopilot specs wait, and they continue by themselves when the budget opens. An important finding now needs real impact.",
