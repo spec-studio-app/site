@@ -147,12 +147,13 @@ function autopilot(label: string): string {
 	return r.svg(860, 168, label, `<div class="rp-stack">${layers}</div>${chips}`, 'rp-window');
 }
 
-/** A round card of the self review. */
-function reviewRound(n: number, kind: string, done: number, summary: string): string {
+/** A run card of the self review: "Full pass" or "Re-check", with the chip "run N" and, when given, its roster or re-check line. */
+function reviewRound(title: string, n: number, done: number, summary: string, line = ''): string {
 	const steps = ['Gather context', 'Find', 'Vote', 'Filter and rank', 'Report'];
 	return (
-		`<div class="rp-card"><div class="rp-cardhead"><b>Round ${n}</b><span class="dim">notes #1</span><span class="rp-chip">${kind}</span><span style="flex:1"></span><span class="rp-done">done</span></div>` +
+		`<div class="rp-card"><div class="rp-cardhead"><b>${title}</b><span class="dim">notes #1</span><span class="rp-chip">run ${n}</span><span style="flex:1"></span><span class="rp-done">done</span></div>` +
 		`<div class="rp-steps">${steps.map((s, i) => `${i ? '<i>›</i>' : ''}<span>${i < done ? tick() : todo()}${s}</span>`).join('')}</div>` +
+		(line ? `<div class="rp-cardtext dim" style="font-size:11px">${line}</div>` : '') +
 		`<div class="rp-cardtext">${summary}</div></div>`
 	);
 }
@@ -179,8 +180,8 @@ function windowParts(label: string): string {
 		`<div class="rp-row" style="flex:1;min-height:0;border-top:1px solid var(--border)">` +
 		`<section class="rp-reader rp-part" style="width:420px"><div class="rp-panehead">${icon.expand}<b>Check</b><span style="flex:1"></span>${icon.lines}</div>` +
 		`<div class="rp-pad"><div class="rp-subhead">Self review</div>` +
-		reviewRound(2, 'backoff-2', 5, 'No issues found.') +
-		reviewRound(1, 'standard', 5, '2 findings: 1 important, 1 nit. No candidate was ignored.') +
+		reviewRound('Re-check', 2, 5, 'No issues found.') +
+		reviewRound('Full pass', 1, 5, '2 findings: 1 important, 1 nit. No candidate was ignored.') +
 		`</div>${mark(2, 'Reader')}</section>` +
 		`<section class="rp-term rp-part" style="flex:1"><div class="rp-panehead">${icon.expand}<span class="rp-dot yellow"></span><b>Claude</b><span class="dim">Over to you</span><span style="flex:1"></span><span class="mono faint">${SPEC}</span></div>` +
 		`<div class="rp-termbody">` +
@@ -209,14 +210,15 @@ function plan(label: string): string {
 	return r.svg(460, 420, label, html, 'rp-window');
 }
 
-/** The Check section: round 1 runs its steps, finds two problems, they get fixed, and round 2 is clean. */
+/** The Check section: the full pass runs its steps with the roster of a small change, finds two problems, they get fixed, and the re-check of the fixes is clean. */
 function review(label: string): string {
 	const r = new Replica('review', 14);
 	const steps = ['Gather context', 'Find', 'Vote', 'Filter and rank', 'Report'];
 	const stepAt = [0.06, 0.2, 0.3, 0.36, 0.42];
-	const finders = ['correctness', 'intent', 'regressions', 'security', 'consistency'];
+	// The notes change is small and has no risky path: its roster is correctness and intent (ReviewRisk.assess).
+	const finders = ['correctness', 'intent'];
 	const round1 =
-		`<div class="rp-card"><div class="rp-cardhead"><b>Round 1</b><span class="dim">notes #1</span><span class="rp-chip">standard</span><span style="flex:1"></span>` +
+		`<div class="rp-card"><div class="rp-cardhead"><b>Full pass</b><span class="dim">notes #1</span><span class="rp-chip">run 1</span><span style="flex:1"></span>` +
 		`<span class="rp-swap"><span class="rp-running transient ${r.at(0, 0.43)}">running</span><span class="rp-done ${r.at(0.43)}">done</span></span></div>` +
 		`<div class="rp-steps">${steps
 			.map(
@@ -224,6 +226,7 @@ function review(label: string): string {
 					`${i ? '<i>›</i>' : ''}<span><span class="rp-swap"><span class="transient ${r.at(0, stepAt[i])}">${todo()}</span><span class="${r.at(stepAt[i])}">${tick()}</span></span>${s}</span>`
 			)
 			.join('')}</div>` +
+		`<div class="rp-cardtext dim" style="font-size:11px">roster · small change, no risky path: correctness, intent (regressions, security, consistency skipped)</div>` +
 		`<div class="rp-swap rp-below"><div class="rp-finders transient ${r.at(0.07, 0.2)}">${finders.map((f) => `<span class="rp-chip accent">${f}</span>`).join('')}</div>` +
 		`<div class="rp-cardtext ${r.at(0.43)}">2 findings: 1 important, 1 nit. No candidate was ignored.</div></div></div>`;
 	const finding = (id: string, sev: string, title: string, sha: string, file: string, body: string, t: number) =>
@@ -234,7 +237,7 @@ function review(label: string): string {
 	const html =
 		`<section class="rp-reader" style="height:100%"><div class="rp-panehead">${icon.expand}<b>Check</b><span style="flex:1"></span>${icon.lines}</div>` +
 		`<div class="rp-pad"><div class="rp-subhead">Self review</div>` +
-		`<div class="${r.at(0.8)}">${reviewRound(2, 'backoff-2', 5, 'No issues found.')}</div>` +
+		`<div class="${r.at(0.8)}">${reviewRound('Re-check', 2, 5, 'No issues found.', 're-check: 2 fixes, 1 file, 6 lines')}</div>` +
 		round1 +
 		`<div class="rp-subhead ${r.at(0.46)}">Done or ignored (2)</div>` +
 		finding('T1', 'important', 'Screen readers ignore the badge’s aria-label', 'a92bf94', 'app.js:21', 'aria-label on a plain span (no role) is not supported by most screen readers, so they read only the bare number after Notes.', 0.48) +

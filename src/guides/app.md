@@ -53,7 +53,20 @@ In Check, the self review reads each pull request with parallel finder agents. A
 
 In Guided, Claude asks you about each finding: fix it, or leave it. In Autopilot, Claude fixes the important findings itself, reviews the new commits again, and lists each finding it left in its summary.
 
-![A self review round: gather context, find, vote, filter and rank, report; two findings come in and are fixed, and round 2 finds no issues](proto:review)
+**One full pass, then re-checks.** Each pull request gets one full pass. The finders of the pass follow the change: a small change with no risk gets the correctness and intent finders; a larger change adds consistency and regressions; a large change, or a change that touches a risky path, gets every finder. After the fixes, a re-check reads only the fixed findings and the lines that the fixes changed. A second full pass runs only when the fixes are large or touch files that the first pass did not read, and at most once. The review stops when a run finds nothing important. After 4 runs, Claude asks you before one more.
+
+**A model for each agent.** The finders run on Sonnet. A finder runs on Opus when the change touches a risky path or is large, and its focus needs it: correctness, regressions, security or concurrency. A large change of docs, styles or tests only stays on Sonnet. The re-check finder runs on Opus when its lines touch a risky path. The UAT agent and the contract pass always run on Opus. After a fix that did not hold, every finder and verifier of the run runs on Opus. The verifiers follow the severity. An important finding on a risky path gets verifiers A, B and C on Opus. Another important finding gets A and B on Sonnet and C on Opus: with the default vote (`split`), C votes only when A and B disagree. A nit gets A, B and C on Sonnet. Each agent row of the round card shows its model and the reason. A preset in `studio review settings` (for example `thorough`) still decides for all agents.
+
+**Risky paths.** Spec Studio knows common risky paths: SQL and migrations, money and stock, auth, concurrency and the wire protocol. Docs, styles and changes to tests only count as low risk. A repo can name its own risky paths in a file `.spec-studio/risk`, one glob and one kind on each line:
+
+```
+app/services/vend/** money
+lib/sync/**          concurrency
+```
+
+The kind is one of these words, in lowercase: `sql`, `money`, `auth`, `concurrency` or `wire` for a risky path, and `docs`, `styles` or `tests` for a low-risk path. Spec Studio skips a line with another word or with more than two words, and writes a warning in the round log.
+
+![A self review: a full pass with the roster of a small change (correctness and intent) runs gather context, find, vote, filter and rank, report; two findings come in and are fixed, and the re-check of the fixes finds no issues](proto:review)
 
 ## The shell panel
 
@@ -89,6 +102,8 @@ The ring at the foot of the sidebar's rail shows how much of your weekly Claude 
 **Where the data comes from.** Spec Studio asks Anthropic's API for the same numbers that `/usage` shows in Claude Code. For this, it reads the Claude Code login from the keychain, in the same way that Claude Code does. It sends the login only to Anthropic's API, and never stores, changes or logs it. Before the first read, the ring's popover asks you: click **Allow**, or **Not now**. After **Not now**, click the dim ring and choose **Ask again** to see the request again. Spec Studio reads at most every 5 minutes, and soon after a session finishes a turn.
 
 To hide the ring and stop the reads, turn off **Show the usage ring** in Settings > General.
+
+**The review budget.** The ring also keeps a budget for autopilot reviews. Set it in Settings > General, under **Review budget**: **A day** (20% of the week by default) and **Stop at** (90% of the week). Today's use is the weekly percent now, minus the weekly percent at the first read of the day. When the week resets during the day, today's use is the use since the reset: the weekly percent now. When today's use reaches the daily share, or the week reaches the stop level, autopilot starts no new review run, and a new autopilot spec does not start. The spec waits, with a note such as "Waiting for the review budget: today used 21% of the week (budget 20%). The review continues after midnight." When the budget opens again (after midnight, after the weekly reset, or when you raise the budget), each spec continues by itself. A run that already runs finishes. Guided specs, a spec that you open, and a review that you ask for are not stopped: write "review now" in a spec's chat to run its next review at once. The popover of the ring shows today's use and the budget, and how many specs wait. With the ring off, there is no budget.
 
 ## Areas and collections
 
