@@ -125,7 +125,7 @@ test('the tools table gives each tool online and offline', async ({ page }) => {
 	const table = page.getByTestId('guide').locator('h2#the-tools ~ .table table').first();
 	await expect(table.locator('thead th')).toHaveText(['Tool', 'Mac online', 'Mac offline']);
 	const tools = await table.locator('tbody tr td:first-child').allInnerTexts();
-	expect(tools).toEqual(['list_repos', 'list_specs', 'list_collections', 'read_spec', 'make_spec', 'start_spec', 'send_message', 'read_messages', 'upload_attachment']);
+	expect(tools).toEqual(['list_repos', 'list_specs', 'list_collections', 'list_chats', 'read_spec', 'make_spec', 'start_spec', 'send_message', 'read_messages', 'upload_attachment']);
 	for (const row of await table.locator('tbody tr').all()) {
 		for (const cell of await row.locator('td').all()) expect((await cell.innerText()).trim().length).toBeGreaterThan(0);
 	}
@@ -247,25 +247,26 @@ test('the app guide has the section Areas and collections, and no project view',
 });
 
 // specs/video-0-8 R6.S1 to R6.S3: the features of 0.11 in the app guide.
-test('the app guide has benches, linked repos, references, token spend and the harness', async ({ page }) => {
+test('the app guide has chats, linked repos, references, token spend and the harness', async ({ page }) => {
 	await page.goto('./guides/app/');
 	const guide = page.getByTestId('guide');
-	expect(await headings(page)).toEqual(expect.arrayContaining(['Benches', 'References', 'Token spend', 'The harness']));
+	expect(await headings(page)).toEqual(expect.arrayContaining(['Chats', 'References', 'Token spend', 'The harness']));
 	expect(await headings(page, 'h3')).toContain('Link more repos');
-	for (const kind of ['A repo bench', 'An area bench', 'A view bench', 'The Workspace bench']) {
-		await expect(guide.locator('table td', { hasText: new RegExp(`^${kind}$`) })).toHaveCount(1);
-	}
+	await expect(guide).toContainText('New chat');
+	await expect(guide).toContainText('chat-<id>');
+	// Only the note on the old benches may say bench.
+	expect((await guide.innerText()).replace(/\bold bench(es)?\b|made from that bench/gi, '')).not.toMatch(/\bbench/i);
 	await expect(guide.locator('pre code', { hasText: 'studio repo link' })).toHaveCount(1);
 	await expect(guide.locator('pre code', { hasText: 'studio reference add' })).toHaveCount(1);
 	await expect(guide).toContainText('⌘9');
 	await expect(guide).toContainText('History');
-	await expect(guide).toContainText('Default harness for new specs and benches');
+	await expect(guide).toContainText('Default harness for new specs and chats');
 	await expect(guide).toContainText('Review finders');
 	await expect(guide).toContainText('Review voters');
 });
 
 // specs/video-0-8 R6.S4: the views as they are in 0.11, and benches in place of desks.
-test('the guides name the All view, keep the Priority view and say bench, not desk', async ({ page }) => {
+test('the guides name the All view, keep the Priority view and say chat, not bench or desk', async ({ page }) => {
 	const app = readFileSync(new URL('../src/guides/app.md', import.meta.url), 'utf8');
 	expect(app).toContain('**All** (the default)');
 	expect(app).not.toContain('**Active** (the default)');

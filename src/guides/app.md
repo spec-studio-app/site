@@ -86,7 +86,7 @@ A **view** is a named rule over your specs. The sidebar shows one view at a time
 - **The menu of a pin.** Right-click a rail button for **Edit Rule**, **Rename**, **Icon and Color**, **Duplicate**, **Move Up**, **Move Down**, **Unpin**, **Manage Views…** and **Delete View**. Drag a button to change the order.
 - **Manage Views.** **Manage Views…** (in **⋯**, in the menu of a pin, and in the **Go** menu) lists every view, with its icon, its rule, when you last opened it, and a pin. Make folders, for example Mine or Collections, and drag views between them. The rail follows the folder order, with a thin line between the folders. Click views to select them, then pin, unpin, move or delete them together. **Unused 30 d+** shows only the views that you did not open for 30 days.
 - **Quiet rows.** A spec's row has one line (its critter, its slug, and its stage at the right) while Claude is idle or asleep. It has a second line only while Claude works, or when the spec needs you: that line is yellow, with the reason. Point to a row to see its title, its turn and the spec that it waits for.
-- **Calm areas.** In a view that groups by area, the repos with no matching spec fold into one line at the end of their area, for example "+ 4 quiet repos". Click it to show them, to start a spec or to open a repo's bench. In the All view, an area with no open spec starts open, with the line "Nothing open here". In the other views, an area with no matching spec starts folded. An area with a spec that needs you is always open.
+- **Calm areas.** In a view that groups by area, the repos with no matching spec fold into one line at the end of their area, for example "+ 4 quiet repos". Click it to show them, or to start a spec. In the All view, an area with no open spec starts open, with the line "Nothing open here". In the other views, an area with no matching spec starts folded. An area with a spec that needs you is always open.
 
 `studio view list`, `studio view new "Hot" --needs-you`, `studio view show "Hot"` and `studio specs --view "Hot"` work with the views in a terminal. Run `studio view --help` for all the options.
 
@@ -168,24 +168,22 @@ Archive a repo that you do not use now. Archive never deletes a file.
 - An archived collection is read-only until you choose **Unarchive**. Its specs keep their chips. Its view leaves the rail and moves to the **Archived** folder of Manage Views. **Unarchive** pins the view again.
 - In a terminal, run `studio collection archive <name>` (add `--pause-specs` to pause the open specs) or `studio collection unarchive <name>`. `studio collection list --archived` lists the archived collections.
 
-## Benches
+## Chats
 
-A **bench** is a Claude session with no spec, no stage and no skill. Use it to chat about your code, find things, run a one-off task, or manage specs. There are four kinds:
+A **chat** is a Claude session with no spec, no stage and no skill. Use it to chat about your code, find things, run a one-off task, or manage specs.
 
-| Bench | Where you open it | Its working folder | Its reach |
-|---|---|---|---|
-| A repo bench | The bubble on the repo's header | The repo's main checkout | The repo |
-| An area bench | The bubble on the area's header | A folder of its own in Spec Studio's support folder | Each repo of the area that is not archived |
-| A view bench | The bench row under the header of a view of your own | A folder of its own | The repos of the view's specs |
-| The Workspace bench | The bubble on the header of the All view | A folder of its own | Each repo that is not archived |
+- The **Chats** view is the first view in the rail, above **All**. The app opens on it.
+- Click **New chat** in the header of the view, or press ⌥⌘N (**Session > New Chat**).
+- A chat has no owner. It can work in every repo, and it starts with each repo that is not archived.
+- A row shows a bar in the color of the area, the state icon, the title and the repos that the chat touched. Claude gives the title from the topic. Right-click a chat to **Rename** it.
+- A chat that needs you is on top, and it counts on the Chats icon. The other chats group by day: Today, Yesterday, This week and Earlier. The oldest chats stay behind "N more".
+- Right-click a chat and choose **Archive**. Archived chats fold at the bottom of the list. Spec Studio keeps their data.
+- **All** and the other views show only specs.
+- While a chat is selected, the repos that it touched get the bar in the tree.
+- In a chat, `studio new` needs `--home <repo>`, because a chat has more than one repo.
+- The old benches became chats, with their history and their old names.
 
-- An open bench is a row under its header. The Priority view has a row for each open bench. ⌥⌘N (**Session > Open Bench**) opens the bench of the selection.
-- While a repo, area or view bench is selected, the sidebar dims each area, repo, bench and spec that the bench cannot reach. A line at the top of the list names the bench and its reach. The Workspace bench dims nothing.
-- An area, view or Workspace bench starts with each repo of its reach. When a repo joins the reach while the bench runs, Spec Studio adds it to the session.
-- In an area, view or Workspace bench, `studio new` needs `--home <repo>`, because the bench has more than one repo.
-- A built-in view (All, Priority, Shipped) has no view bench. Delete a view or an area, and its bench goes too.
-
-Each bench has a mailbox. `studio send --to bench` reaches the bench of the current repo, and `studio sessions` lists the address of each running session. See [Messages between sessions](/guides/relay/#messages-between-sessions).
+Each chat has a mailbox. `studio send --to chat-<id>` reaches a chat, and `studio sessions` lists the address of each running session, chats included. An old bench address goes to the chat that Spec Studio made from that bench. See [Messages between sessions](/guides/relay/#messages-between-sessions).
 
 ### Link more repos
 
@@ -224,10 +222,10 @@ A **harness** is the coding agent that a session runs in. Spec Studio 0.11 has o
 
 Open **Spec Studio > Settings…** (⌘,) and go to the **Agent** pane:
 
-- **Default harness for new specs and benches.** A new spec or bench runs in this harness. The New Spec sheet and the **Harness** item of a spec's or a bench's menu change it for one spec or bench. The change applies at the next start of the session.
+- **Default harness for new specs and chats.** A new spec or chat runs in this harness. The New Spec sheet and the **Harness** item of a spec's or a chat's menu change it for one spec or chat. The change applies at the next start of the session.
 - **Review finders** and **Review voters.** The harness of the finder agents and of the verifiers of a self-review round. **Same as the session** is the default. A harness that is not installed when a round runs falls back to the session's harness, and the round's card says so.
 
-When the harness of a spec or a bench is not installed, no session starts, and the strip says so, with its install command.
+When the harness of a spec or a chat is not installed, no session starts, and the strip says so, with its install command.
 
 ## Settings
 

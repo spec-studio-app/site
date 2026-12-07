@@ -11,7 +11,7 @@ Spec Studio keeps its state in a store inside the app and the `studio` command. 
 The store keeps these items:
 
 - The state of each spec, and its activity: one event for each line.
-- The review rounds, the benches, the inbox of each session, the areas, the collections and the waits.
+- The review rounds, the chats, the inbox of each session, the areas, the collections and the waits.
 
 The spec documents (`spec.md`, `concept.md`, `plan.md`, `result.md`) stay in git, in your repos. Only the state and the history are in the store.
 
