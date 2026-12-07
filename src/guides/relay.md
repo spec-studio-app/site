@@ -8,7 +8,7 @@ order: 3
 
 ![](video:relay)
 
-The relay is a remote MCP server that you host yourself. With it, Claude AI (claude.ai, the Claude app on your phone, or Claude Code on another computer) can list, read, make and start the specs of Spec Studio on your Mac, and send messages to the Claude session of a spec.
+The relay is a remote MCP server that you host yourself. With it, Claude AI (claude.ai, the Claude app on your phone, or Claude Code on another computer) can list, read, make and start the specs of Spec Studio on your Mac, and send messages to the Claude session of a spec or to a chat.
 
 The relay keeps a copy of each spec in a store. A backend plugin keeps the store. The default plugin, plugin-json, keeps JSON files on a volume. You can also use plugin-temporal, with your own Temporal namespace. So Claude AI can read your specs and leave messages while the Mac is offline. The messages wait in the relay, and the Mac gets them when it connects again.
 
@@ -125,10 +125,10 @@ Then ask Claude, for example: "Which of my specs need me?" or "Tell the notes sp
 | `make_spec` | The Mac answers. `collections` puts the new spec in one or more collections. | Fails at once. |
 | `start_spec` | The Mac answers. | Fails at once. |
 | `send_message` | The relay keeps the message and sends it to the Mac. Give `spec` for a spec, or `chat` for a chat from `list_chats`. | The relay keeps the message until the Mac connects. |
-| `read_messages` | The messages that the sessions sent with `studio message`. | The same. |
+| `read_messages` | The messages that the sessions sent with `studio message`, each with the address of its spec or chat (`chat-<id>` for a chat). | The same. |
 | `upload_attachment` | Stores a file for `send_message`. | The same. |
 
-A message reaches the spec's Claude session as "Message from Claude AI". Spec Studio types it also while Claude works: Claude Code shows it to Claude after its next step, so the session does not wait until the end of its task. Spec Studio never types a message into a question or a permission prompt. The session decides the priority of the message at once:
+A message reaches the Claude session of the spec or the chat as "Message from Claude AI". Spec Studio types it also while Claude works: Claude Code shows it to Claude after its next step, so the session does not wait until the end of its task. Spec Studio never types a message into a question or a permission prompt. The session decides the priority of the message at once:
 
 - **Urgent** (it changes the current work: stop, a wrong direction, a blocker): the session handles it now.
 - **Normal**: the session acknowledges it in one line now, adds it to its task list, and handles it at the next natural break.
