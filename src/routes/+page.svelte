@@ -1,6 +1,7 @@
 <script lang="ts">
 	import Hero from '../lib/sections/Hero.svelte';
 	import Stages from '../lib/sections/Stages.svelte';
+	import Tools from '../lib/sections/Tools.svelte';
 	import Details from '../lib/sections/Details.svelte';
 	import Footer from '../lib/layout/Footer.svelte';
 	import Video from '../lib/Video.svelte';
@@ -26,6 +27,7 @@
 		<Video />
 	</section>
 	<Stages />
+	<Tools />
 	<Details />
 </main>
 
