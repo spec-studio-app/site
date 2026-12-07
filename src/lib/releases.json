@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.11.6",
+    "date": "2026-12-07",
+    "notes": "0.11.6: review by risk, a review budget, stricter severity (#82, #85)\n\nThe self review gives each pull request one full pass, with finders that match the size and the risk of the change, then re-checks only the fixes. Finders run on Sonnet; Opus runs where the risk calls for it, and each agent shows why it got its model. A repo can name its risky paths in .spec-studio/risk. A review budget in Settings > General (20% of the week a day, stop at 90%) makes autopilot reviews and new autopilot specs wait, and they continue by themselves when the budget opens. An important finding now needs real impact.",
+    "dmg": "Spec-Studio-0.11.6.dmg"
+  },
+  {
     "version": "0.11.5",
     "date": "2026-12-06",
     "notes": "0.11.5: a calmer sidebar (#81)\n\nA selected bench no longer dims the rest of the list. A custom view's bench opens from the chat bubble in the view's header, as on a repo or an area; the bench row under the header is gone. The usage ring shows only its circle, and its popover opens to the right.",
