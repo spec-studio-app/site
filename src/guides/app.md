@@ -64,6 +64,8 @@ app/services/vend/** money
 lib/sync/**          concurrency
 ```
 
+The kind is one of these words, in lowercase: `sql`, `money`, `auth`, `concurrency` or `wire` for a risky path, and `docs`, `styles` or `tests` for a low-risk path. Spec Studio skips a line with another word or with more than two words, and writes a warning in the round log.
+
 ![A self review round: gather context, find, vote, filter and rank, report; two findings come in and are fixed, and round 2 finds no issues](proto:review)
 
 ## The shell panel
