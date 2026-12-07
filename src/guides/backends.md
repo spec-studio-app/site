@@ -307,7 +307,7 @@ A setting that is missing or not valid stops the start. The message names the se
 
 ### PAYLOAD_KEYS
 
-plugin-temporal only. A comma-separated list of `<scope>:<key id>:<base64 key>`. The scope is `data` (the spec and desk workflows) or `config` (the relay-config workflow). Each key is 32 random bytes; `relay keys` makes a new value. The first key of each scope encrypts. All keys of a scope decrypt, so you can change a key: put the new key first and keep the old key after it.
+plugin-temporal only. A comma-separated list of `<scope>:<key id>:<base64 key>`. The scope is `data` (the spec and chat workflows) or `config` (the relay-config workflow). Each key is 32 random bytes; `relay keys` makes a new value. The first key of each scope encrypts. All keys of a scope decrypt, so you can change a key: put the new key first and keep the old key after it.
 
 ```sh
 PAYLOAD_KEYS=data:data-2:<new>,data:data-1:<old>,config:config-1:<key>
