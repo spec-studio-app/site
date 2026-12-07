@@ -39,14 +39,17 @@ function need(path: string, what: string): string {
 	return path;
 }
 
-function run(command: string, args: string[], cwd?: string): string {
+/**
+ * The output of a command; a failed command stops the script. Only `studio
+ * help` may exit non-zero (some versions do, after the whole help), and only
+ * when it printed the command list.
+ */
+function run(command: string, args: string[], cwd?: string, helpText = false): string {
 	try {
-		// studio help prints its text and exits 0; keep stderr out of the text.
 		return execFileSync(command, args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
 	} catch (error) {
 		const e = error as { stdout?: string; message: string };
-		// Some versions exit non-zero after the help; the text is what counts.
-		if (e.stdout) return e.stdout;
+		if (helpText && e.stdout && /^Commands:/m.test(e.stdout)) return e.stdout;
 		fail(`${command} ${args.join(' ')} failed: ${e.message}`);
 	}
 }
@@ -84,7 +87,7 @@ function main() {
 	need(join(relay, '.git'), 'The relay checkout (set RELAY_REPO)');
 
 	const appVersion = run('/usr/libexec/PlistBuddy', ['-c', 'Print :CFBundleShortVersionString', plist]).trim();
-	const commands = commandsOf(run(studio, ['help']));
+	const commands = commandsOf(run(studio, ['help'], undefined, true));
 	const hooks = hooksOf(readFileSync(hooksFile, 'utf8'));
 
 	const tag = run('git', ['tag', '--list', 'v*', '--sort=-v:refname'], relay).split('\n')[0]?.trim();
