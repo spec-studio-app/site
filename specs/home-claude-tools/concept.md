@@ -11,7 +11,7 @@ You scroll the home page past "The five stages". A strong rule starts the new se
 Under the lede, three large tan numerals in the style of the stage numbers: **43** studio commands, **12** remote MCP tools, **3** hook commands. A small line under them says "From Spec Studio 0.11.7 and relay 0.10.0." The build counts the names in a data file, so the numbers and the names on the page always agree.
 
 ## 3. The diagram of the four channels
-In the middle, a box with one critter at its laptop: "One Claude session. A spec session or a chat. Claude Code by default, or another harness." Two channels on each side, each joined to the box by a dashed ink line:
+In the middle, a box with one critter at its laptop: "One Claude session. A spec session or a chat, in its harness: Claude Code today." Two channels on each side, each joined to the box by a dashed ink line:
 - **Command line**: the session drives its spec. `new`, `status`, `approve --auto`, `focus`, `push`, `pr refresh`.
 - **Remote MCP**: Claude AI on the phone or the web. `make_spec`, `start_spec`, `read_spec`, `send_message`.
 - **Hooks**: the app sees what Claude does. `turn`, `usage record`, `local-answer`.
@@ -21,7 +21,7 @@ In the middle, a box with one critter at its laptop: "One Claude session. A spec
 A catalogue in six groups, three columns on a desktop: Run the spec, Show the user, Talk, Ship, Organize and Remote MCP. Each tool has its name in mono type and one short line, for example `deploy wait` "hold Shipped until a deploy step". The Remote MCP group lists all 12 relay tools; `list_benches` says "an older name of list_chats".
 
 ## 5. Why it is flexible
-Eight short points in four columns, each with a title and one or two sentences: Any harness, Three ways to work, Many repos one spec, One set of rules, From anywhere, Safe by default, Clear exit codes (3, 4 and 5), You stay in the loop.
+Eight short points in four columns, each with a title and one or two sentences: A harness for each spec, Three ways to work, Many repos one spec, One set of rules, From anywhere, Safe by default, Clear exit codes (3, 4 and 5), You stay in the loop.
 
 ## 6. Two releases, three sessions
 On the left, the story in two sentences. On the right, a timeline of six steps, each with its sender in mono type: the chat reads the tags, asks `chats-replace-benches` for relay 0.10.0, gets the answer "I ask the user first", sends "The user says go", and `cmd-w-closes-shell` and `chats-replace-benches` finish their work. The text says "the user" and has no person's name.

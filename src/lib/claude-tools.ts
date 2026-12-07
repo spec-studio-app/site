@@ -59,7 +59,7 @@ export const groups: { title: string; why: string; entries: Entry[] }[] = [
 			['new', 'make a spec, with its mode and harness'],
 			['start', 'open its session in the app'],
 			['status', 'working, waiting or awaiting approval, with a note'],
-			['approve', 'pass a gate; --auto in autopilot'],
+			['approve', 'pass a gate; `--auto` in autopilot'],
 			['back', 'go back to an earlier stage'],
 			['pause / resume', 'stop at a safe point, then continue'],
 			['mode', 'switch between autopilot and guided']
@@ -81,7 +81,7 @@ export const groups: { title: string; why: string; entries: Entry[] }[] = [
 		why: 'Reach other sessions and Claude AI.',
 		entries: [
 			['sessions', 'the running specs and chats, with addresses'],
-			['send', 'message a session; --urgent, --fyi, --ack'],
+			['send', 'message a session; `--urgent`, `--fyi`, `--ack`'],
 			['inbox', 'read the new messages'],
 			['message', 'answer Claude AI, with files'],
 			['wait', 'make one spec wait for another']
@@ -133,7 +133,7 @@ export const groups: { title: string; why: string; entries: Entry[] }[] = [
 
 /** The points of "Why it is flexible". `code` marks the names that show in mono type. */
 export const points: { title: string; text: string }[] = [
-	{ title: 'Any harness', text: '`--harness` picks the agent of each spec. A change applies at its next start.' },
+	{ title: 'A harness for each spec', text: '`--harness` sets the agent of each spec, and a change applies at its next start. Spec Studio 0.11 has one harness: Claude Code.' },
 	{ title: 'Three ways to work', text: 'Autopilot passes its own gates. Guided waits for you. Loop skips the interview and iterates in Build.' },
 	{ title: 'Many repos, one spec', text: '`repo link` adds a worktree on the spec branch, and each repo gets a merge order.' },
 	{ title: 'One set of rules', text: 'The app, the command line and the relay agent use the same rules, so they cannot disagree.' },

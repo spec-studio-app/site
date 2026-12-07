@@ -87,7 +87,7 @@
 			<li class="hub" bind:this={hub} data-testid="tool-hub">
 				<Critter name="tools-hub" mood="working" size={120} options={{ character: 4, color: 6, laptop: true }} />
 				<h3>One Claude session</h3>
-				<p>A spec session or a chat. Claude Code by default, or another harness.</p>
+				<p>A spec session or a chat, in its harness: Claude Code today.</p>
 			</li>
 			{@render channel(left[0])}
 			{@render channel(right[0])}
@@ -105,7 +105,7 @@
 				<dl>
 					{#each group.entries as [name, line] (name)}
 						<dt data-tool>{name}</dt>
-						<dd>{line}</dd>
+						<dd>{@render rich(line)}</dd>
 					{/each}
 				</dl>
 			</section>
@@ -159,6 +159,8 @@
 
 	code {
 		font-size: 0.86em;
+		/* A flag never breaks after its two dashes. */
+		white-space: nowrap;
 	}
 
 	.lede {
