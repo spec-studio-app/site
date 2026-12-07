@@ -268,7 +268,8 @@ test('the app guide has chats, linked repos, references, token spend and the har
 // specs/video-0-8 R6.S4: the views as they are in 0.11, and benches in place of desks.
 test('the guides name the All view, keep the Priority view and say chat, not bench or desk', async ({ page }) => {
 	const app = readFileSync(new URL('../src/guides/app.md', import.meta.url), 'utf8');
-	expect(app).toContain('**All** (the default)');
+	expect(app).toContain('**Chats** is the first view, above All');
+	expect(app).not.toContain('**All** (the default)');
 	expect(app).not.toContain('**Active** (the default)');
 	expect(app).not.toContain('Priority panel');
 	expect(app).not.toMatch(/backend plugin/i);
