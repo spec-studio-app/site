@@ -46,7 +46,7 @@ function firstOpen(label: string): string {
 	const html =
 		titlebar('Spec Studio') +
 		`<div class="rp-row" style="height:372px">` +
-		`<aside class="rp-sidebar rp-withrail" style="width:190px">${rail(0, 'chats')}<div class="rp-sidebody">${viewHead('', 'Chats', 'Every repo, no owner', 'New chat')}<div style="flex:1"></div></div></aside>` +
+		`<aside class="rp-sidebar rp-withrail" style="width:236px">${rail(0, 'chats')}<div class="rp-sidebody">${viewHead('rp-newchat', 'Chats', 'Every repo, no owner', 'New chat')}<div class="rp-viewrule" style="padding:10px 12px">No chats yet</div><div style="flex:1"></div></div></aside>` +
 		`<main class="rp-empty">` +
 		`<div class="rp-crew"><div class="rp-bubble transient ${hello}">Hello?</div>${crew}</div>` +
 		`<div class="rp-empty-title">Nobody's home yet</div>` +
@@ -55,9 +55,9 @@ function firstOpen(label: string): string {
 		`</main></div>` +
 		r.pointer([
 			[0, 640, 380],
-			[0.36, 452, 300],
-			[0.5, 452, 300],
-			[0.6, 452, 300],
+			[0.36, 475, 300],
+			[0.5, 475, 300],
+			[0.6, 475, 300],
 			[0.82, 640, 380]
 		]);
 	return r.svg(720, 400, label, html, 'rp-window');
