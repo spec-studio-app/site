@@ -12,17 +12,18 @@ const SPEC = 'open-count';
 /** The crew of the empty window, as in CritterParty.swift. */
 const CREW = ['maple', 'gizmo', 'poppy', 'pickle', 'truffle', 'dumpling', 'waffle'];
 
-/** The rail of pinned views at the left edge of the sidebar: All (selected), Priority with its badge, Shipped, and ＋. */
-function rail(badge = 0): string {
+/** The rail of pinned views at the left edge of the sidebar: Chats (first, as the app opens on it), All, Priority with its badge, Shipped, and ＋. */
+function rail(badge = 0, selected: 'chats' | 'all' = 'all'): string {
 	return (
-		`<div class="rp-rail"><span class="on">${icon.folder}</span>` +
+		`<div class="rp-rail"><span${selected === 'chats' ? ' class="on"' : ''}>${icon.chat}</span>` +
+		`<span${selected === 'all' ? ' class="on"' : ''}>${icon.folder}</span>` +
 		`<span>${icon.bolt}${badge ? `<sup>${badge}</sup>` : ''}</span><span>${icon.party}</span><span>${icon.plus}</span></div>`
 	);
 }
 
 /** The head of the sidebar, as in the app: the view's name, its rule as a dim line under it, and "⋯". */
-const viewHead = (moreClass = '') =>
-	`<div class="rp-viewhead"><div><div class="rp-viewname">All</div><div class="rp-viewrule">Every open spec</div></div>` +
+const viewHead = (moreClass = '', name = 'All', rule = 'Every open spec') =>
+	`<div class="rp-viewhead"><div><div class="rp-viewname">${name}</div><div class="rp-viewrule">${rule}</div></div>` +
 	`<span class="rp-more ${moreClass}">⋯</span></div>`;
 
 /** A spec row of the sidebar. */
@@ -45,7 +46,7 @@ function firstOpen(label: string): string {
 	const html =
 		titlebar('Spec Studio') +
 		`<div class="rp-row" style="height:372px">` +
-		`<aside class="rp-sidebar rp-withrail" style="width:190px">${rail()}<div class="rp-sidebody">${viewHead()}<div style="flex:1"></div></div></aside>` +
+		`<aside class="rp-sidebar rp-withrail" style="width:190px">${rail(0, 'chats')}<div class="rp-sidebody">${viewHead('', 'Chats', 'Your chats')}<div style="flex:1"></div></div></aside>` +
 		`<main class="rp-empty">` +
 		`<div class="rp-crew"><div class="rp-bubble transient ${hello}">Hello?</div>${crew}</div>` +
 		`<div class="rp-empty-title">Nobody's home yet</div>` +
