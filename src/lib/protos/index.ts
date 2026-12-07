@@ -22,9 +22,9 @@ function rail(badge = 0, selected: 'chats' | 'all' = 'all'): string {
 }
 
 /** The head of the sidebar, as in the app: the view's name, its rule as a dim line under it, and "⋯". */
-const viewHead = (moreClass = '', name = 'All', rule = 'Every open spec') =>
+const viewHead = (moreClass = '', name = 'All', rule = 'Every open spec', action = '⋯') =>
 	`<div class="rp-viewhead"><div><div class="rp-viewname">${name}</div><div class="rp-viewrule">${rule}</div></div>` +
-	`<span class="rp-more ${moreClass}">⋯</span></div>`;
+	`<span class="rp-more ${moreClass}">${action}</span></div>`;
 
 /** A spec row of the sidebar. */
 function specRow(name: string, mood: Parameters<typeof crit>[1], line: string, selected = true): string {
@@ -46,7 +46,7 @@ function firstOpen(label: string): string {
 	const html =
 		titlebar('Spec Studio') +
 		`<div class="rp-row" style="height:372px">` +
-		`<aside class="rp-sidebar rp-withrail" style="width:190px">${rail(0, 'chats')}<div class="rp-sidebody">${viewHead('', 'Chats', 'Your chats')}<div style="flex:1"></div></div></aside>` +
+		`<aside class="rp-sidebar rp-withrail" style="width:190px">${rail(0, 'chats')}<div class="rp-sidebody">${viewHead('', 'Chats', 'Every repo, no owner', 'New chat')}<div style="flex:1"></div></div></aside>` +
 		`<main class="rp-empty">` +
 		`<div class="rp-crew"><div class="rp-bubble transient ${hello}">Hello?</div>${crew}</div>` +
 		`<div class="rp-empty-title">Nobody's home yet</div>` +
