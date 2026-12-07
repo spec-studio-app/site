@@ -281,7 +281,7 @@ test('the guides name the All view, keep the Priority view and say chat, not ben
 	expect(relay.replaceAll('deskWorkflow', '')).not.toMatch(/\bdesks?\b/);
 	expect(relay).not.toContain('Priority panel');
 	// relay.md may name an old bench address once; nothing else says bench.
-	expect(relay.replaceAll('An old bench address', '')).not.toMatch(/\bbench(es)?\b/i);
+	expect(relay.replace(/An old bench address[^.]*\./, '')).not.toMatch(/\bbench(es)?\b/i);
 	await page.goto('./guides/app/');
 	await expect(page.getByTestId('guide').locator('h2#the-harness')).toHaveCount(1);
 });
