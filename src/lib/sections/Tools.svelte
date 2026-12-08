@@ -87,7 +87,7 @@
 			<li class="hub" bind:this={hub} data-testid="tool-hub">
 				<Critter name="tools-hub" mood="working" size={120} options={{ character: 4, color: 6, laptop: true }} />
 				<h3>One agent session</h3>
-				<p>A spec session or a chat, in the harness of its spec. Claude Code is the first harness.</p>
+				<p>A spec session or a chat, in its own harness.</p>
 			</li>
 			{@render channel(left[0])}
 			{@render channel(right[0])}

@@ -11,9 +11,9 @@ You scroll the home page past "The five stages". A strong rule starts the new se
 Under the lede, three large tan numerals in the style of the stage numbers: **43** studio commands, **12** remote MCP tools, **3** hook commands. A small line under them says "From Spec Studio 0.11.7 and relay 0.10.0." The build counts the names in a data file, so the numbers and the names on the page always agree.
 
 ## 3. The diagram of the four channels
-In the middle, a box with one critter at its laptop: "One agent session. A spec session or a chat, in the harness of its spec. Claude Code is the first harness." Two channels on each side, each joined to the box by a dashed ink line:
+In the middle, a box with one critter at its laptop: "One agent session. A spec session or a chat, in its own harness." Two channels on each side, each joined to the box by a dashed ink line:
 - **Command line**: the session drives its spec. `new`, `status`, `approve --auto`, `focus`, `push`, `pr refresh`.
-- **Remote MCP**: your studio, from any MCP client (Claude AI or another, on a phone, the web or another computer). `make_spec`, `start_spec`, `read_spec`, `send_message`.
+- **Remote MCP**: your studio, from any MCP client on a phone, the web or another computer. `make_spec`, `start_spec`, `read_spec`, `send_message`.
 - **Hooks**: the app sees what Claude does. `turn`, `usage record`, `local-answer`.
 - **Session mail**: sessions work as a team. `sessions`, `send --to`, `send --reply-to`, `inbox`.
 

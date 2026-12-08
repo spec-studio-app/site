@@ -32,14 +32,14 @@ export const channels = [
 		id: 'mcp',
 		title: 'Remote MCP',
 		job: 'Your studio, from any MCP client',
-		text: 'The relay is a remote MCP server into your studio. Claude AI, or any other MCP client on a phone, the web or another computer, can make, start and talk to specs.',
+		text: 'The relay is a remote MCP server into your studio. Any MCP client, on a phone, the web or another computer, can make, start and talk to specs.',
 		names: ['make_spec', 'start_spec', 'read_spec', 'send_message']
 	},
 	{
 		id: 'hooks',
 		title: 'Hooks',
 		job: 'The app sees what the agent does',
-		text: "The plugin's hooks report each turn and its token use. The sidebar shows them live.",
+		text: "The harness reports each turn and its token use through hooks. The sidebar shows them live.",
 		names: ['turn', 'usage record', 'local-answer']
 	},
 	{
@@ -137,7 +137,7 @@ export const points: { title: string; text: string }[] = [
 	{ title: 'Three ways to work', text: 'Autopilot passes its own gates. Guided waits for you. Loop skips the interview and iterates in Build.' },
 	{ title: 'Many repos, one spec', text: '`repo link` adds a worktree on the spec branch, and each repo gets a merge order.' },
 	{ title: 'One set of rules', text: 'The app, the command line and the relay agent use the same rules, so they cannot disagree.' },
-	{ title: 'From anywhere', text: 'Remote Control and the relay let you start or steer a spec from your phone.' },
+	{ title: 'From anywhere', text: 'The relay lets you start or steer a spec from a phone, the web or another computer.' },
 	{ title: 'Safe by default', text: '`push` never forces. `clean` deletes only what the spec owns. `delete` first shows what it would lose.' },
 	{ title: 'Clear exit codes', text: 'Exit 3: nothing changed. Exit 4: another writer, so run it again. Exit 5: the change may be in, so read first.' },
 	{ title: 'You stay in the loop', text: '`status --note` and `focus` put the one thing you must see in front of you.' }
