@@ -26,7 +26,61 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  # After a relay release (its ping, or the hourly run that catches a lost
+  # one), refresh the relay part of src/lib/claude-tools.json (the remote MCP
+  # tools) from the public relay repo, and commit it to main. A push by
+  # GITHUB_TOKEN starts no push run, so the job starts a manual run of this
+  # workflow on main: that run tests and deploys the commit at its own sha,
+  # and this run stops after the refresh. The app part comes with the app
+  # release (scripts/release.sh in the app repo), in its changelog commit.
+  refresh:
+    if: github.event_name == 'repository_dispatch' || github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: write
+    outputs:
+      committed: ${{ steps.commit.outputs.committed }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Refresh the relay data
+        run: |
+          git clone --quiet --filter=blob:none https://github.com/spec-studio-app/relay.git "$RUNNER_TEMP/relay"
+          RELAY_REPO="$RUNNER_TEMP/relay" npm run -s claude-tools -- --relay-only
+      - name: Commit the relay data
+        id: commit
+        run: |
+          if git diff --quiet -- src/lib/claude-tools.json; then
+            echo "committed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          relay=$(node -p 'require("./src/lib/claude-tools.json").relay')
+          git commit --quiet -m "claude-tools: relay $relay" -- src/lib/claude-tools.json
+          # An app release can push at the same time: rebase and try once more.
+          git push --quiet origin HEAD:main || { git pull --quiet --rebase origin main && git push --quiet origin HEAD:main; }
+          git log --oneline -1
+          echo "committed=true" >> "$GITHUB_OUTPUT"
+      - name: Deploy the commit in a new run
+        if: steps.commit.outputs.committed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        # When this fails, the next hourly run deploys: the live site is not at main.
+        run: gh workflow run pages.yml --ref main --repo "$GITHUB_REPOSITORY"
+
   gate:
+    needs: refresh
+    # Runs when the refresh did not run (a push, a PR, a manual run) or made no
+    # commit. After a commit, the new run deploys it.
+    if: ${{ !cancelled() && (needs.refresh.result == 'skipped' || (needs.refresh.result == 'success' && needs.refresh.outputs.committed != 'true')) }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -73,7 +127,9 @@ jobs:
 
   build:
     needs: [gate, test]
-    if: github.event_name != 'pull_request' && needs.gate.outputs.deploy == 'true'
+    # !cancelled(): the refresh is skipped on a push or a manual run, and a
+    # skipped job before this one would skip it too.
+    if: ${{ !cancelled() && github.event_name != 'pull_request' && needs.gate.outputs.deploy == 'true' && needs.test.result == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -89,6 +145,7 @@ jobs:
 
   deploy:
     needs: build
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
     runs-on: ubuntu-latest
     permissions:
       pages: write

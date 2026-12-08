@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { argsOf, withRelay } from '../scripts/claude-tools.ts';
 
 // specs/home-claude-tools: the home section "What Spec Studio gives your coding agent".
 const data = JSON.parse(readFileSync(fileURLToPath(new URL('../src/lib/claude-tools.json', import.meta.url)), 'utf8')) as {
@@ -30,6 +31,15 @@ function stale(released: { version: string }[], file: { app: string }): string |
 	return newest && compare(newest, file.app) > 0 ? newest : null;
 }
 
+/** What the staleness test prints: what is stale, which release, and the fix. */
+function staleMessage(file: { app: string }, newest: string): string {
+	return (
+		`src/lib/claude-tools.json is for app ${file.app}, but app ${newest} is released. ` +
+		'The app release writes this file; this time it did not. ' +
+		`Fix: npm run claude-tools -- --app ${newest}, then commit src/lib/claude-tools.json.`
+	);
+}
+
 /** The same rule as exists() in src/lib/claude-tools.ts. */
 function exists(name: string): boolean {
 	if (/^[a-z]+_[a-z_]+$/.test(name)) return data.mcp.includes(name);
@@ -41,8 +51,36 @@ test('the tool data is not older than the newest released app', () => {
 	expect(stale([{ version: '0.12.0' }, { version: '0.11.7' }], { app: '0.11.7' })).toBe('0.12.0');
 	expect(stale([{ version: '0.11.7' }], { app: '0.11.7' })).toBeNull();
 	expect(stale([], { app: '0.11.7' })).toBeNull();
+	// site-tools-auto R3.S1
+	expect(staleMessage({ app: '0.11.8' }, '0.11.9')).toBe(
+		'src/lib/claude-tools.json is for app 0.11.8, but app 0.11.9 is released. The app release writes this file; this time it did not. Fix: npm run claude-tools -- --app 0.11.9, then commit src/lib/claude-tools.json.'
+	);
+	// site-tools-auto R3.S2
 	const newer = stale(releases, data);
-	expect(newer, `Spec Studio ${newer} is released: run npm run claude-tools again and commit src/lib/claude-tools.json`).toBeNull();
+	expect(newer, newer ? staleMessage(data, newer) : '').toBeNull();
+});
+
+// site-tools-auto R4: the flags of npm run claude-tools.
+test('the claude-tools flags', () => {
+	expect(argsOf([])).toEqual({ relayOnly: false });
+	expect(argsOf(['--app', '0.11.9'])).toEqual({ app: '0.11.9', relayOnly: false });
+	expect(argsOf(['--relay-only'])).toEqual({ relayOnly: true });
+	expect(() => argsOf(['--app'])).toThrow('--app needs a version');
+	expect(() => argsOf(['--app', 'latest'])).toThrow('--app needs a version');
+	expect(() => argsOf(['--app', '0.11.9', '--relay-only'])).toThrow('not both');
+	expect(() => argsOf(['--force'])).toThrow('Unknown flag');
+});
+
+// site-tools-auto R2.S1, R4.S3: a relay refresh keeps the app data.
+test('the relay refresh keeps the app data', () => {
+	const before = { app: '0.11.8', relay: '0.10.0', commands: ['new', 'turn'], hooks: ['turn'], mcp: ['read_spec'] };
+	expect(withRelay(before, '0.11.0', ['read_spec', 'send_message'])).toEqual({
+		app: '0.11.8',
+		relay: '0.11.0',
+		commands: ['new', 'turn'],
+		hooks: ['turn'],
+		mcp: ['read_spec', 'send_message']
+	});
 });
 
 // R1.S1
