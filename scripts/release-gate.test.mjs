@@ -1,7 +1,7 @@
 // Tests of scripts/release-gate.mjs: `npm run test:gate`.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { decide, lineFor, parseWaits, testedAt, GateError, gateSha } from './release-gate.mjs';
+import { decide, lineFor, parseWaits, testedAt, GateError } from './release-gate.mjs';
 
 const json = (body, status = 200) => ({ ok: status < 400, status, json: async () => body });
 
@@ -141,11 +141,4 @@ test('line: a version tag whose release still runs counts', async () => {
 
 test('line: a failed tag lookup fails, and names the token', async () => {
 	await assert.rejects(lineFor('spec-studio-app/app', { fetchImpl: stub({ site: rel('v0.9.0'), tags: { app: null } }) }), /HTTP 404.*GITHUB_TOKEN/);
-});
-
-// site-tools-auto R2.S1: the run that commits the relay refresh decides on that commit.
-test('the gate decides on GATE_SHA when the run made a commit', () => {
-	assert.equal(gateSha({ GITHUB_SHA: 'a1', GATE_SHA: 'b2' }), 'b2');
-	assert.equal(gateSha({ GITHUB_SHA: 'a1', GATE_SHA: '' }), 'a1');
-	assert.equal(gateSha({ GITHUB_SHA: 'a1' }), 'a1');
 });

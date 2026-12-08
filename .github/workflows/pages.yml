@@ -29,16 +29,18 @@ jobs:
   # After a relay release (its ping, or the hourly run that catches a lost
   # one), refresh the relay part of src/lib/claude-tools.json (the remote MCP
   # tools) from the public relay repo, and commit it to main. A push by
-  # GITHUB_TOKEN starts no new run, so this run tests and deploys that commit:
-  # the later jobs check out `sha`. The app part comes with the app release
-  # (scripts/release.sh in the app repo), in its changelog commit.
+  # GITHUB_TOKEN starts no push run, so the job starts a manual run of this
+  # workflow on main: that run tests and deploys the commit at its own sha,
+  # and this run stops after the refresh. The app part comes with the app
+  # release (scripts/release.sh in the app repo), in its changelog commit.
   refresh:
     if: github.event_name == 'repository_dispatch' || github.event_name == 'schedule'
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      actions: write
     outputs:
-      sha: ${{ steps.commit.outputs.sha }}
+      committed: ${{ steps.commit.outputs.committed }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -56,7 +58,7 @@ jobs:
         id: commit
         run: |
           if git diff --quiet -- src/lib/claude-tools.json; then
-            echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+            echo "committed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git config user.name "github-actions[bot]"
@@ -66,12 +68,19 @@ jobs:
           # An app release can push at the same time: rebase and try once more.
           git push --quiet origin HEAD:main || { git pull --quiet --rebase origin main && git push --quiet origin HEAD:main; }
           git log --oneline -1
-          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "committed=true" >> "$GITHUB_OUTPUT"
+      - name: Deploy the commit in a new run
+        if: steps.commit.outputs.committed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        # When this fails, the next hourly run deploys: the live site is not at main.
+        run: gh workflow run pages.yml --ref main --repo "$GITHUB_REPOSITORY"
 
   gate:
     needs: refresh
-    # Runs when the refresh passed or did not run (a push, a PR, a manual run).
-    if: ${{ !cancelled() && needs.refresh.result != 'failure' }}
+    # Runs when the refresh did not run (a push, a PR, a manual run) or made no
+    # commit. After a commit, the new run deploys it.
+    if: ${{ !cancelled() && (needs.refresh.result == 'skipped' || (needs.refresh.result == 'success' && needs.refresh.outputs.committed != 'true')) }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -82,8 +91,6 @@ jobs:
       tested: ${{ steps.gate.outputs.tested }}
     steps:
       - uses: actions/checkout@v5
-        with:
-          ref: ${{ needs.refresh.outputs.sha || github.sha }}
       - uses: actions/setup-node@v5
         with:
           node-version: 22
@@ -92,13 +99,11 @@ jobs:
         id: gate
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # The commit of the refresh, when it ran; else GITHUB_SHA.
-          GATE_SHA: ${{ needs.refresh.outputs.sha }}
           MODE: ${{ github.event_name == 'pull_request' && 'pr' || ((github.event_name == 'repository_dispatch' || github.event_name == 'schedule') && 'ping' || 'main') }}
         run: node scripts/release-gate.mjs check --mode "$MODE"
 
   test:
-    needs: [refresh, gate]
+    needs: gate
     # A push, a PR and a manual run always test, also when the gate fails.
     # A release ping or the hourly run tests when it deploys, or when no run
     # passed for its commit (a ping replaced the pending push run).
@@ -106,8 +111,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-        with:
-          ref: ${{ needs.refresh.outputs.sha || github.sha }}
       - uses: actions/setup-node@v5
         with:
           node-version: 22
@@ -123,14 +126,13 @@ jobs:
           path: playwright-report
 
   build:
-    needs: [refresh, gate, test]
-    # !cancelled(): the refresh is skipped on a push or a manual run.
+    needs: [gate, test]
+    # !cancelled(): the refresh is skipped on a push or a manual run, and a
+    # skipped job before this one would skip it too.
     if: ${{ !cancelled() && github.event_name != 'pull_request' && needs.gate.outputs.deploy == 'true' && needs.test.result == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-        with:
-          ref: ${{ needs.refresh.outputs.sha || github.sha }}
       - uses: actions/setup-node@v5
         with:
           node-version: 22
@@ -143,6 +145,7 @@ jobs:
 
   deploy:
     needs: build
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
     runs-on: ubuntu-latest
     permissions:
       pages: write
