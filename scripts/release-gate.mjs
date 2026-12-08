@@ -20,7 +20,8 @@
 //
 // Needs GITHUB_TOKEN: for `check`, any token that reads public repos; for
 // `line`, a token that reads the private app repo (GITHUB_TOKEN=$(gh auth token)).
-// The ping mode also needs GITHUB_REPOSITORY and GITHUB_SHA.
+// The ping mode also needs GITHUB_REPOSITORY and GITHUB_SHA (or GATE_SHA, the
+// commit of the run's relay refresh).
 
 import { readFileSync, appendFileSync, existsSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
@@ -228,7 +229,7 @@ async function main(args) {
 	const file = argValue(args, '--file', 'waits-for');
 	const text = existsSync(file) ? readFileSync(file, 'utf8') : '';
 	const repo = process.env.GITHUB_REPOSITORY;
-	const sha = process.env.GITHUB_SHA;
+	const sha = gateSha(process.env);
 	const { deploy, summary } = await decide(text, { mode, repo, sha, token });
 	report(summary, deploy);
 	// A ping can replace a pending push run; then its commit may have no passed tests.
@@ -236,6 +237,14 @@ async function main(args) {
 		appendFileSync(process.env.GITHUB_OUTPUT, `tested=${await testedAt(repo, sha, { token })}\n`);
 	}
 	return 0;
+}
+
+/**
+ * The commit that the gate decides on: GATE_SHA when the run made a commit of
+ * its own (the relay refresh of the Pages workflow), else GITHUB_SHA.
+ */
+export function gateSha(env) {
+	return env.GATE_SHA || env.GITHUB_SHA;
 }
 
 function report(summary, deploy) {
