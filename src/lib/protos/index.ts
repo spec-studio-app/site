@@ -189,7 +189,7 @@ function windowParts(label: string): string {
 		`<p>● I added the test command to the PR body and sent the answer back to Claude AI with <span class="accent">studio message</span>.</p>` +
 		`<p><b>PR:</b> <span class="accent">github.com/spec-studio-app/notes-demo/pull/1</span></p>` +
 		`<p class="dim">✻ Worked for 11s · done 4:20 PM</p>` +
-		`<div style="flex:1"></div><div class="rp-prompt">❯ <span class="rp-caret"></span></div></div>${mark(3, 'Claude session')}</section>` +
+		`<div style="flex:1"></div><div class="rp-prompt">❯ <span class="rp-caret"></span></div></div>${mark(3, 'Agent session')}</section>` +
 		`</div></div></div>`;
 	return r.svg(1100, 480, label, html, 'rp-window');
 }

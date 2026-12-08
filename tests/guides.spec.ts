@@ -285,3 +285,92 @@ test('the guides name the All view, keep the Priority view and say chat, not ben
 	await page.goto('./guides/app/');
 	await expect(page.getByTestId('guide').locator('h2#the-harness')).toHaveCount(1);
 });
+
+// specs/guides-agent-terminology: the guides name the agent, not Claude.
+
+/** The names in which "Claude" may stay: a product, a client, an account or a label of the app. */
+const allowedClaude = [
+	/Claude Code/g,
+	/Message from Claude AI/g,
+	/connector in Claude AI/g,
+	/Claude AI/g,
+	/claude\.(ai|com)/gi,
+	/the Claude app/g,
+	/a Claude account/g,
+	/weekly Claude budget/g,
+	/Show Claude/g,
+	/Then ask Claude/g,
+	/\bclaude\b/g
+];
+
+/**
+ * The text of the guide and the labels of its pictures, with the allowed names removed.
+ * The text drawn inside a picture of the app is left out: the app shows the harness name
+ * ("Claude is working"), and the pictures keep its labels. The numbered tags of a picture count.
+ */
+async function claudeLeft(page: Page): Promise<string[]> {
+	const guide = page.getByTestId('guide');
+	const labels = await guide.locator('[aria-label]').evaluateAll((els) => els.map((el) => el.getAttribute('aria-label') ?? ''));
+	const tags = await guide.locator('.proto .rp-tag').allInnerTexts();
+	const prose = await guide.evaluate((root) => {
+		const copy = root.cloneNode(true) as HTMLElement;
+		copy.querySelectorAll('.proto').forEach((el) => el.remove());
+		return copy.textContent ?? '';
+	});
+	let text = [prose, ...labels, ...tags].join('\n');
+	for (const name of allowedClaude) text = text.replace(name, '');
+	return text.split('\n').filter((line) => /claude/i.test(line));
+}
+
+// R1.S3, R1.S2
+for (const guide of guides) {
+	test(`the ${guide.slug} guide says the agent, not Claude`, async ({ page }) => {
+		await page.goto(`./guides/${guide.slug}/`);
+		expect(await claudeLeft(page)).toEqual([]);
+		await expect(page.getByTestId('guide')).not.toContainText('Claude session');
+	});
+}
+
+// R1.S1
+test('each of the five stages starts with the agent', async ({ page }) => {
+	await page.goto('./guides/app/');
+	const stages = page.getByTestId('guide').locator('h2#the-five-stages + p + ol > li');
+	for (const text of await stages.allInnerTexts()) {
+		expect(text).toMatch(/^\w+\. The agent /);
+		expect(text).not.toMatch(/Claude (writes|studies|builds|runs)/);
+	}
+});
+
+// R2.S1
+test('Get started names your coding agent, and Claude Code as the first harness', async ({ page }) => {
+	await page.goto('./guides/get-started/');
+	const guide = page.getByTestId('guide');
+	await expect(guide.locator('p').first()).toContainText('spec-driven development with your coding agent');
+	await expect(guide.locator('p').first()).toContainText('Claude Code is the first');
+	const requirements = guide.locator('h2#requirements + ul');
+	await expect(requirements).toContainText('Claude Code');
+	await expect(requirements.locator('code', { hasText: 'claude' })).toHaveCount(1);
+});
+
+// R2.S2, R4.S2
+test('the app guide keeps the facts about Claude Code, and the window shows the agent session', async ({ page }) => {
+	await page.goto('./guides/app/');
+	const guide = page.getByTestId('guide');
+	await expect(guide).toContainText('Spec Studio 0.11 has one harness: Claude Code.');
+	await expect(guide).toContainText('weekly Claude budget');
+	await expect(guide.locator('code', { hasText: '/usage' }).first()).toBeVisible();
+	await expect(page.locator('.proto[data-proto="window"]')).toHaveAttribute('aria-label', /4 the agent session/);
+});
+
+// R3.S1, R3.S2, R3.S3, R3.S4
+test('the relay guide works with any MCP client, and keeps Claude AI as the example', async ({ page }) => {
+	await page.goto('./guides/relay/');
+	const guide = page.getByTestId('guide');
+	await expect(guide).toContainText('an MCP client (for example claude.ai, the Claude app on your phone, or Claude Code on another computer)');
+	const diagram = guide.locator('h2#what-the-relay-does ~ *').locator('pre code', { hasText: 'studio agent (Mac)' }).first();
+	expect((await diagram.innerText()).trimStart()).toMatch(/^MCP client ──HTTPS/);
+	await expect(guide).toContainText('Another MCP client adds the same URL as a remote MCP server');
+	await expect(guide).toContainText('A message reaches the agent session of the spec or the chat as "Message from Claude AI"');
+	await page.goto('./guides/');
+	await expect(page.getByTestId('guide-list')).toContainText('Reach your specs from any MCP client');
+});
