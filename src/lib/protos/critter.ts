@@ -2,7 +2,7 @@
  * Each spec's creature, as SVG: a port of `Critter.swift` in the app
  * (Sources/SpecStudio/Views/Critter.swift). The spec's name decides the looks
  * with the same FNV-1a hash, so a guide shows the same creature as the app.
- * The mood decides the face and the motion: it naps, works with Claude, looks
+ * The mood decides the face and the motion: it naps, works with the agent, looks
  * up at you on your turn, asks for a permission, waits, or wears a party hat.
  *
  * The drawing is in a 100 by 100 space. The edge colour follows the theme

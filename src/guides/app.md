@@ -9,25 +9,25 @@ order: 2
 The window has four parts:
 
 - **The sidebar** on the left: your specs, in the view that you choose. The rail of pinned views is at its left edge.
-- **The Claude session** of the selected spec, a real terminal that runs `claude`. You talk to Claude here.
-- **The reader**: the spec and its concept, the plan, the build, the check, the result and the review, the changes and the activity of the spec. A stage with two documents shows them as tabs in the reader's header: **Spec · Concept**, **Check · CI** and **Result · Review**. ⌃Tab switches the tab. Claude points the reader at what is new.
-- **The status strip** at the top: the stage, whose turn it is, and the note that Claude sets, for example "Ready for your review."
+- **The agent session** of the selected spec, a real terminal that runs the agent (`claude` in Claude Code). You talk to the agent here. Its header shows the harness name.
+- **The reader**: the spec and its concept, the plan, the build, the check, the result and the review, the changes and the activity of the spec. A stage with two documents shows them as tabs in the reader's header: **Spec · Concept**, **Check · CI** and **Result · Review**. ⌃Tab switches the tab. The agent points the reader at what is new.
+- **The status strip** at the top: the stage, whose turn it is, and the note that the agent sets, for example "Ready for your review."
 
-![The Spec Studio window with its four parts: 1 the sidebar, 2 the status strip, 3 the reader, 4 the Claude session](proto:window)
+![The Spec Studio window with its four parts: 1 the sidebar, 2 the status strip, 3 the reader, 4 the agent session](proto:window)
 
-Hide or show each part from the **View** menu: the spec list (⌃⌘S), the reader (⌃⌘R), Claude (⌃⌘C) and the shell (⌃⌘T). ⌘1 to ⌘8 open the sections of the reader. **Help > Keyboard Shortcuts** (⌘/) lists every shortcut.
+Hide or show each part from the **View** menu: the spec list (⌃⌘S), the reader (⌃⌘R), the agent session (⌃⌘C, named by its harness: **Show Claude** in Claude Code) and the shell (⌃⌘T). ⌘1 to ⌘8 open the sections of the reader. **Help > Keyboard Shortcuts** (⌘/) lists every shortcut.
 
 ## The five stages
 
 Each spec goes through five stages, in order. Each stage ends at a gate.
 
-1. **Spec.** Claude writes `spec.md`: a summary, the scope, and requirements with Given/When/Then scenarios. It also writes the concept, in `concept.md`: the finished feature in use, as a walkthrough with a clickable prototype that opens in the browser, a command transcript, or before and after. Each choice that you will see goes into the Decisions section of the concept, and Claude asks you each open decision before the gate. The reader shows the concept at the Concept tab of the Spec stage. At the gate you approve what the change does.
-2. **Plan.** Claude studies the code and writes `plan.md`: the approach, the repos that change and their merge order, the steps and the test for each scenario. At the gate you approve how it is built.
-3. **Build.** Claude builds each step in a worktree on the branch `spec/<slug>`, commits, pushes and opens a draft pull request in each repo. At the gate you approve the build for review.
-4. **Check.** Claude runs the self review on each pull request and checks each scenario of the spec. The Check tab shows the newest round of the self review at the top, then its findings. When a CI check failed, the header shows the tabs "Check · CI": the CI tab lists the failed checks, and a yellow dot follows "CI" while one is open. At the gate you approve the build, and the pull requests become ready for review.
-5. **Review.** Claude writes the Result, in `result.md`: the built feature, with a screenshot or the real output for each scene of the concept, the tests that ran, and each difference from the concept. Click "Open the build" in the Result to try a test copy of the build, when the repo supports it. Then Claude asks whether to get outside reviews. You can skip them, or skip them in this repo from now on (turn them back on in Settings > Repos). Claude works through the reviewers' comments with you, merges the pull requests in merge order when you say so, and offers the deploy step when the repo needs one: then the spec stays in Review, with the note "Merged. The deploy waits for …", until the deploy is done. Then the spec is Shipped.
+1. **Spec.** The agent writes `spec.md`: a summary, the scope, and requirements with Given/When/Then scenarios. It also writes the concept, in `concept.md`: the finished feature in use, as a walkthrough with a clickable prototype that opens in the browser, a command transcript, or before and after. Each choice that you will see goes into the Decisions section of the concept, and the agent asks you each open decision before the gate. The reader shows the concept at the Concept tab of the Spec stage. At the gate you approve what the change does.
+2. **Plan.** The agent studies the code and writes `plan.md`: the approach, the repos that change and their merge order, the steps and the test for each scenario. At the gate you approve how it is built.
+3. **Build.** The agent builds each step in a worktree on the branch `spec/<slug>`, commits, pushes and opens a draft pull request in each repo. At the gate you approve the build for review.
+4. **Check.** The agent runs the self review on each pull request and checks each scenario of the spec. The Check tab shows the newest round of the self review at the top, then its findings. When a CI check failed, the header shows the tabs "Check · CI": the CI tab lists the failed checks, and a yellow dot follows "CI" while one is open. At the gate you approve the build, and the pull requests become ready for review.
+5. **Review.** The agent writes the Result, in `result.md`: the built feature, with a screenshot or the real output for each scene of the concept, the tests that ran, and each difference from the concept. Click "Open the build" in the Result to try a test copy of the build, when the repo supports it. Then the agent asks whether to get outside reviews. You can skip them, or skip them in this repo from now on (turn them back on in Settings > Repos). The agent works through the reviewers' comments with you, merges the pull requests in merge order when you say so, and offers the deploy step when the repo needs one: then the spec stays in Review, with the note "Merged. The deploy waits for …", until the deploy is done. Then the spec is Shipped.
 
-![The reader on a plan while Claude writes it: the approach, the steps and the tests come in](proto:plan)
+![The reader on a plan while the agent writes it: the approach, the steps and the tests come in](proto:plan)
 
 A spec can go back to an earlier stage, for example when the self review finds a change that the plan missed. The data of a later stage stays visible, under a line that says the build changed since then.
 
@@ -37,23 +37,23 @@ Choose the mode in the New Spec sheet. Change it later with **Spec > Mode**.
 
 ### Autopilot
 
-Claude goes from your description to reviewed draft pull requests. It stops for you twice. First at the Spec gate: you see the concept of the spec, answer each open decision, and approve. Then at the end of Check: you mark the pull requests ready for review, or ask for changes. The spec then goes to Review, where Claude shows you the Result. Between these two stops, Claude asks only when it is blocked, or when it finds a new choice that you will see. It makes the technical choices itself. Choose Autopilot for most changes, when you can describe the result in a few sentences.
+The agent goes from your description to reviewed draft pull requests. It stops for you twice. First at the Spec gate: you see the concept of the spec, answer each open decision, and approve. Then at the end of Check: you mark the pull requests ready for review, or ask for changes. The spec then goes to Review, where the agent shows you the Result. Between these two stops, the agent asks only when it is blocked, or when it finds a new choice that you will see. It makes the technical choices itself. Choose Autopilot for most changes, when you can describe the result in a few sentences.
 
 ### Guided
 
-Claude interviews you one question at a time, writes the spec with you, and stops for your approval at each gate. Choose Guided for a large or unclear change, where the decisions are yours to make.
+The agent interviews you one question at a time, writes the spec with you, and stops for your approval at each gate. Choose Guided for a large or unclear change, where the decisions are yours to make.
 
 ### Loop
 
-No interview and no plan. You ask for one small change at a time, and each change gets its commit and its proof. When you leave the loop, the spec goes to Check. Choose Loop to polish something with quick turns, for example the details of a screen. You can also start a loop from any stage: tell Claude "let's loop".
+No interview and no plan. You ask for one small change at a time, and each change gets its commit and its proof. When you leave the loop, the spec goes to Check. Choose Loop to polish something with quick turns, for example the details of a screen. You can also start a loop from any stage: tell the agent "let's loop".
 
 ## The self review
 
 In Check, the self review reads each pull request with parallel finder agents. A second group of agents votes on each candidate, and a finding needs two of three votes. Confirmed findings go to the triage list of the spec, with their file and their severity. A failed CI check is a finding too.
 
-In Guided, Claude asks you about each finding: fix it, or leave it. In Autopilot, Claude fixes the important findings itself, reviews the new commits again, and lists each finding it left in its summary.
+In Guided, the agent asks you about each finding: fix it, or leave it. In Autopilot, the agent fixes the important findings itself, reviews the new commits again, and lists each finding it left in its summary.
 
-**One full pass, then re-checks.** Each pull request gets one full pass. The finders of the pass follow the change: a small change with no risk gets the correctness and intent finders; a larger change adds consistency and regressions; a large change, or a change that touches a risky path, gets every finder. After the fixes, a re-check reads only the fixed findings and the lines that the fixes changed. A second full pass runs only when the fixes are large or touch files that the first pass did not read, and at most once. The review stops when a run finds nothing important. After 4 runs, Claude asks you before one more.
+**One full pass, then re-checks.** Each pull request gets one full pass. The finders of the pass follow the change: a small change with no risk gets the correctness and intent finders; a larger change adds consistency and regressions; a large change, or a change that touches a risky path, gets every finder. After the fixes, a re-check reads only the fixed findings and the lines that the fixes changed. A second full pass runs only when the fixes are large or touch files that the first pass did not read, and at most once. The review stops when a run finds nothing important. After 4 runs, the agent asks you before one more.
 
 **A model for each agent.** The finders run on Sonnet. A finder runs on Opus when the change touches a risky path or is large, and its focus needs it: correctness, regressions, security or concurrency. A large change of docs, styles or tests only stays on Sonnet. The re-check finder runs on Opus when its lines touch a risky path. The UAT agent and the contract pass always run on Opus. After a fix that did not hold, every finder and verifier of the run runs on Opus. The verifiers follow the severity. An important finding on a risky path gets verifiers A, B and C on Opus. Another important finding gets A and B on Sonnet and C on Opus: with the default vote (`split`), C votes only when A and B disagree. A nit gets A, B and C on Sonnet. Each agent row of the round card shows its model and the reason. A preset in `studio review settings` (for example `thorough`) still decides for all agents.
 
@@ -70,7 +70,7 @@ The kind is one of these words, in lowercase: `sql`, `money`, `auth`, `concurren
 
 ## The shell panel
 
-Each spec has a shell beside its Claude session, in the spec's worktree. Use it to run the app, the tests or `git`, without leaving the window. Show it with **View > Show Shell** (⌃⌘T).
+Each spec has a shell beside its agent session, in the spec's worktree. Use it to run the app, the tests or `git`, without leaving the window. Show it with **View > Show Shell** (⌃⌘T).
 
 ## The sidebar: views
 
@@ -85,7 +85,7 @@ A **view** is a named rule over your specs. The sidebar shows one view at a time
 - **A new view.** Click **＋** at the end of the rail. The editor starts with the rule of the current view, and has a name, an icon and **Pin to the sidebar** (on by default).
 - **The menu of a pin.** Right-click a rail button for **Edit Rule**, **Rename**, **Icon and Color**, **Duplicate**, **Move Up**, **Move Down**, **Unpin**, **Manage Views…** and **Delete View**. Drag a button to change the order.
 - **Manage Views.** **Manage Views…** (in **⋯**, in the menu of a pin, and in the **Go** menu) lists every view, with its icon, its rule, when you last opened it, and a pin. Make folders, for example Mine or Collections, and drag views between them. The rail follows the folder order, with a thin line between the folders. Click views to select them, then pin, unpin, move or delete them together. **Unused 30 d+** shows only the views that you did not open for 30 days.
-- **Quiet rows.** A spec's row has one line (its critter, its slug, and its stage at the right) while Claude is idle or asleep. It has a second line only while Claude works, or when the spec needs you: that line is yellow, with the reason. Point to a row to see its title, its turn and the spec that it waits for.
+- **Quiet rows.** A spec's row has one line (its critter, its slug, and its stage at the right) while the agent is idle or asleep. It has a second line only while the agent works, or when the spec needs you: that line is yellow, with the reason. Point to a row to see its title, its turn and the spec that it waits for.
 - **Calm areas.** In a view that groups by area, the repos with no matching spec fold into one line at the end of their area, for example "+ 4 quiet repos". Click it to show them, or to start a spec. In the All view, an area with no open spec starts open, with the line "Nothing open here". In the other views, an area with no matching spec starts folded. An area with a spec that needs you is always open.
 
 `studio view list`, `studio view new "Hot" --needs-you`, `studio view show "Hot"` and `studio specs --view "Hot"` work with the views in a terminal. Run `studio view --help` for all the options.
@@ -96,7 +96,7 @@ The ring at the foot of the sidebar's rail shows how much of your weekly Claude 
 
 - The ring is your theme's accent color below 75%, the theme's yellow from 75%, and the theme's red from 90%.
 - Point at the ring to see the percent used, the percent left, the reset time (for example "resets Tue 9:00 AM, in 2 d 4 h") and the time of the last read.
-- Click the ring for the details: the week, the current 5-hour session, and each per-model weekly limit (for example Opus), when Claude gives them.
+- Click the ring for the details: the week, the current 5-hour session, and each per-model weekly limit (for example Opus), when Claude Code gives them.
 - A dim, empty ring has no value. Its tooltip says why: for example, Claude Code is not signed in with a Claude account, or Claude Code uses an API key, which has no weekly budget. When a read fails because of the network or the server, the ring keeps the last value, with the time of that read, until the weekly reset. An expired login or a login that cannot read the usage makes the ring dim at once, with the reason.
 
 **Where the data comes from.** Spec Studio asks Anthropic's API for the same numbers that `/usage` shows in Claude Code. For this, it reads the Claude Code login from the keychain, in the same way that Claude Code does. It sends the login only to Anthropic's API, and never stores, changes or logs it. Before the first read, the ring's popover asks you: click **Allow**, or **Not now**. After **Not now**, click the dim ring and choose **Ask again** to see the request again. Spec Studio reads at most every 5 minutes, and soon after a session finishes a turn.
@@ -115,7 +115,7 @@ An **area** is a group of repos, for example all the repos of one client. A repo
 - When you add a repo, Spec Studio can suggest an area: an area with the same GitHub owner, the same parent folder, or shared specs. Click **Add** or **Dismiss**. Spec Studio never moves a repo by itself.
 - A view can show one or more areas only: choose them in the **Areas** row of its rule. A notification names the area of its spec.
 
-![The sidebar with the All view: the rail of pinned views at the left edge with badges, the header "All" with the rule "Every open spec", then three areas. Each area shows its repos with matching specs, one line per idle spec, a second line while Claude works or when the spec needs you, and a line such as "+ 2 quiet repos". A paused spec shows dimmed, with "Paused".](shot:areas-sidebar "The All view: the rail at the left edge, then the areas with their repos and specs.")
+![The sidebar with the All view: the rail of pinned views at the left edge with badges, the header "All" with the rule "Every open spec", then three areas. Each area shows its repos with matching specs, one line per idle spec, a second line while the agent works or when the spec needs you, and a line such as "+ 2 quiet repos". A paused spec shows dimmed, with "Paused".](shot:areas-sidebar "The All view: the rail at the left edge, then the areas with their repos and specs.")
 
 A **collection** is a set of specs from any repo and any area, open or shipped. A spec can be in many collections. A collection has a name, a color, an optional description and an optional link, for example to a Linear project. It has no status and no dates: it is not a second tracker.
 
@@ -127,7 +127,7 @@ A **collection** is a set of specs from any repo and any area, open or shipped. 
 
 A spec can **wait for** another spec in any repo, in a collection or not. The header of a waiting spec, and the tooltip of its row, show a line such as "waits for sync-lists". Spec Studio does not start a spec by itself.
 
-Areas and collections are personal. They are in the built-in store on your Mac, not in your repos. See [The built-in store](/guides/backend-plugins/). The `studio collection` and `studio wait` commands change them from any terminal, and Claude AI reads them through the relay:
+Areas and collections are personal. They are in the built-in store on your Mac, not in your repos. See [The built-in store](/guides/backend-plugins/). The `studio collection` and `studio wait` commands change them from any terminal, and an MCP client reads them through the relay:
 
 ```sh
 studio specs --area Acme
@@ -149,7 +149,7 @@ Pause a spec when it must wait, for example for an API that is not ready. A paus
 - The session of the spec stops at the next safe point. The worktree, the branch, the pull requests, the documents and the history stay. The spec keeps its stage and its status.
 - A paused spec never counts as "needs you". It is not in the Priority view, the badges of the rail, the area badge, the Dock badge or a notification. Autopilot does not move it, and it does not start when you open the app.
 - A paused spec shows dimmed, with a pause mark, in the All view and in a view whose rule has **Paused**. You can still open it and read it. Its terminal shows the last screen and a **Resume** button.
-- Messages from the relay wait in the inbox of the spec. Claude AI gets the answer "The spec is paused", with the reason.
+- Messages from the relay wait in the inbox of the spec. The MCP client gets the answer "The spec is paused", with the reason.
 - Choose **Resume** in the menu, in the header or in the terminal, or run `studio resume`. The session starts again, and the app types the messages that came while the spec was paused.
 
 ### Archive a repo
@@ -170,12 +170,12 @@ Archive a repo that you do not use now. Archive never deletes a file.
 
 ## Chats
 
-A **chat** is a Claude session with no spec, no stage and no skill. Use it to chat about your code, find things, run a one-off task, or manage specs.
+A **chat** is an agent session with no spec, no stage and no skill. Use it to chat about your code, find things, run a one-off task, or manage specs.
 
 - The **Chats** view is the first view in the rail, above **All**. The app opens on it.
 - Click **New chat** in the header of the view, or press ⌥⌘N (**Session > New Chat**).
 - A chat has no owner. It can work in every repo, and it starts with each repo that is not archived.
-- A row shows a bar in the color of the area, the state icon, the title and the repos that the chat touched. Claude gives the title from the topic. Right-click a chat to **Rename** it.
+- A row shows a bar in the color of the area, the state icon, the title and the repos that the chat touched. The agent gives the title from the topic. Right-click a chat to **Rename** it.
 - A chat that needs you is on top, and it counts on the Chats icon. The other chats group by day: Today, Yesterday, This week and Earlier. The oldest chats stay behind "N more".
 - Right-click a chat and choose **Archive**. Archived chats fold at the bottom of the list. Spec Studio keeps their data.
 - **All** and the other views show only specs.
@@ -207,7 +207,7 @@ studio reference list
 
 - The status strip of the spec shows up to three references as chips, with a mark for the source (claude.ai, Linear, Slack, GitHub, Google Docs or a plain link), the title and the status. Click a chip to open the link.
 - With more references, "+N references" opens the **References** section of the reader (⌘9).
-- The app has no edit control. The spec's session and Claude AI add and change the references. Claude records a source when you give it one.
+- The app has no edit control. The spec's session and an MCP client through the relay add and change the references. The agent records a source when you give it one.
 - A merged spec keeps its references, and they can still change.
 
 ## Token spend
@@ -233,7 +233,7 @@ When the harness of a spec or a chat is not installed, no session starts, and th
 
 ## The studio command
 
-Spec Studio includes the `studio` command, and its Claude sessions use it to change the state of a spec. You can use it in any terminal too. These are the commands that you type most:
+Spec Studio includes the `studio` command, and its agent sessions use it to change the state of a spec. You can use it in any terminal too. These are the commands that you type most:
 
 Make a spec in the repo of the current folder, and start its session:
 
@@ -265,7 +265,7 @@ Change the mode of a spec:
 studio --home . --spec open-count mode guided
 ```
 
-Inside a spec's session, `studio status` sets the stage's status and the note that the status strip shows. Claude runs it; you rarely need it:
+Inside a spec's session, `studio status` sets the stage's status and the note that the status strip shows. The agent runs it; you rarely need it:
 
 ```sh
 studio status waiting --note "Paused."
