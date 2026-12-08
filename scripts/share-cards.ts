@@ -29,9 +29,9 @@ function frontMatter(source: string): Record<string, string> {
 export const cards: Card[] = [
 	{
 		slug: 'home',
-		kicker: 'A Mac app for Claude Code',
+		kicker: 'A Mac app for your coding agent',
 		title: 'Spec-driven development, in one window.',
-		summary: 'Write a spec with Claude. Claude plans it, builds it, reviews it and merges it. You choose where it stops.'
+		summary: 'Write a spec with your agent. The agent plans it, builds it, reviews it and merges it. You choose where it stops.'
 	},
 	{
 		slug: 'guides',

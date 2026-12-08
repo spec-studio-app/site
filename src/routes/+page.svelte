@@ -8,7 +8,7 @@
 	import Share from '../lib/layout/Share.svelte';
 
 	const description =
-		'Spec Studio is a Mac app for spec-driven development with Claude Code. Write a spec with Claude, then plan, build, review and merge it in one window.';
+		'Spec Studio is a Mac app for spec-driven development with your coding agent, starting with Claude Code. Write a spec with the agent, then plan, build, review and merge it in one window.';
 </script>
 
 <svelte:head>

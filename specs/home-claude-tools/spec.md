@@ -38,13 +38,15 @@ The home page explains the five stages, but not what Spec Studio gives the agent
 - Links to the relay guide and the app guide.
 - A script that reads the names from the app and the relay, and a data file that the build reads.
 - A Playwright test for the section, and shots in light and dark, desktop and phone, in the spec folder.
+- Harness-neutral texts on the rest of the home page (the user asked in Review): the hero, the five stages, the page description, the home share card and the summary of the guides page say "your coding agent" or "the agent". The requirements keep "Claude Code installed", the only harness today.
 
 ### Out of scope
 - A change to the app, the relay or the plugin.
 - The "What one prompt can start" part of the explainer.
 - The look of the explainer (its steel colors, red wires and Inter type).
 - A new page or a new guide.
-- A change to the other home sections.
+- A change to the other home sections, except the harness-neutral texts above.
+- The text of the guides.
 
 ## Requirements
 

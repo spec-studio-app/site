@@ -36,7 +36,7 @@ The counts stay in one row of three. The diagram stacks: the agent session first
 With the system in dark mode, the section uses the site's dark paper and cream ink, and the tan of the numerals turns lighter, as in the stages.
 
 ## What does not change
-- The hero, the video, "The five stages", the requirements and the changelog.
+- The video, the requirements and the changelog. The hero, the five stages and the page description only change "Claude" to "your coding agent" or "the agent" (the user asked in Review).
 - The guides and their pages.
 - The app, the relay and the plugin.
 - The site's colors, type and the critter set.
