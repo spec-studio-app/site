@@ -1,6 +1,6 @@
 ---
 title: The relay
-summary: Reach your specs from any MCP client, such as claude.ai, the Claude app or another computer, also while the Mac is offline.
+summary: Reach your specs from any MCP client, such as claude.ai, the Claude app or Claude Code on another computer, also while the Mac is offline.
 order: 3
 ---
 
@@ -113,7 +113,7 @@ In Claude AI, add a custom connector with the URL `https://relay.example.com/mcp
 
 Then ask Claude, for example: "Which of my specs need me?" or "Tell the notes spec to use a red badge."
 
-Another MCP client adds the same URL as a remote MCP server, with its own steps, and signs in with the owner password.
+Another MCP client adds the same URL as a remote MCP server, with its own steps, and signs in with the owner password. A client that runs on the web and signs in through its own callback URL needs that URL in `EXTRA_REDIRECT_URIS` (see [the settings](/guides/backends/)); a client on your computer works as it is.
 
 ## The tools
 
@@ -148,7 +148,7 @@ The sessions on your Mac can also talk to each other. These messages go directly
 - `studio send --to <address> "<text>"` sends a message. The address is a slug, `<repo path>#<slug>` for a spec of another repo, or `chat-<id>` for a chat. An old bench address goes to the chat that Spec Studio made from that bench. `--urgent` and `--fyi` are hints; the receiver decides the priority.
 - `studio send --reply-to <id> "<text>"` answers. `--ack` marks a pure acknowledgment, which gets no answer.
 
-The message reaches the other session as "Message from spec `<slug>` (via Spec Studio, id …)", or "Message from chat `<title>` (via Spec Studio, id …)" from a chat, with the same priority rules as a message from an MCP client. An acknowledgment (`--ack`) gets no answer. A chain of replies between two sessions stops after 6 messages, and the session asks you before it sends more. The Activity tab of each spec shows the messages that it sent and got, with the time of the delivery and the answer. These messages do not go into the inbox of Claude AI, and `read_messages` does not show them. Their text is in the activity of each spec, which the relay syncs, so `read_spec` can show it in the recent events.
+The message reaches the other session as "Message from spec `<slug>` (via Spec Studio, id …)", or "Message from chat `<title>` (via Spec Studio, id …)" from a chat, with the same priority rules as a message from an MCP client. An acknowledgment (`--ack`) gets no answer. A chain of replies between two sessions stops after 6 messages, and the session asks you before it sends more. The Activity tab of each spec shows the messages that it sent and got, with the time of the delivery and the answer. These messages do not go into the inbox of the MCP client, and `read_messages` does not show them. Their text is in the activity of each spec, which the relay syncs, so `read_spec` can show it in the recent events.
 
 ## The Temporal Web UI
 
