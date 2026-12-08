@@ -312,12 +312,14 @@ async function claudeLeft(page: Page): Promise<string[]> {
 	const guide = page.getByTestId('guide');
 	const labels = await guide.locator('[aria-label]').evaluateAll((els) => els.map((el) => el.getAttribute('aria-label') ?? ''));
 	const tags = await guide.locator('.proto .rp-tag').allInnerTexts();
+	const alts = await guide.locator('img[alt]').evaluateAll((els) => els.map((el) => el.getAttribute('alt') ?? ''));
+	const summary = (await page.locator('meta[name="description"]').getAttribute('content')) ?? '';
 	const prose = await guide.evaluate((root) => {
 		const copy = root.cloneNode(true) as HTMLElement;
 		copy.querySelectorAll('.proto').forEach((el) => el.remove());
 		return copy.textContent ?? '';
 	});
-	let text = [prose, ...labels, ...tags].join('\n');
+	let text = [prose, ...labels, ...tags, ...alts, summary].join('\n');
 	for (const name of allowedClaude) text = text.replace(name, '');
 	return text.split('\n').filter((line) => /claude/i.test(line));
 }
