@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.11.8",
+    "date": "2026-12-08",
+    "notes": "0.11.8: many more view icons, and critters on chat rows (#87, #88)\n\nA view can now have one of 471 SF Symbols in 17 groups, in place of 18 icons. One grid picker sets the icon: it has a search field, a strip of group buttons, a header for each group, a ring on the current icon, and the name of the icon under the pointer. It opens from New View, from Edit Rule (Command-E), and from \"Choose Icon\u2026\" in the right-click menu of the rail and of Manage Views. A view keeps an icon from before. studio view new and studio view edit refuse an --icon outside the set, and studio view icons [<search>] lists the set.\n\nEach chat now has its own critter on its row, in place of the plain speech bubble. A rename or an archive keeps the critter.",
+    "dmg": "Spec-Studio-0.11.8.dmg"
+  },
+  {
     "version": "0.11.7",
     "date": "2026-12-07",
     "notes": "0.11.7: chats replace benches, and Cmd+W closes the focused shell (#84, #86)\n\nBenches are gone. Chats is the first view in the rail, above All, and the app opens on it. A chat has no owner and can work in every repo. Its row shows a bar in the colors of the areas it touched, its state, the title that Claude gives it from the topic, and the repos it touched. A chat that needs you is on top and counts on the Chats icon; the others group by day. Right-click a chat to rename or archive it. All and the other views show only specs. With a chat selected, the repos it touched get its bar in the tree. Each old bench is now a chat with its history and its old name; no bench data is deleted. studio send --to chat-<id> and Claude AI's list_chats address chats; old bench addresses go to the chat made from that bench. Option-Command-N starts a new chat. Command-W closes the focused shell, or the window.",
