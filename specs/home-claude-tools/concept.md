@@ -5,7 +5,7 @@
 The prototype shows the section in the site's look, with the real names of Spec Studio 0.11.7 and relay 0.10.0. Use its buttons for light and dark, desktop and phone, or **Play the tour**.
 
 ## 1. The section after the stages
-You scroll the home page past "The five stages". A strong rule starts the new section, "What Spec Studio gives your coding agent". The lede says that Spec Studio sits beside the harness of your coding agent and gives each agent session four channels, and that all four read and write the same specs that the app shows.
+You scroll the home page past "The five stages". A strong rule starts the new section, "What Spec Studio gives your coding agent". The lede says that Spec Studio sits beside the harness of your coding agent and gives each agent session four channels (a command line, a remote MCP server into your studio, hooks and session mail), and that all four read and write the same specs that the app shows.
 
 ## 2. Three counts
 Under the lede, three large tan numerals in the style of the stage numbers: **43** studio commands, **12** remote MCP tools, **3** hook commands. A small line under them says "From Spec Studio 0.11.7 and relay 0.10.0." The build counts the names in a data file, so the numbers and the names on the page always agree.
@@ -13,7 +13,7 @@ Under the lede, three large tan numerals in the style of the stage numbers: **43
 ## 3. The diagram of the four channels
 In the middle, a box with one critter at its laptop: "One agent session. A spec session or a chat, in the harness of its spec. Claude Code is the first harness." Two channels on each side, each joined to the box by a dashed ink line:
 - **Command line**: the session drives its spec. `new`, `status`, `approve --auto`, `focus`, `push`, `pr refresh`.
-- **Remote MCP**: Claude AI on the phone or the web. `make_spec`, `start_spec`, `read_spec`, `send_message`.
+- **Remote MCP**: your studio, from any MCP client (Claude AI or another, on a phone, the web or another computer). `make_spec`, `start_spec`, `read_spec`, `send_message`.
 - **Hooks**: the app sees what Claude does. `turn`, `usage record`, `local-answer`.
 - **Session mail**: sessions work as a team. `sessions`, `send --to`, `send --reply-to`, `inbox`.
 

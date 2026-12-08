@@ -31,8 +31,8 @@ export const channels = [
 	{
 		id: 'mcp',
 		title: 'Remote MCP',
-		job: 'Claude AI on the phone or the web',
-		text: 'The relay agent on the Mac answers these tools, so a Claude AI chat can make, start and talk to specs.',
+		job: 'Your studio, from any MCP client',
+		text: 'The relay is a remote MCP server into your studio. Claude AI, or any other MCP client on a phone, the web or another computer, can make, start and talk to specs.',
 		names: ['make_spec', 'start_spec', 'read_spec', 'send_message']
 	},
 	{
@@ -78,12 +78,12 @@ export const groups: { title: string; why: string; entries: Entry[] }[] = [
 	},
 	{
 		title: 'Talk',
-		why: 'Reach other sessions and Claude AI.',
+		why: 'Reach other sessions and the MCP clients of the relay.',
 		entries: [
 			['sessions', 'the running specs and chats, with addresses'],
 			['send', 'message a session; `--urgent`, `--fyi`, `--ack`'],
 			['inbox', 'read the new messages'],
-			['message', 'answer Claude AI, with files'],
+			['message', 'answer a message from the relay, with files'],
 			['wait', 'make one spec wait for another']
 		]
 	},
@@ -113,7 +113,7 @@ export const groups: { title: string; why: string; entries: Entry[] }[] = [
 	},
 	{
 		title: 'Remote MCP',
-		why: 'What Claude AI can do through the relay.',
+		why: 'What any MCP client can do through the relay.',
 		entries: [
 			['list_specs', 'the specs and their state'],
 			['list_repos', 'the repos'],
