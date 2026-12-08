@@ -18,3 +18,19 @@ The Pages workflow deploys main only when each named version, or a higher one, i
 - Remove a line when you no longer want to wait for it. A line that is released can stay: it never holds the site again.
 
 `GITHUB_TOKEN=$(gh auth token) node scripts/release-gate.mjs line spec-studio-app/app` prints the line for the next app release (the next patch version after the newest release or version tag). It needs a token that reads the private app repo; without one it stops with an error. Spec Studio adds it when a spec changes the app and the site together. `npm run test:gate` runs the tests of the gate.
+
+## The tool data
+
+The home section "What Spec Studio gives your coding agent" reads `src/lib/claude-tools.json`: the `studio` commands, the hook commands and the remote MCP tools. `scripts/claude-tools.ts` writes it. Nobody runs it by hand after a release:
+
+- The app release (`scripts/release.sh` in the app repo) runs it against the bundle that it just built, in the same commit as the changelog entry.
+- A relay release pings this repo. The Pages workflow's `refresh` job (and the hourly run, for a lost ping) runs it with `--relay-only`, commits the new MCP tools to main, and deploys that commit.
+
+`tests/tools.spec.ts` fails when the file is older than the newest app in `src/lib/releases.json`: a release missed it. Fix it on a Mac:
+
+```
+npm run claude-tools -- --app 0.11.9
+git commit -m "claude-tools: app 0.11.9" src/lib/claude-tools.json
+```
+
+`--app <version>` downloads that release's dmg from this repo's Releases and reads the app in it. With no flag, the script reads `/Applications/Spec Studio.app` (or `SPEC_STUDIO_APP`).
