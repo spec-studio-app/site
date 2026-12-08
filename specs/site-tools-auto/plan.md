@@ -25,7 +25,7 @@ No macOS runner in the site: the app data comes from the app release, the relay 
 | Repo | Why it changes | Merge order |
 |---|---|---|
 | spec-studio | `scripts/release.sh` writes the tool data in the changelog commit; `scripts/test-release.sh` | 1 |
-| spec-studio-site | `--app` and `--relay-only` in the script, the `refresh` job, `GATE_SHA`, the test message | 2 |
+| spec-studio-site | `--app` and `--relay-only` in the script, the `refresh` job and its new run, the test message | 2 |
 
 The site merges after the app, but each works alone: the release runs the script that is on the site's main at release time, and the script already accepts `SPEC_STUDIO_APP` and `RELAY_REPO` without the new flags.
 
