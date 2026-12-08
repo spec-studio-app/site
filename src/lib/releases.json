@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.11.9",
+    "date": "2026-12-08",
+    "notes": "0.11.9: the release keeps the site's tool list current (#89)\n\nThe app has no change you can see. Each release now writes the list of studio commands, hooks and remote MCP tools on the site's home page from the app that it builds, in the same commit as the changelog entry. The site then deploys each release with no step by hand.",
+    "dmg": "Spec-Studio-0.11.9.dmg"
+  },
+  {
     "version": "0.11.8",
     "date": "2026-12-08",
     "notes": "0.11.8: many more view icons, and critters on chat rows (#87, #88)\n\nA view can now have one of 471 SF Symbols in 17 groups, in place of 18 icons. One grid picker sets the icon: it has a search field, a strip of group buttons, a header for each group, a ring on the current icon, and the name of the icon under the pointer. It opens from New View, from Edit Rule (Command-E), and from \"Choose Icon\u2026\" in the right-click menu of the rail and of Manage Views. A view keeps an icon from before. studio view new and studio view edit refuse an --icon outside the set, and studio view icons [<search>] lists the set.\n\nEach chat now has its own critter on its row, in place of the plain speech bubble. A rename or an archive keeps the critter.",
