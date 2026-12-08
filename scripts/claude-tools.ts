@@ -13,7 +13,7 @@
  * The GitHub Pages build cannot run studio, so the build reads only the file
  * that this script writes. Run it with `npm run claude-tools` after an app or
  * relay release, and commit the result. tests/tools.spec.ts fails when
- * waits-for names a newer release than the file.
+ * the newest app in src/lib/releases.json is newer than the file.
  *
  * SPEC_STUDIO_APP (default /Applications/Spec Studio.app) and RELAY_REPO
  * (default ../spec-studio-relay next to this repo) change the sources. When a

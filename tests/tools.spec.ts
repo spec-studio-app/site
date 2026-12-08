@@ -10,7 +10,8 @@ const data = JSON.parse(readFileSync(fileURLToPath(new URL('../src/lib/claude-to
 	hooks: string[];
 	mcp: string[];
 };
-const waitsFor = readFileSync(fileURLToPath(new URL('../waits-for', import.meta.url)), 'utf8');
+// The changelog that the app release writes (not the test fixture): its first entry is the newest app.
+const releases = JSON.parse(readFileSync(fileURLToPath(new URL('../src/lib/releases.json', import.meta.url)), 'utf8')) as { version: string }[];
 
 /** -1, 0 or 1, for two versions such as 0.11.7. */
 function compare(a: string, b: string): number {
@@ -23,14 +24,10 @@ function compare(a: string, b: string): number {
 	return 0;
 }
 
-/** The products of waits-for that are newer than the data file. */
-function stale(waits: string, file: { app: string; relay: string }): string[] {
-	const out: string[] = [];
-	for (const line of waits.split('\n')) {
-		const match = /^(app|relay)\s+(\d+(?:\.\d+)*)\s*$/.exec(line.trim());
-		if (match && compare(match[2], file[match[1] as 'app' | 'relay']) > 0) out.push(`${match[1]} ${match[2]}`);
-	}
-	return out;
+/** The newest released app, when it is newer than the data file. waits-for is not read: it names a version before its release. */
+function stale(released: { version: string }[], file: { app: string }): string | null {
+	const newest = released[0]?.version;
+	return newest && compare(newest, file.app) > 0 ? newest : null;
 }
 
 /** The same rule as exists() in src/lib/claude-tools.ts. */
@@ -40,11 +37,12 @@ function exists(name: string): boolean {
 }
 
 // R3.S2
-test('the tool data is not older than the releases in waits-for', () => {
-	expect(stale('app 0.12.0\nrelay 0.10.0', { app: '0.11.7', relay: '0.10.0' })).toEqual(['app 0.12.0']);
-	expect(stale('# a comment\napp 0.11.7\nrelay 0.9.0', { app: '0.11.7', relay: '0.10.0' })).toEqual([]);
-	const newer = stale(waitsFor, data);
-	expect(newer, `waits-for names ${newer.join(', ')}: run npm run claude-tools again and commit src/lib/claude-tools.json`).toEqual([]);
+test('the tool data is not older than the newest released app', () => {
+	expect(stale([{ version: '0.12.0' }, { version: '0.11.7' }], { app: '0.11.7' })).toBe('0.12.0');
+	expect(stale([{ version: '0.11.7' }], { app: '0.11.7' })).toBeNull();
+	expect(stale([], { app: '0.11.7' })).toBeNull();
+	const newer = stale(releases, data);
+	expect(newer, `Spec Studio ${newer} is released: run npm run claude-tools again and commit src/lib/claude-tools.json`).toBeNull();
 });
 
 // R1.S1

@@ -90,8 +90,8 @@ The section shows three counts: studio commands, remote MCP tools and hook comma
 - Then the section shows 43, 12 and 3
 - And a line under them says "From Spec Studio 0.11.7 and relay 0.10.0."
 
-#### R3.S2 A newer release in waits-for makes the data stale
-- Given `waits-for` names app 0.12.0
+#### R3.S2 A newer released app makes the data stale
+- Given the newest release in `src/lib/releases.json` is app 0.12.0
 - And the data file is from app 0.11.7
 - When the tests run
 - Then a test fails and says to run the script that makes the data file again

@@ -12,7 +12,7 @@ It writes the names and the two versions. When a source is missing, it stops wit
 
 `src/lib/claude-tools.ts` holds the content of the section: the four channels, the six catalogue groups, the eight points and the six steps of the example, with the counts from the data file. At import (that is, in the prerender) it throws when a count is zero or when a name of the content is not in the data file; the name check uses the first word of a command name (`approve --auto` → `approve`, `pr set / refresh` → `pr`) and the exact name of a relay tool. So a name that does not exist fails the build, and the tests too.
 
-Staleness: a Playwright test reads `waits-for` and the data file, and fails when `waits-for` names an app or relay version higher than the data file, with the message "Run npm run claude-tools again". `waits-for` is the file that each release bump of the site changes, so a release that the site documents also refreshes the counts.
+Staleness: a Playwright test reads `src/lib/releases.json` (the changelog that the app release writes) and the data file, and fails when the newest released app is newer than the data file, with the message "Run npm run claude-tools again". It does not read `waits-for`, which names a version before its release (decision "What happens when the tool data is older than a release?"). The relay has no release data in the site, so its version only shows on the page.
 
 The diagram is a list (`<ul>`) of the session and the four channels in a CSS grid; the joining lines are an `aria-hidden` SVG that a small script draws from the boxes' positions after mount, as in the prototype. Under 760 px the grid becomes one column, the SVG hides and each channel gets a tan left rule. Without JavaScript the boxes show with no lines, which is acceptable.
 
@@ -37,7 +37,7 @@ The four shots come from a small Playwright script, `scripts/tools-shots.ts`, th
 - R2.S2: `tests/tools.spec.ts`: at 390 px the session box is above the four channels, which share one left edge, and the section's `scrollWidth` is not more than the window width.
 - R2.S3: `tests/tools.spec.ts`: the channels are list items with headings, and the lines' SVG has `aria-hidden="true"`.
 - R3.S1: `tests/tools.spec.ts`: the counts equal the lengths of the lists in `src/lib/claude-tools.json`, and the line names its two versions.
-- R3.S2: `tests/tools.spec.ts`: the staleness test compares `waits-for` with the data file; a unit of the comparison function checks that app 0.12.0 against 0.11.7 is stale.
+- R3.S2: `tests/tools.spec.ts`: the staleness test compares the newest version of `src/lib/releases.json` with the data file; a unit of the comparison checks that app 0.12.0 against 0.11.7 is stale.
 - R3.S3: run `npm run claude-tools` on the Mac in step 1; the commit shows 43 commands, 3 hook commands and 12 tools.
 - R4.S1: `tests/tools.spec.ts`: six group headings in order, each with three or more names.
 - R4.S2: the build-time check of `src/lib/claude-tools.ts` (the build fails otherwise), and `tests/tools.spec.ts` reads each name on the page and finds it in the data file.
@@ -48,6 +48,6 @@ The four shots come from a small Playwright script, `scripts/tools-shots.ts`, th
 - R8.S2: `scripts/tools-shots.ts` writes the four shots; the build step checks that the files exist.
 
 ## Risks
-- The data file can lag behind a release. The staleness test against `waits-for` catches it at the next site release bump.
+- The data file can lag behind a release. After each app release, the release pipeline writes the changelog, the staleness test fails on main, and the deploy waits until someone runs `npm run claude-tools` and commits the file.
 - The SVG lines need the layout; at odd widths they can cross text. They sit behind the boxes, and under 760 px they hide.
 - A long name in mono type on a phone: the catalogue becomes one column with the line under the name.
