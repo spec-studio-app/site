@@ -5,13 +5,13 @@
 The prototype shows the section in the site's look, with the real names of Spec Studio 0.11.7 and relay 0.10.0. Use its buttons for light and dark, desktop and phone, or **Play the tour**.
 
 ## 1. The section after the stages
-You scroll the home page past "The five stages". A strong rule starts the new section, "What Spec Studio gives Claude". The lede says that Spec Studio sits beside Claude Code and gives each Claude session four channels, and that all four read and write the same specs that the app shows.
+You scroll the home page past "The five stages". A strong rule starts the new section, "What Spec Studio gives your coding agent". The lede says that Spec Studio sits beside the harness of your coding agent and gives each agent session four channels, and that all four read and write the same specs that the app shows.
 
 ## 2. Three counts
 Under the lede, three large tan numerals in the style of the stage numbers: **43** studio commands, **12** remote MCP tools, **3** hook commands. A small line under them says "From Spec Studio 0.11.7 and relay 0.10.0." The build counts the names in a data file, so the numbers and the names on the page always agree.
 
 ## 3. The diagram of the four channels
-In the middle, a box with one critter at its laptop: "One Claude session. A spec session or a chat, in its harness: Claude Code today." Two channels on each side, each joined to the box by a dashed ink line:
+In the middle, a box with one critter at its laptop: "One agent session. A spec session or a chat, in the harness of its spec. Claude Code is the first harness." Two channels on each side, each joined to the box by a dashed ink line:
 - **Command line**: the session drives its spec. `new`, `status`, `approve --auto`, `focus`, `push`, `pr refresh`.
 - **Remote MCP**: Claude AI on the phone or the web. `make_spec`, `start_spec`, `read_spec`, `send_message`.
 - **Hooks**: the app sees what Claude does. `turn`, `usage record`, `local-answer`.
@@ -21,7 +21,7 @@ In the middle, a box with one critter at its laptop: "One Claude session. A spec
 A catalogue in six groups, three columns on a desktop: Run the spec, Show the user, Talk, Ship, Organize and Remote MCP. Each tool has its name in mono type and one short line, for example `deploy wait` "hold Shipped until a deploy step". The Remote MCP group lists all 12 relay tools; `list_benches` says "an older name of list_chats".
 
 ## 5. Why it is flexible
-Eight short points in four columns, each with a title and one or two sentences: A harness for each spec, Three ways to work, Many repos one spec, One set of rules, From anywhere, Safe by default, Clear exit codes (3, 4 and 5), You stay in the loop.
+Eight short points in four columns, each with a title and one or two sentences: Any harness (Claude Code is the first), Three ways to work, Many repos one spec, One set of rules, From anywhere, Safe by default, Clear exit codes (3, 4 and 5), You stay in the loop.
 
 ## 6. Two releases, three sessions
 On the left, the story in two sentences. On the right, a timeline of six steps, each with its sender in mono type: the chat reads the tags, asks `chats-replace-benches` for relay 0.10.0, gets the answer "I ask the user first", sends "The user says go", and `cmd-w-closes-shell` and `chats-replace-benches` finish their work. The text says "the user" and has no person's name.
@@ -30,7 +30,7 @@ On the left, the story in two sentences. On the right, a timeline of six steps, 
 The section ends with two links: "The relay guide →" and "The app guide →". The requirements and changelog follow, as today.
 
 ## 8. On a phone
-The counts stay in one row of three. The diagram stacks: the Claude session first, then the four channels in one column, each with a tan rule on its left; the dashed lines do not show. The catalogue, the eight points and the timeline each take one column. Nothing goes past the right edge.
+The counts stay in one row of three. The diagram stacks: the agent session first, then the four channels in one column, each with a tan rule on its left; the dashed lines do not show. The catalogue, the eight points and the timeline each take one column. Nothing goes past the right edge.
 
 ## 9. The dark theme
 With the system in dark mode, the section uses the site's dark paper and cream ink, and the tan of the numerals turns lighter, as in the stages.

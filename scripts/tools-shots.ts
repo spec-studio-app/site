@@ -1,10 +1,10 @@
 /**
- * Shots of the home section "What Spec Studio gives Claude" in light and
+ * Shots of the home section "What Spec Studio gives your coding agent" in light and
  * dark, on a desktop (1440 px) and on a phone (390 px), for
  * specs/home-claude-tools/shots/.
  *
- * Start the test server first (./scripts/serve-tests.sh, or `npm test`
- * leaves it running), or pass another base URL:
+ * Start the test server first (./scripts/serve-tests.sh; Playwright stops
+ * its own server after `npm test`), or pass another base URL:
  *     npx tsx scripts/tools-shots.ts [http://127.0.0.1:4101/site/]
  */
 import { chromium } from '@playwright/test';

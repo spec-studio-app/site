@@ -1,5 +1,5 @@
 /**
- * The content of the home section "What Spec Studio gives Claude"
+ * The content of the home section "What Spec Studio gives your coding agent"
  * (sections/Tools.svelte). The names come from claude-tools.json, which
  * scripts/claude-tools.ts writes from `studio help`, the plugin's hooks and
  * the relay's tools (npm run claude-tools).
@@ -38,7 +38,7 @@ export const channels = [
 	{
 		id: 'hooks',
 		title: 'Hooks',
-		job: 'The app sees what Claude does',
+		job: 'The app sees what the agent does',
 		text: "The plugin's hooks report each turn and its token use. The sidebar shows them live.",
 		names: ['turn', 'usage record', 'local-answer']
 	},
@@ -46,7 +46,7 @@ export const channels = [
 		id: 'mail',
 		title: 'Session mail',
 		job: 'Sessions work as a team',
-		text: 'Each running spec and chat has an address. A message reaches the other session, also while Claude works.',
+		text: 'Each running spec and chat has an address. A message reaches the other session, also while the agent works.',
 		names: ['sessions', 'send --to', 'send --reply-to', 'inbox']
 	}
 ];
@@ -133,7 +133,7 @@ export const groups: { title: string; why: string; entries: Entry[] }[] = [
 
 /** The points of "Why it is flexible". `code` marks the names that show in mono type. */
 export const points: { title: string; text: string }[] = [
-	{ title: 'A harness for each spec', text: '`--harness` sets the agent of each spec, and a change applies at its next start. Spec Studio 0.11 has one harness: Claude Code.' },
+	{ title: 'Any harness', text: 'Spec Studio talks to the agent through a harness adapter. `--harness` sets the harness of each spec, and a change applies at its next start. Claude Code is the first harness.' },
 	{ title: 'Three ways to work', text: 'Autopilot passes its own gates. Guided waits for you. Loop skips the interview and iterates in Build.' },
 	{ title: 'Many repos, one spec', text: '`repo link` adds a worktree on the spec branch, and each repo gets a merge order.' },
 	{ title: 'One set of rules', text: 'The app, the command line and the relay agent use the same rules, so they cannot disagree.' },

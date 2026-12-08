@@ -1,6 +1,6 @@
 /**
  * Writes src/lib/claude-tools.json: the names that the home section "What
- * Spec Studio gives Claude" counts and checks (src/lib/claude-tools.ts).
+ * Spec Studio gives your coding agent" counts and checks (src/lib/claude-tools.ts).
  *
  * It reads, on the Mac:
  * - `studio help` of the installed app: the first word of each command line;

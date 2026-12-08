@@ -4,7 +4,7 @@
 	import Critter from '../critters/Critter.svelte';
 	import { channels, codeParts, counts, groups, points, story, tools } from '../claude-tools';
 
-	// The four channels sit two on each side of the Claude session. The order in
+	// The four channels sit two on each side of the agent session. The order in
 	// the list is the reading order: on a phone the session comes first.
 	const left = [channels[0], channels[2]];
 	const right = [channels[1], channels[3]];
@@ -59,9 +59,9 @@
 {/snippet}
 
 <section class="tools page" aria-labelledby="tools-title" data-testid="claude-tools">
-	<h2 id="tools-title">What Spec Studio gives Claude</h2>
+	<h2 id="tools-title">What Spec Studio gives your coding agent</h2>
 	<p class="lede">
-		Spec Studio does not replace Claude Code. It sits beside it and gives each Claude session four channels: a command line, a
+		Spec Studio does not replace your coding agent. It sits beside its harness and gives each agent session four channels: a command line, a
 		remote line to Claude AI, hooks, and mail to the other sessions. All four read and write the same specs that the app shows.
 	</p>
 
@@ -86,8 +86,8 @@
 		<ul class="grid">
 			<li class="hub" bind:this={hub} data-testid="tool-hub">
 				<Critter name="tools-hub" mood="working" size={120} options={{ character: 4, color: 6, laptop: true }} />
-				<h3>One Claude session</h3>
-				<p>A spec session or a chat, in its harness: Claude Code today.</p>
+				<h3>One agent session</h3>
+				<p>A spec session or a chat, in the harness of its spec. Claude Code is the first harness.</p>
 			</li>
 			{@render channel(left[0])}
 			{@render channel(right[0])}

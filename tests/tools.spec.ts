@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-// specs/home-claude-tools: the home section "What Spec Studio gives Claude".
+// specs/home-claude-tools: the home section "What Spec Studio gives your coding agent".
 const data = JSON.parse(readFileSync(fileURLToPath(new URL('../src/lib/claude-tools.json', import.meta.url)), 'utf8')) as {
 	app: string;
 	relay: string;
@@ -56,7 +56,7 @@ test('the section comes after the stages and before the requirements', async ({ 
 			requirements: at(document.querySelector('[data-testid="requirements"]'))
 		};
 	});
-	await expect(page.getByRole('heading', { level: 2, name: 'What Spec Studio gives Claude' })).toBeVisible();
+	await expect(page.getByRole('heading', { level: 2, name: 'What Spec Studio gives your coding agent' })).toBeVisible();
 	expect(order.stages).toBeGreaterThan(-1);
 	expect(order.tools).toBeGreaterThan(order.stages);
 	expect(order.requirements).toBeGreaterThan(order.tools);
@@ -92,7 +92,7 @@ test('a wide window shows the session between the four channels, joined by lines
 	for (const title of ['Command line', 'Remote MCP', 'Hooks', 'Session mail']) {
 		await expect(channels.getByRole('heading', { name: title })).toHaveCount(1);
 	}
-	await expect(board.getByRole('listitem').filter({ has: page.getByRole('heading', { name: 'One Claude session' }) })).toHaveCount(1);
+	await expect(board.getByRole('listitem').filter({ has: page.getByRole('heading', { name: 'One agent session' }) })).toHaveCount(1);
 });
 
 // R2.S2

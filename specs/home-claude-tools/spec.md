@@ -19,7 +19,7 @@ Rules:
 
 ## Summary
 
-The home page explains the five stages, but not what Spec Studio gives the Claude session itself. A new section, "What Spec Studio gives Claude", sits between "The five stages" and the requirements and changelog. It shows the four channels around one Claude session in a diagram, three counts that come from a data file with the app and relay versions, a catalogue of the tools by job, eight reasons why Spec Studio is a flexible companion, and one real example of session mail. It uses the site's paper, ink, serif and mono type, and one critter.
+The home page explains the five stages, but not what Spec Studio gives the agent session itself. A new section, "What Spec Studio gives your coding agent", sits between "The five stages" and the requirements and changelog. It shows the four channels around one agent session in a diagram, three counts that come from a data file with the app and relay versions, a catalogue of the tools by job, eight reasons why Spec Studio is a flexible companion, and one real example of session mail. It uses the site's paper, ink, serif and mono type, and one critter.
 
 ## Repos
 - spec-studio-site (home): the new section, its data file and the script that makes it, the home page, the tests and the shots (`src/routes/+page.svelte`, `src/lib/sections/`).
@@ -49,12 +49,12 @@ The home page explains the five stages, but not what Spec Studio gives the Claud
 ## Requirements
 
 ### R1 The section is on the home page after the stages
-The home page shows the section "What Spec Studio gives Claude" after "The five stages" and before the requirements and changelog. It uses the site's colors, type and rules, and one critter.
+The home page shows the section "What Spec Studio gives your coding agent" after "The five stages" and before the requirements and changelog. It uses the site's colors, type and rules, and one critter.
 
 #### R1.S1 The section renders in its place
 - Given the built site
 - When a visitor opens the home page
-- Then the heading "What Spec Studio gives Claude" shows after the heading "The five stages"
+- Then the heading "What Spec Studio gives your coding agent" shows after the heading "The five stages"
 - And it shows before the requirements
 
 #### R1.S2 The section follows the theme
@@ -62,24 +62,24 @@ The home page shows the section "What Spec Studio gives Claude" after "The five 
 - When a visitor opens the home page
 - Then the section uses the dark paper and ink of the site, with no fixed light color
 
-### R2 A diagram shows the four channels around one Claude session
-The diagram has one Claude session in the middle and four channels around it: the command line, remote MCP, hooks and session mail. Each channel has a title, one line about its job and a few of its real names. On a phone the diagram stacks: the session first, then the four channels.
+### R2 A diagram shows the four channels around one agent session
+The diagram has one agent session in the middle and four channels around it: the command line, remote MCP, hooks and session mail. Each channel has a title, one line about its job and a few of its real names. On a phone the diagram stacks: the session first, then the four channels.
 
 #### R2.S1 Four channels on a wide screen
 - Given a window 1280 pixels wide
 - When the visitor scrolls to the diagram
-- Then the Claude session shows in the middle with two channels on each side, and a line joins each channel to the session
+- Then the agent session shows in the middle with two channels on each side, and a line joins each channel to the session
 
 #### R2.S2 The diagram stacks on a phone
 - Given a window 390 pixels wide
 - When the visitor scrolls to the diagram
-- Then the Claude session shows first and the four channels show under it in one column
+- Then the agent session shows first and the four channels show under it in one column
 - And no part of the section goes past the right edge of the window
 
 #### R2.S3 A screen reader reads the channels as a list
 - Given a screen reader
 - When it reads the diagram
-- Then it reads the Claude session and the four channels as text, and the joining lines are hidden from it
+- Then it reads the agent session and the four channels as text, and the joining lines are hidden from it
 
 ### R3 The counts come from a data file with the versions
 The section shows three counts: studio commands, remote MCP tools and hook commands. The build counts the names in a data file that a script makes from `studio help`, the plugin's hooks and the relay's tool list. The section names the app and relay versions of that file.
@@ -115,7 +115,7 @@ The catalogue has six groups: Run the spec, Show the user, Talk, Ship, Organize 
 - Then each name in the catalogue and in the diagram is a command, a hook command or a remote MCP tool of the data file
 
 ### R5 "Why it is flexible" shows eight points
-The section lists eight points: any harness, three ways to work, many repos for one spec, one set of rules, control from anywhere, safe by default, clear exit codes and the user stays in the loop. Each point has a short title and one or two sentences.
+The section lists eight points: any harness (Claude Code is the first harness), three ways to work, many repos for one spec, one set of rules, control from anywhere, safe by default, clear exit codes and the user stays in the loop. Each point has a short title and one or two sentences.
 
 #### R5.S1 Eight points
 - Given the home page
