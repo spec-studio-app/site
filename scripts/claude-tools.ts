@@ -23,6 +23,8 @@
  * Flags:
  * - --app <version>: downloads Spec-Studio-<version>.dmg from the site's
  *   GitHub Release, and reads the app in it. It detaches and deletes it after.
+ *   Without RELAY_REPO, it reads a fresh clone of the public relay repo, so
+ *   an old or missing local relay checkout does not matter.
  * - --relay-only: updates only `relay` and `mcp`, and keeps the app data. It
  *   needs no app, so it runs on Linux.
  *
@@ -38,7 +40,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const out = join(root, 'src/lib/claude-tools.json');
-const relay = resolve(process.env.RELAY_REPO ?? join(root, '..', 'spec-studio-relay'));
+let relay = resolve(process.env.RELAY_REPO ?? join(root, '..', 'spec-studio-relay'));
 
 function fail(message: string): never {
 	console.error(`claude-tools: ${message}`);
@@ -166,6 +168,14 @@ function released(version: string): { app: string; done: () => void } {
 	return { app: join(mount, 'Spec Studio.app'), done };
 }
 
+/** A fresh clone of the public relay repo, deleted at exit. */
+function cloneRelay(): string {
+	const dir = mkdtempSync(join(tmpdir(), 'claude-tools-relay-'));
+	process.on('exit', () => rmSync(dir, { recursive: true, force: true }));
+	run('git', ['clone', '--quiet', '--filter=blob:none', 'https://github.com/spec-studio-app/relay.git', dir]);
+	return dir;
+}
+
 function relayOnly() {
 	const data = JSON.parse(readFileSync(out, 'utf8')) as ToolData;
 	const next = relayData();
@@ -216,6 +226,7 @@ function main() {
 	const { app, done } = released(args.app);
 	// fail() exits the process, so the cleanup also runs on exit.
 	process.on('exit', done);
+	if (!process.env.RELAY_REPO) relay = cloneRelay();
 	full(app);
 }
 

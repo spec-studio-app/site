@@ -33,4 +33,4 @@ npm run claude-tools -- --app 0.11.9
 git commit -m "claude-tools: app 0.11.9" src/lib/claude-tools.json
 ```
 
-`--app <version>` downloads that release's dmg from this repo's Releases and reads the app in it. With no flag, the script reads `/Applications/Spec Studio.app` (or `SPEC_STUDIO_APP`).
+`--app <version>` downloads that release's dmg from this repo's Releases and reads the app in it, with a fresh clone of the public relay (unless `RELAY_REPO` is set). With no flag, the script reads `/Applications/Spec Studio.app` (or `SPEC_STUDIO_APP`).
