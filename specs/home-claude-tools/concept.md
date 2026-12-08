@@ -57,3 +57,8 @@ With the system in dark mode, the section uses the site's dark paper and cream i
 - Options: after "The five stages", before the requirements and changelog; after the requirements and changelog.
 - Recommended: after "The five stages", before the requirements and changelog, because it continues the story of the stages.
 - Answer: after "The five stages", before the requirements and changelog (from the description).
+
+### What happens when the tool data is older than a release?
+- Options: the test passes and prints a reminder, and the page keeps its version line; the test fails only when the released app in the changelog is newer than the data file; the test fails when `waits-for` names a newer version (as now).
+- Recommended: the test passes and prints a reminder, and the page keeps its version line, because `waits-for` names the next version before it is released, so a failing test blocks every site PR and the deploy until the release, and the version line already tells the reader which release the counts describe.
+- Answer: the test fails only when the newest app in the changelog (`src/lib/releases.json`) is newer than the data file.
