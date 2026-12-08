@@ -89,7 +89,7 @@ test('a wide window shows the session between the four channels, joined by lines
 	expect(right).toHaveLength(2);
 	await expect(board.locator('svg.wires path')).toHaveCount(4);
 	await expect(board.locator('svg.wires')).toHaveAttribute('aria-hidden', 'true');
-	for (const title of ['Command line', 'Remote MCP', 'Hooks', 'Session mail']) {
+	for (const title of ['Command line', 'Remote MCP', 'Hooks', 'Messaging between sessions']) {
 		await expect(channels.getByRole('heading', { name: title })).toHaveCount(1);
 	}
 	await expect(board.getByRole('listitem').filter({ has: page.getByRole('heading', { name: 'One agent session' }) })).toHaveCount(1);

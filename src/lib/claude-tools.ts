@@ -43,9 +43,9 @@ export const channels = [
 		names: ['turn', 'usage record', 'local-answer']
 	},
 	{
-		id: 'mail',
-		title: 'Session mail',
-		job: 'Sessions work as a team',
+		id: 'messaging',
+		title: 'Messaging between sessions',
+		job: 'Your sessions work as a team',
 		text: 'Each running spec and chat has an address. A message reaches the other session, also while the agent works.',
 		names: ['sessions', 'send --to', 'send --reply-to', 'inbox']
 	}
@@ -146,7 +146,7 @@ export const points: { title: string; text: string }[] = [
 /** The real example. The person is "the user": the public site names no one. */
 export const story = {
 	title: 'Two releases, three sessions',
-	text: 'On 7 December 2026, two spec sessions each asked for a release. One chat used session mail to find the state and give out the work. The user said yes once.',
+	text: 'On 7 December 2026, two spec sessions each asked for a release. One chat used messaging between sessions to find the state and give out the work. The user said yes once.',
 	steps: [
 		{ who: 'chat', text: 'Reads the tags and the release runs. App 0.11.7 already has both changes, so a second app release is not necessary.', done: true },
 		{ who: 'chat → chats-replace-benches', text: '“Make one relay release, 0.10.0, from main.”', done: false },

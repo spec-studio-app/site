@@ -5,7 +5,7 @@
 The prototype shows the section in the site's look, with the real names of Spec Studio 0.11.7 and relay 0.10.0. Use its buttons for light and dark, desktop and phone, or **Play the tour**.
 
 ## 1. The section after the stages
-You scroll the home page past "The five stages". A strong rule starts the new section, "What Spec Studio gives your coding agent". The lede says that Spec Studio sits beside the harness of your coding agent and gives each agent session four channels (a command line, a remote MCP server into your studio, hooks and session mail), and that all four read and write the same specs that the app shows.
+You scroll the home page past "The five stages". A strong rule starts the new section, "What Spec Studio gives your coding agent". The lede says that Spec Studio sits beside the harness of your coding agent and gives each agent session four channels (a command line, a remote MCP server into your studio, hooks and messaging between your sessions), and that all four read and write the same specs that the app shows.
 
 ## 2. Three counts
 Under the lede, three large tan numerals in the style of the stage numbers: **43** studio commands, **12** remote MCP tools, **3** hook commands. A small line under them says "From Spec Studio 0.11.7 and relay 0.10.0." The build counts the names in a data file, so the numbers and the names on the page always agree.
@@ -15,7 +15,7 @@ In the middle, a box with one critter at its laptop: "One agent session. A spec 
 - **Command line**: the session drives its spec. `new`, `status`, `approve --auto`, `focus`, `push`, `pr refresh`.
 - **Remote MCP**: your studio, from any MCP client on a phone, the web or another computer. `make_spec`, `start_spec`, `read_spec`, `send_message`.
 - **Hooks**: the app sees what Claude does. `turn`, `usage record`, `local-answer`.
-- **Session mail**: sessions work as a team. `sessions`, `send --to`, `send --reply-to`, `inbox`.
+- **Messaging between sessions**: your sessions work as a team. `sessions`, `send --to`, `send --reply-to`, `inbox`.
 
 ## 4. Every tool has one job
 A catalogue in six groups, three columns on a desktop: Run the spec, Show the user, Talk, Ship, Organize and Remote MCP. Each tool has its name in mono type and one short line, for example `deploy wait` "hold Shipped until a deploy step". The Remote MCP group lists all 12 relay tools; `list_benches` says "an older name of list_chats".

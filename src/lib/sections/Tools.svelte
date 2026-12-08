@@ -62,7 +62,7 @@
 	<h2 id="tools-title">What Spec Studio gives your coding agent</h2>
 	<p class="lede">
 		Spec Studio does not replace your coding agent. It sits beside its harness and gives each agent session four channels: a command line, a
-		remote MCP server into your studio, hooks, and mail to the other sessions. All four read and write the same specs that the app shows.
+		remote MCP server into your studio, hooks, and messaging between your sessions. All four read and write the same specs that the app shows.
 	</p>
 
 	<dl class="counts" data-testid="tool-counts">

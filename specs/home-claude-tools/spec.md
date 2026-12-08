@@ -65,7 +65,7 @@ The home page shows the section "What Spec Studio gives your coding agent" after
 - Then the section uses the dark paper and ink of the site, with no fixed light color
 
 ### R2 A diagram shows the four channels around one agent session
-The diagram has one agent session in the middle and four channels around it: the command line, remote MCP, hooks and session mail. Each channel has a title, one line about its job and a few of its real names. On a phone the diagram stacks: the session first, then the four channels.
+The diagram has one agent session in the middle and four channels around it: the command line, remote MCP, hooks and messaging between sessions. Each channel has a title, one line about its job and a few of its real names. On a phone the diagram stacks: the session first, then the four channels.
 
 #### R2.S1 Four channels on a wide screen
 - Given a window 1280 pixels wide
@@ -124,8 +124,8 @@ The section lists eight points: any harness (Claude Code is the first harness), 
 - When the visitor reads "Why it is flexible"
 - Then it shows eight points, each with a title and a text
 
-### R6 A real example shows session mail across three sessions
-The example tells how one chat coordinated two release requests across three sessions with session mail, as a timeline of six steps. It names the sessions by their spec names and says "the user" for the person.
+### R6 A real example shows messaging across three sessions
+The example tells how one chat coordinated two release requests across three sessions with messaging between sessions, as a timeline of six steps. It names the sessions by their spec names and says "the user" for the person.
 
 #### R6.S1 The timeline uses no person's name
 - Given the home page
