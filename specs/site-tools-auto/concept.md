@@ -65,7 +65,7 @@ Refresh the relay data
   [main d4e5f6a] claude-tools: relay 0.11.0
 ```
 
-The same run tests, builds and deploys `d4e5f6a`. When the ping is lost, the hourly run does the same. When the data is current, the step prints "The relay data is current (0.11.0)." and commits nothing.
+Then the job starts a new Pages run on main ("Deploy the commit in a new run"), and this run stops. The new run tests, builds and deploys `d4e5f6a`. When the ping is lost, the hourly run does the same. When the data is current, the step prints "The relay data is current (0.11.0)." and commits nothing.
 
 ## What does not change
 - The home section's look and the names that it shows.
