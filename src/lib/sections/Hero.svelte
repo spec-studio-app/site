@@ -37,9 +37,9 @@
 	</div>
 
 	<div class="lead">
-		<h1>Spec-driven development with Claude Code, in one window.</h1>
+		<h1>Spec-driven development with your coding agent, in one window.</h1>
 		<div class="aside">
-			<p>Write a spec with Claude. Claude plans it, builds it, reviews it and merges it. You choose where it stops.</p>
+			<p>Write a spec with your agent. The agent plans it, builds it, reviews it and merges it. You choose where it stops.</p>
 			<!-- The logo critter leads, with two of the cast at its sides. -->
 			<div class="cast" data-testid="hero-cast">
 				<Critter name="hero-leaf" mood="yours" size={64} options={{ character: 6, color: 8, motion: 'breathe' }} />

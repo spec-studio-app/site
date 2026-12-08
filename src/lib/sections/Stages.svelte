@@ -12,31 +12,31 @@
 			id: 'spec',
 			cast: { mood: 'yours', options: { character: 2, color: 4 } } as Cast,
 			name: 'Spec',
-			text: 'Claude asks you questions and writes the spec with you.'
+			text: 'The agent asks you questions and writes the spec with you.'
 		},
 		{
 			id: 'plan',
 			cast: { mood: 'waiting', options: { character: 9, color: 3 } } as Cast,
 			name: 'Plan',
-			text: 'Claude reads the code and plans the change in each repo, and the order to merge them.'
+			text: 'The agent reads the code and plans the change in each repo, and the order to merge them.'
 		},
 		{
 			id: 'build',
 			cast: { mood: 'working', options: { character: 1, color: 0, laptop: true } } as Cast,
 			name: 'Build',
-			text: 'Claude builds in its own worktrees and opens draft PRs.'
+			text: 'The agent builds in its own worktrees and opens draft PRs.'
 		},
 		{
 			id: 'check',
 			cast: { mood: 'permission', options: { character: 8, color: 10 } } as Cast,
 			name: 'Check',
-			text: 'New Claude agents review each pull request, and Claude checks each scenario in the spec.'
+			text: 'New agents review each pull request, and the agent checks each scenario in the spec.'
 		},
 		{
 			id: 'review',
 			cast: { mood: 'shipped', options: { ...LOGO, role: 'logo' } } as Cast,
 			name: 'Review',
-			text: 'Claude shows you the build beside the concept, answers the review comments and merges in order. Then the critter gets a party hat.'
+			text: 'The agent shows you the build beside the concept, answers the review comments and merges in order. Then the critter gets a party hat.'
 		}
 	];
 </script>

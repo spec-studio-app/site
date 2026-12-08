@@ -17,7 +17,8 @@
 		"test": "playwright test",
 		"test:gate": "node --test scripts/release-gate.test.mjs",
 		"share-cards": "tsx scripts/share-cards.ts",
-		"critters": "tsx scripts/critters.ts"
+		"critters": "tsx scripts/critters.ts",
+		"claude-tools": "tsx scripts/claude-tools.ts"
 	},
 	"devDependencies": {
 		"@fontsource-variable/source-serif-4": "^5.3.1",

@@ -21,7 +21,7 @@
 
 <main class="page guide-page">
 	<h1>Guides</h1>
-	<p class="summary">How to use Spec Studio, and how to reach it from Claude AI with the relay. Read them in order.</p>
+	<p class="summary">How to use Spec Studio, and how to reach it from any MCP client with the relay. Read them in order.</p>
 
 	<div class="guide-video"><Video /></div>
 
