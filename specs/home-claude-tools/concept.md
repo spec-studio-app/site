@@ -62,3 +62,8 @@ With the system in dark mode, the section uses the site's dark paper and cream i
 - Options: the test passes and prints a reminder, and the page keeps its version line; the test fails only when the released app in the changelog is newer than the data file; the test fails when `waits-for` names a newer version (as now).
 - Recommended: the test passes and prints a reminder, and the page keeps its version line, because `waits-for` names the next version before it is released, so a failing test blocks every site PR and the deploy until the release, and the version line already tells the reader which release the counts describe.
 - Answer: the test fails only when the newest app in the changelog (`src/lib/releases.json`) is newer than the data file.
+
+### What does the section call the session, now that it must be harness agnostic?
+- Options: "What Spec Studio gives each agent session", with "One agent session" in the diagram; "What Spec Studio gives your coding agent", with "One agent session"; keep "Claude" and add a line about other harnesses.
+- Recommended: "What Spec Studio gives each agent session", with "One agent session" in the diagram, because the channels belong to the session in any harness, and Claude Code shows only as the first harness.
+- Answer: "What Spec Studio gives your coding agent", with "One agent session" in the diagram.
