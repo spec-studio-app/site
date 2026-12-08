@@ -19,7 +19,7 @@ The spec documents (`spec.md`, `concept.md`, `plan.md`, `result.md`) stay in git
 
 The store keeps its files in the data folder: `~/Library/Application Support/Spec Studio/backend/json`. The folder holds the specs of all your repos.
 
-The app, the `studio` command and the relay agent each read and write the data folder directly. A change from a Claude session shows in the app within one second.
+The app, the `studio` command and the relay agent each read and write the data folder directly. A change from an agent session shows in the app within one second.
 
 A damaged file affects only its own data. The app and the `studio` command name the file, and the other specs keep working:
 

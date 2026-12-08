@@ -1,6 +1,6 @@
 ---
 title: The relay
-summary: Reach your specs from claude.ai, the Claude app or another computer, also while the Mac is offline.
+summary: Reach your specs from any MCP client, such as claude.ai, the Claude app or another computer, also while the Mac is offline.
 order: 3
 ---
 
@@ -8,14 +8,14 @@ order: 3
 
 ![](video:relay)
 
-The relay is a remote MCP server that you host yourself. With it, Claude AI (claude.ai, the Claude app on your phone, or Claude Code on another computer) can list, read, make and start the specs of Spec Studio on your Mac, and send messages to the Claude session of a spec or to a chat.
+The relay is a remote MCP server that you host yourself. With it, an MCP client (for example claude.ai, the Claude app on your phone, or Claude Code on another computer) can list, read, make and start the specs of Spec Studio on your Mac, and send messages to the agent session of a spec or to a chat.
 
-The relay keeps a copy of each spec in a store. A backend plugin keeps the store. The default plugin, plugin-json, keeps JSON files on a volume. You can also use plugin-temporal, with your own Temporal namespace. So Claude AI can read your specs and leave messages while the Mac is offline. The messages wait in the relay, and the Mac gets them when it connects again.
+The relay keeps a copy of each spec in a store. A backend plugin keeps the store. The default plugin, plugin-json, keeps JSON files on a volume. You can also use plugin-temporal, with your own Temporal namespace. So an MCP client can read your specs and leave messages while the Mac is offline. The messages wait in the relay, and the Mac gets them when it connects again.
 
 The Mac opens no port. The Spec Studio agent on the Mac connects out to the relay.
 
 ```text
-Claude AI ──HTTPS (OAuth)──▶ relay ◀──WebSocket── studio agent (Mac)
+MCP client ──HTTPS (OAuth)──▶ relay ◀──WebSocket── studio agent (Mac)
                                │
                  backend plugin: plugin-json (files on a volume) or plugin-temporal (Temporal)
                  S3 bucket (attachments, optional)
@@ -113,6 +113,8 @@ In Claude AI, add a custom connector with the URL `https://relay.example.com/mcp
 
 Then ask Claude, for example: "Which of my specs need me?" or "Tell the notes spec to use a red badge."
 
+Another MCP client adds the same URL as a remote MCP server, with its own steps, and signs in with the owner password.
+
 ## The tools
 
 | Tool | Mac online | Mac offline |
@@ -130,7 +132,7 @@ Then ask Claude, for example: "Which of my specs need me?" or "Tell the notes sp
 | `set_reference` | The Mac answers: it adds, changes or removes a reference of a spec (a ticket, a thread, an artifact, a doc or a PR). | Fails at once. |
 | `list_benches` | An older name of `list_chats`, for a Spec Studio before 0.11. | The same as `list_chats`. |
 
-A message reaches the Claude session of the spec or the chat as "Message from Claude AI". Spec Studio types it also while Claude works: Claude Code shows it to Claude after its next step, so the session does not wait until the end of its task. Spec Studio never types a message into a question or a permission prompt. The session decides the priority of the message at once:
+A message reaches the agent session of the spec or the chat as "Message from Claude AI", from any MCP client. Spec Studio types it also while the agent works: Claude Code shows it to the agent after its next step, so the session does not wait until the end of its task. Spec Studio never types a message into a question or a permission prompt. The session decides the priority of the message at once:
 
 - **Urgent** (it changes the current work: stop, a wrong direction, a blocker): the session handles it now.
 - **Normal**: the session acknowledges it in one line now, adds it to its task list, and handles it at the next natural break.
@@ -146,7 +148,7 @@ The sessions on your Mac can also talk to each other. These messages go directly
 - `studio send --to <address> "<text>"` sends a message. The address is a slug, `<repo path>#<slug>` for a spec of another repo, or `chat-<id>` for a chat. An old bench address goes to the chat that Spec Studio made from that bench. `--urgent` and `--fyi` are hints; the receiver decides the priority.
 - `studio send --reply-to <id> "<text>"` answers. `--ack` marks a pure acknowledgment, which gets no answer.
 
-The message reaches the other session as "Message from spec `<slug>` (via Spec Studio, id …)", or "Message from chat `<title>` (via Spec Studio, id …)" from a chat, with the same priority rules as a message from Claude AI. An acknowledgment (`--ack`) gets no answer. A chain of replies between two sessions stops after 6 messages, and the session asks you before it sends more. The Activity tab of each spec shows the messages that it sent and got, with the time of the delivery and the answer. These messages do not go into the inbox of Claude AI, and `read_messages` does not show them. Their text is in the activity of each spec, which the relay syncs, so `read_spec` can show it in the recent events.
+The message reaches the other session as "Message from spec `<slug>` (via Spec Studio, id …)", or "Message from chat `<title>` (via Spec Studio, id …)" from a chat, with the same priority rules as a message from an MCP client. An acknowledgment (`--ack`) gets no answer. A chain of replies between two sessions stops after 6 messages, and the session asks you before it sends more. The Activity tab of each spec shows the messages that it sent and got, with the time of the delivery and the answer. These messages do not go into the inbox of Claude AI, and `read_messages` does not show them. Their text is in the activity of each spec, which the relay syncs, so `read_spec` can show it in the recent events.
 
 ## The Temporal Web UI
 
