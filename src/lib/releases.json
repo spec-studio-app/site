@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.12.1",
+    "date": "2026-12-09",
+    "notes": "Spec Studio 0.12.1: PR Review mode\n\nReview a teammate's PR with Claude, in a new Reviews view under Chats.\n\n- Start from a PR link: Claude fetches the PR, runs a verified review swarm, and builds a before/after map of the change.\n- Read the map, ask about any box, then walk the change chapter by chapter. Predict first asks for your guess before each finding (say \"skip predict\" to turn it off).\n- Claude can demonstrate a fix on a scratch branch that is never pushed.\n- You write every note. Claude saves your words as you say them, and suggests only when you ask.\n- Compose shows the review by group, with a checklist. Say \"post\" to send one COMMENT review. Claude never approves or requests changes.\n- When the PR changes after the post, the row says \"PR changed\", and a re-review covers only the new commits.\n- New `studio pr` commands for the review session.",
+    "dmg": "Spec-Studio-0.12.1.dmg"
+  },
+  {
     "version": "0.11.9",
     "date": "2026-12-08",
     "notes": "0.11.9: the release keeps the site's tool list current (#89)\n\nThe app has no change you can see. Each release now writes the list of studio commands, hooks and remote MCP tools on the site's home page from the app that it builds, in the same commit as the changelog entry. The site then deploys each release with no step by hand.",
