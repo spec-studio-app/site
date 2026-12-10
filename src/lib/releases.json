@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.12.3",
+    "date": "2026-12-10",
+    "notes": "Spec Studio 0.12.3: Next Session stays in the view\n\n- Cmd+} and Cmd+{ now cycle through the rows of the selected view that have a running session, in the order the sidebar shows them. Before, they cycled through every running session in every repo.\n- Review rows with a running session are now in the cycle.",
+    "dmg": "Spec-Studio-0.12.3.dmg"
+  },
+  {
     "version": "0.12.2",
     "date": "2026-12-10",
     "notes": "Spec Studio 0.12.2: PR reviews start reliably\n\n- A new PR review now starts its Claude session. Before, it ran a resume on a session with no conversation, showed \"No conversation found\", and stayed in Preparing.\n- The Reviews view has a new icon: eyeglasses.",
