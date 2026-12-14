@@ -525,7 +525,7 @@
 		transform: scale(0.6);
 		transition:
 			opacity 0.3s,
-			transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.3);
+			transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 	}
 
 	.mark.on {
@@ -664,11 +664,13 @@
 	.seg i {
 		display: block;
 		width: 100%;
-		height: 3px;
+		height: 5px;
 		background: var(--rule);
 		position: relative;
 		overflow: hidden;
-		transition: height 0.2s;
+		/* Thin at rest, full height on hover and for the current beat: a transform, not a layout change. */
+		transform: scaleY(0.6);
+		transition: transform 0.2s;
 	}
 
 	.seg i::after {
@@ -682,7 +684,7 @@
 
 	.seg:hover i,
 	.seg[aria-current] i {
-		height: 5px;
+		transform: none;
 	}
 
 	.play:focus-visible,
