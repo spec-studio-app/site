@@ -2,7 +2,8 @@
 	import { onMount } from 'svelte';
 	import { resolve } from '$app/paths';
 	import Critter from '../critters/Critter.svelte';
-	import { channels, codeParts, counts, groups, points, story, tools } from '../claude-tools';
+	import MessagingStory from './MessagingStory.svelte';
+	import { channels, codeParts, counts, groups, points, tools } from '../claude-tools';
 
 	// The four channels sit two on each side of the agent session. The order in
 	// the list is the reading order: on a phone the session comes first.
@@ -119,18 +120,7 @@
 		{/each}
 	</ul>
 
-	<h3 class="sub">{story.title}</h3>
-	<div class="ex">
-		<p>{story.text}</p>
-		<ol class="tl">
-			{#each story.steps as step, i (i)}
-				<li class:done={step.done} data-testid="tool-step">
-					<span class="who">{step.who}</span>
-					<p>{step.text}</p>
-				</li>
-			{/each}
-		</ol>
-	</div>
+	<MessagingStory />
 
 	<p class="more">
 		<a href={resolve('/guides/[slug]', { slug: 'relay' })}>The relay guide</a>
@@ -152,8 +142,7 @@
 
 	code,
 	.names li,
-	.cat dt,
-	.who {
+	.cat dt {
 		font-family: var(--mono);
 	}
 
@@ -410,63 +399,6 @@
 		color: var(--ink-soft);
 	}
 
-	/* The example. */
-	.ex {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
-		gap: calc(4 * var(--u));
-		margin-top: calc(1.6 * var(--u));
-	}
-
-	.ex > p {
-		font-size: max(1rem, calc(2 * var(--u)));
-	}
-
-	.tl {
-		list-style: none;
-		margin: 0;
-		padding: 0;
-		border-left: 1.5px solid var(--rule-strong);
-	}
-
-	.tl li {
-		position: relative;
-		padding: 0 0 calc(1.4 * var(--u)) 22px;
-	}
-
-	.tl li:last-child {
-		padding-bottom: 0;
-	}
-
-	.tl li::before {
-		content: '';
-		position: absolute;
-		left: -6.5px;
-		top: 6px;
-		width: 11px;
-		height: 11px;
-		border-radius: 50%;
-		background: var(--paper);
-		border: 1.5px solid var(--rule-strong);
-	}
-
-	.tl li.done::before {
-		background: var(--tan);
-		border-color: var(--tan);
-	}
-
-	.who {
-		display: block;
-		font-size: max(0.8125rem, calc(1.5 * var(--u)));
-		line-height: 1.4;
-		color: var(--ink-soft);
-		overflow-wrap: anywhere;
-	}
-
-	.tl p {
-		font-size: max(1rem, calc(1.95 * var(--u)));
-	}
-
 	.more {
 		display: flex;
 		flex-wrap: wrap;
@@ -530,8 +462,7 @@
 		}
 
 		.cat,
-		.flex,
-		.ex {
+		.flex {
 			grid-template-columns: minmax(0, 1fr);
 		}
 

@@ -143,19 +143,32 @@ export const points: { title: string; text: string }[] = [
 	{ title: 'You stay in the loop', text: '`status --note` and `focus` put the one thing you must see in front of you.' }
 ];
 
-/** The real example. The person is "the user": the public site names no one. */
-export const story = {
-	title: 'Two releases, three sessions',
-	text: 'On 7 December 2026, two spec sessions each asked for a release. One chat used messaging between sessions to find the state and give out the work. The user said yes once.',
-	steps: [
-		{ who: 'chat', text: 'Reads the tags and the release runs. App 0.11.7 already has both changes, so a second app release is not necessary.', done: true },
-		{ who: 'chat → chats-replace-benches', text: '“Make one relay release, 0.10.0, from main.”', done: false },
-		{ who: 'chats-replace-benches → chat', text: '“You stopped my tag before, so I ask the user first.”', done: false },
-		{ who: 'chat → both', text: '“The user says go: tag relay 0.10.0.” And to cmd-w-closes-shell: “Your change shipped in 0.11.7.”', done: false },
-		{ who: 'cmd-w-closes-shell', text: 'Checks the tag and the release run, and moves its spec to Shipped.', done: true },
-		{ who: 'chats-replace-benches', text: 'Tags and pushes relay 0.10.0. The relay release passes in 8 minutes.', done: true }
-	]
+/**
+ * The story at the end of the section: an invented day, with no real spec, version,
+ * date or person. The person is "the user". `who` is the sender line: each item is
+ * one stop of the message (joined by an arrow), and each stop can have several
+ * senders (joined by " · "). src/lib/story-scene.ts draws the diagram of each beat.
+ */
+export type Beat = { who: string[][]; text: string };
+
+export const story: { title: string; intro: string; beats: Beat[]; outcome: string } = {
+	title: 'Two specs, one release',
+	intro: 'An invented day in one shop, with three Claude sessions: two spec sessions and one release chat. Without messages, their releases collide. With a few messages, one release ships.',
+	beats: [
+		{ who: [['checkout-redesign', 'billing-fix']], text: 'Neither session knows of the other, so each one starts its own release and the two releases collide.' },
+		{ who: [['release chat']], text: 'The release chat reads the state of both sessions and sees that one release can carry both changes.' },
+		{ who: [['release chat'], ['both']], text: '“checkout-redesign, make the one release; billing-fix, wait until it ships.”' },
+		{ who: [['checkout-redesign'], ['release chat'], ['the user']], text: '“A release is hard to undo, so I ask the user first.”' },
+		{ who: [['the user'], ['release chat'], ['checkout-redesign']], text: 'The user says yes once, and the release chat passes it on.' },
+		{ who: [['checkout-redesign', 'billing-fix'], ['release chat']], text: 'checkout-redesign makes one release with the fix of billing-fix in it, and both report back.' }
+	],
+	outcome: 'One release, no collision, and the user said yes once.'
 };
+
+/** The sender line as plain words, for screen readers: "the user to release chat". */
+export function whoText(who: string[][]): string {
+	return who.map((stop) => stop.join(' and ')).join(' to ');
+}
 
 /** Splits a text at `code` marks: odd parts are code. */
 export function codeParts(text: string): { code: boolean; text: string }[] {

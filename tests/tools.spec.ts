@@ -192,7 +192,7 @@ test('Why it is flexible shows eight points with a title and a text', async ({ p
 });
 
 // R6.S1
-test('the example has six steps, each with a sender, and names no person', async ({ page }) => {
+test('the story has six beats, each with a sender, and names no person', async ({ page }) => {
 	await page.goto('./');
 	const steps = page.getByTestId('tool-step');
 	await expect(steps).toHaveCount(6);

@@ -60,7 +60,8 @@ for (const scheme of ['light', 'dark'] as const) {
  * h3 of 24 px or more (or 18.66 px bold). Body text needs 4.5:1 at every size.
  * Large decoration that screen readers skip (aria-hidden, such as the 140 px
  * stage numerals, whose order the list already gives) also gets 3:1.
- * Every section sits on the paper, so the paper is the background.
+ * The background is the paper, or the nearest opaque background colour of the
+ * text's own box or a box around it (the shipped release tag of the story is tan).
  */
 async function contrastFailures(page: Page): Promise<string[]> {
 	return page.evaluate(() => {
@@ -73,6 +74,13 @@ async function contrastFailures(page: Page): Promise<string[]> {
 			return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
 		};
 		const paper = rgb(getComputedStyle(document.body).backgroundColor);
+		const under = (el: HTMLElement) => {
+			for (let e: HTMLElement | null = el; e && e !== document.body; e = e.parentElement) {
+				const c = rgb(getComputedStyle(e).backgroundColor);
+				if ((c[3] ?? 1) === 1) return c;
+			}
+			return paper;
+		};
 		const failures: string[] = [];
 		for (const el of document.querySelectorAll<HTMLElement>('body *')) {
 			const own = [...el.childNodes].some((n) => n.nodeType === Node.TEXT_NODE && n.textContent!.trim());
@@ -80,9 +88,10 @@ async function contrastFailures(page: Page): Promise<string[]> {
 			if (!own || el.closest('svg, video')) continue;
 			const style = getComputedStyle(el);
 			const [r, g, b, a = 1] = rgb(style.color);
-			// Mix a transparent text color into the paper.
-			const fg = [r, g, b].map((v, i) => v * a + paper[i] * (1 - a));
-			const [hi, lo] = [lum(fg), lum(paper)].sort((x, y) => y - x);
+			// Mix a transparent text color into the background.
+			const bg = under(el);
+			const fg = [r, g, b].map((v, i) => v * a + bg[i] * (1 - a));
+			const [hi, lo] = [lum(fg), lum(bg)].sort((x, y) => y - x);
 			const ratio = (hi + 0.05) / (lo + 0.05);
 			const size = parseFloat(style.fontSize);
 			const heading = el.closest('h1, h2, h3, [aria-hidden="true"]') !== null;
