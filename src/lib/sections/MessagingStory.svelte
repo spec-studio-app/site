@@ -113,21 +113,20 @@
 				pause();
 				userPaused = true;
 				t = TOTAL;
-			} else if (still) t = (START[j + 1] ?? TOTAL) - 0.001;
-			else {
+			} else {
 				toView();
-				go(START[j] + 0.001, (START[j + 1] ?? TOTAL) - 0.001);
+				// A beat ends just before the next one starts; the last beat ends at the end of the
+				// story, so the outcome line and Replay show after it.
+				const stop = j === BEATS - 1 ? TOTAL : START[j + 1] - 0.001;
+				if (still) t = stop;
+				else go(START[j] + 0.001, stop);
 			}
 			// Said only after a step by the reader: a story that plays by itself stays quiet.
 			live = j === BEATS ? story.outcome : `Beat ${j + 1} of ${BEATS}. ${story.beats[j].text}`;
 		};
 		back = () => {
-			const c = beatNow();
-			// At the end: with motion, beat 6 plays again; with reduced motion (beat 6 already shows), beat 5.
-			if (c === BEATS) return step(still ? BEATS - 2 : BEATS - 1);
-			// Well into a beat that waits: Back plays that beat again; else the beat before.
-			const inBeat = c < BEATS && t - START[c] > 1.2 && !playing;
-			step(inBeat ? c : c - 1);
+			// The beat before the one that shows (at the end, beat 6 shows: Back goes to beat 5).
+			step(Math.min(beatNow(), BEATS - 1) - 1);
 		};
 		next = () => {
 			const first = !started;

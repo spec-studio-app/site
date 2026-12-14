@@ -49,8 +49,9 @@ test('the story has six beats in order, the problem first and the outcome last',
 		await page.getByRole('button', { name: 'Next beat' }).click();
 		await expect(shown(page)).toHaveText(`${i} of 6`);
 	}
-	await page.getByRole('button', { name: 'Next beat' }).click();
-	await expect(page.getByTestId('story-outcome')).not.toHaveClass(/hide/);
+	// Beat 6 plays to the end of the story: the outcome line shows after it.
+	await expect(page.getByTestId('story-outcome')).not.toHaveClass(/hide/, { timeout: 10_000 });
+	await expect(page.getByRole('button', { name: 'Next beat' })).toBeDisabled();
 });
 
 // R1.S2
@@ -93,10 +94,8 @@ test('a finished beat stays, and the end shows every line and the one release', 
 	await open(page);
 	await segment(page, 6).click();
 	await expect(shown(page)).toHaveText('6 of 6');
-	// Beat 6 plays to its end, then waits; Next goes to the end.
-	await expect(playButton(page)).toHaveText('Play', { timeout: 10_000 });
-	await page.getByRole('button', { name: 'Next beat' }).click();
-	await expect(playButton(page)).toHaveText('Replay');
+	// Beat 6 plays to the end of the story.
+	await expect(playButton(page)).toHaveText('Replay', { timeout: 10_000 });
 	await expect(page.getByTestId('story-outcome')).not.toHaveClass(/hide/);
 	await expect(diagram(page).locator('path.pair[opacity="1"]')).toHaveCount(8);
 	await expect(diagram(page).locator('.badge circle')).toHaveCount(8);
@@ -114,6 +113,8 @@ test('Back and Next step through the beats, and each step waits', async ({ page 
 	await expect(shown(page)).toHaveText('1 of 6');
 	await next.click();
 	await expect(shown(page)).toHaveText('2 of 6');
+	// After beat 2 has played and waits, Back goes to beat 1 (it does not play beat 2 again).
+	await expect(playButton(page)).toHaveText('Play', { timeout: 10_000 });
 	await back.click();
 	await expect(shown(page)).toHaveText('1 of 6');
 	// The step plays its beat, then waits there.
@@ -175,8 +176,22 @@ test.describe('with reduced motion', () => {
 		await back.click();
 		await expect(shown(page)).toHaveText('5 of 6');
 		await expect(page.getByTestId('story-mark')).toHaveAttribute('data-v', 'ok');
+		await back.click();
+		await expect(shown(page)).toHaveText('4 of 6');
 		// Nothing moves: the slide changes with no transition.
 		expect(await shown(page).evaluate((e) => getComputedStyle(e.parentElement!).transitionDuration)).toMatch(/^0s/);
+	});
+
+	// R4.S2
+	test('on a phone, a step with the diagram out of view scrolls it back first', async ({ page }) => {
+		await page.setViewportSize({ width: 390, height: 480 });
+		await page.goto('./');
+		const back = page.getByRole('button', { name: 'Previous beat' });
+		await diagram(page).evaluate((e) => window.scrollTo(0, e.getBoundingClientRect().bottom + window.scrollY - 80));
+		await expect(diagram(page)).not.toBeInViewport({ ratio: 0.45 });
+		await back.click();
+		await expect(shown(page)).toHaveText('5 of 6');
+		await expect(diagram(page)).toBeInViewport({ ratio: 0.9 });
 	});
 });
 
