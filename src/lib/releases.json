@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.12.4",
+    "date": "2026-12-14",
+    "notes": "studio snapshot: Claude sessions take screenshots of Spec Studio. The app draws its own window into a PNG, with no Screen Recording permission.",
+    "dmg": "Spec-Studio-0.12.4.dmg"
+  },
+  {
     "version": "0.12.3",
     "date": "2026-12-10",
     "notes": "Spec Studio 0.12.3: Next Session stays in the view\n\n- Cmd+} and Cmd+{ now cycle through the rows of the selected view that have a running session, in the order the sidebar shows them. Before, they cycled through every running session in every repo.\n- Review rows with a running session are now in the cycle.",
