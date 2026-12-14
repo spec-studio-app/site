@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.12.5",
+    "date": "2026-12-14",
+    "notes": "Lessons: a question that needs context offers a lesson. Say \"explain\" (any words work) and Claude writes it in six parts: what it is, why it matters, where it is in the spec, the options, the recommendation and the question again. The lesson grows its decision card or finding row, folds after the answer, and stays in Activity. It can show tables, Mermaid diagrams and HTML mockups, and goes to your phone as text with an image.",
+    "dmg": "Spec-Studio-0.12.5.dmg"
+  },
+  {
     "version": "0.12.4",
     "date": "2026-12-14",
     "notes": "studio snapshot: Claude sessions take screenshots of Spec Studio. The app draws its own window into a PNG, with no Screen Recording permission.",
