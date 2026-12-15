@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.14.1",
+    "date": "2026-12-15",
+    "notes": "Antigravity tokens in History: History shows the tokens of an interactive Antigravity session, as for Claude Code, also after a resume or a /clear. Antigravity does not give the tokens of subagents or the input of a compact: History marks these with a + and a row with no number, and does not estimate them.",
+    "dmg": "Spec-Studio-0.14.1.dmg"
+  },
+  {
     "version": "0.14.0",
     "date": "2026-12-15",
     "notes": "Antigravity as a third harness, and the usage and tokens of Codex: a spec, a chat, a PR review or a self-review agent can run in Antigravity (agy). Settings > Agent lists it when it is installed, and the first Antigravity session installs the Spec Studio plugin in your Antigravity setup. Small usage bars (Cl, Cx, Ag) replace the usage ring, and one click shows the limits of each harness. Each harness has its own review budget. History shows the tokens of Codex sessions that start after this update, and the count of a Codex review agent no longer includes its reasoning tokens twice.",
