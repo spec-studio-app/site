@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.13.0",
+    "date": "2026-12-14",
+    "notes": "Codex as a second harness: a spec, a chat, a PR review or a self-review agent can run in Codex. Settings > Agent lists each installed harness with its version. Spec Studio installs its Codex plugin by itself, resumes Codex sessions after a restart, and asks at the gates in plain text. Codex review agents write only their own round folder, with no network, and a PR review keeps Codex's hook trust check when the PR has a .codex folder.",
+    "dmg": "Spec-Studio-0.13.0.dmg"
+  },
+  {
     "version": "0.12.5",
     "date": "2026-12-14",
     "notes": "Lessons: a question that needs context offers a lesson. Say \"explain\" (any words work) and Claude writes it in six parts: what it is, why it matters, where it is in the spec, the options, the recommendation and the question again. The lesson grows its decision card or finding row, folds after the answer, and stays in Activity. It can show tables, Mermaid diagrams and HTML mockups, and goes to your phone as text with an image.",
