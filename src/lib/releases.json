@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.14.2",
+    "date": "2026-12-16",
+    "notes": "One usage ring in place of the bars\n\n- One small ring at the foot of the view rail replaces the three usage bars. It shows the installed harness that is nearest to its weekly or monthly limit. Point at it for the percent of each harness; click it for all limits.\n- A harness with no value does not count. The ring is dim only when no harness has a value.\n- When a read fails and there is no value, Spec Studio tries one more time after a minute.",
+    "dmg": "Spec-Studio-0.14.2.dmg"
+  },
+  {
     "version": "0.14.1",
     "date": "2026-12-15",
     "notes": "Antigravity tokens in History: History shows the tokens of an interactive Antigravity session, as for Claude Code, also after a resume or a /clear. Antigravity does not give the tokens of subagents or the input of a compact: History marks these with a + and a row with no number, and does not estimate them.",
