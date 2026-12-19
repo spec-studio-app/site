@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.15.0",
+    "date": "2026-12-19",
+    "notes": "A window header in the colors of your theme: one band replaces the title bar of the main window. It fades from the background of your theme to its accent, and it changes at once when you change the theme. The text is easy to read in every theme that comes with the app.\n\nOn the right, the band shows how many specs need you. One click opens the Priority view. Next to the count are the keyboard shortcuts, Settings and New Spec. You drag the window by the band, and a double-click does what you set in System Settings.\n\nThe message about a theme that the app cannot find is now a small card under the band. The window also keeps its minimum size now.",
+    "dmg": "Spec-Studio-0.15.0.dmg"
+  },
+  {
     "version": "0.14.3",
     "date": "2026-12-18",
     "notes": "The usage ring shows your default harness: the ring at the foot of the view rail shows the usage of the harness that you chose in Settings > Agent. Before, it showed the installed harness nearest to its limit, also when you did not use it. Point at the ring for the percent of each harness; click it for all limits, your default harness first.",
