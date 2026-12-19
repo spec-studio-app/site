@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.16.0",
+    "date": "2026-12-19",
+    "notes": "Labels on the view rail: point at an icon, and a small label shows next to it almost at once. It has the name of the view, its shortcut, and one quiet line: how many specs need you, or the rule of the view. Move to the next icon, and its label shows with no wait.\n\nThe \"+\" button and the usage ring have labels too. The label of the ring shows the percent of each harness; a click still shows all limits.\n\nThe labels have the colors of your theme. They go away when you click, drag or scroll, and they never take a click.",
+    "dmg": "Spec-Studio-0.16.0.dmg"
+  },
+  {
     "version": "0.15.0",
     "date": "2026-12-19",
     "notes": "A window header in the colors of your theme: one band replaces the title bar of the main window. It fades from the background of your theme to its accent, and it changes at once when you change the theme. The text is easy to read in every theme that comes with the app.\n\nOn the right, the band shows how many specs need you. One click opens the Priority view. Next to the count are the keyboard shortcuts, Settings and New Spec. You drag the window by the band, and a double-click does what you set in System Settings.\n\nThe message about a theme that the app cannot find is now a small card under the band. The window also keeps its minimum size now.",
