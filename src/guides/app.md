@@ -97,7 +97,7 @@ After a spec ships, Spec Studio looks at its sessions in the background: the com
 Click the light bulb in the rail to open the **Suggestions** view. The problem that occurred in the most specs is first. Each row shows the kind of the solution, its level and the number of specs:
 
 - **New skill** or **New hook**: a file that an agent session reads or runs.
-- **Change a skill**, **Change a hook** or **Change a rule**: a better text in a file that is there already. A rule is in a file such as `CLAUDE.md` or `AGENTS.md`.
+- **Change a skill**, **Change a hook** or **Change a rule**: a better text in a file that is there already. A rule is in a file such as `AGENTS.md`.
 - **Remove a skill** or **Remove a hook**: one that does harm now.
 - **For you**: a setting on your Mac that only you can change. The page names the file and the line.
 - **The level** is one repo, or all your repos. The agent decides it, and the page shows the reason.
