@@ -80,7 +80,7 @@ A **view** is a named rule over your specs. The sidebar shows one view at a time
 - **The status of a spec.** A spec is Shipped after Review: its pull requests merged, and deployed when the repo needs a deploy step. A merged spec that waits for its deploy is still Active. A spec of an archived repo is Archived. A paused spec is Paused. All the other specs are Active.
 - **Built-in views.** **Chats** is the first view, above All, and the app opens on it. It lists your chats. **All** shows every open spec: the active, the paused and the archived ones. Its rule is fixed. **Priority** shows the active specs that need you first. **Shipped** shows the shipped specs, newest first. You can move and unpin a built-in view, but you cannot delete it. All, Priority and Shipped show no empty-state block; an empty Chats view says "No chats yet", with **New chat**.
 - **An empty view.** A view of your own with no matching spec says why it is empty, with **Add Specs…**, **Show Shipped** (for this visit only) or **Edit Rule**.
-- **The rail.** The pinned views are a slim rail at the left edge of the sidebar: the built-in views (Chats first, then Reviews, Suggestions, All, Priority and Shipped), a line, your views, then **＋**. Each button has a badge with the number of its specs that need you; the Chats badge counts the chats that need you, and the Suggestions badge counts the new suggestions. The Priority, Chats and Suggestions badges are yellow. ⌃⌘1 to ⌃⌘9 choose the first nine pins. The rail scrolls when it holds more views than fit.
+- **The rail.** The pinned views are a slim rail at the left edge of the sidebar: the built-in views (Chats first, then Reviews, Suggestions, All, Priority and Shipped), a line, your views, then **＋**. Each button has a badge with the number of its specs that need you; the Chats badge counts the chats that need you, the Reviews badge counts the pull request reviews that wait for you, and the Suggestions badge counts the new suggestions. The Priority, Chats, Reviews and Suggestions badges are yellow. ⌃⌘1 to ⌃⌘9 choose the first nine pins. The rail scrolls when it holds more views than fit.
 - **Edit the rule.** Press ⌘E, or choose **⋯ › Edit Rule**. The editor opens over the list, with each value as a token. Click a token to turn it on or off: the list under the editor changes at once, with a count such as "2 specs match". **Save** keeps the change. **Done** or Esc closes the editor, and asks first when you changed the rule. **Save as…** makes a new view with the rule.
 - **A new view.** Click **＋** at the end of the rail. The editor starts with the rule of the current view, and has a name, an icon and **Pin to the sidebar** (on by default).
 - **The menu of a pin.** Right-click a rail button for **Edit Rule**, **Rename**, **Icon and Color**, **Duplicate**, **Move Up**, **Move Down**, **Unpin**, **Manage Views…** and **Delete View**. Drag a button to change the order.
@@ -96,7 +96,9 @@ After a spec ships, Spec Studio looks at its sessions in the background: the com
 
 Click the light bulb in the rail to open the **Suggestions** view. The problem that occurred in the most specs is first. Each row shows the kind of the solution, its level and the number of specs:
 
-- **New skill**, **New hook** or **Change a skill**: files that an agent session reads or runs.
+- **New skill** or **New hook**: a file that an agent session reads or runs.
+- **Change a skill**, **Change a hook** or **Change a rule**: a better text in a file that is there already. A rule is in a file such as `CLAUDE.md` or `AGENTS.md`.
+- **Remove a skill** or **Remove a hook**: one that does harm now.
 - **For you**: a setting on your Mac that only you can change. The page names the file and the line.
 - **The level** is one repo, or all your repos. The agent decides it, and the page shows the reason.
 
@@ -196,7 +198,7 @@ A **chat** is an agent session with no spec, no stage and no skill. Use it to ch
 - A row shows a bar in the color of the area, the state icon, the title and the repos that the chat touched. The agent gives the title from the topic. Right-click a chat to **Rename** it.
 - A chat that needs you is on top, and it counts on the Chats icon. The other chats group by day: Today, Yesterday, This week and Earlier. The oldest chats stay behind "N more".
 - Right-click a chat and choose **Archive**. Archived chats fold at the bottom of the list. Spec Studio keeps their data.
-- **All** and the other views show only specs.
+- **All**, **Priority**, **Shipped** and your own views show only specs.
 - While a chat is selected, the repos that it touched get the bar in the tree.
 - In a chat, `studio new` needs `--home <repo>`, because a chat has more than one repo.
 - The old benches became chats, with their history and their old names.
