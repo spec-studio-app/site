@@ -104,9 +104,15 @@ Click the light bulb in the rail to open the **Suggestions** view. The problem t
 
 Click a row to read the full text of the solution, the evidence with a link to each spec, and where the files go. A hook also shows its test: which commands it refuses and which it lets through, in Claude Code, Codex and Antigravity. A hook whose test fails cannot be added.
 
-**Add a suggestion.** Tick the suggestions that you want and click **Work on 3 suggestions**. A chat starts beside the page and asks one question for each: **Add** or **Dismiss**. You can also type a change, for example "make it a warning, do not refuse". For one repo, the session opens one draft pull request with the files. For all your repos, it writes the files into your home folder, with no pull request. When the pull request merges, the suggestion moves to **Added**. If the problem occurs again in a later spec, it is open again, with the mark **Came back**.
+You only read in the view. To act on a suggestion, use the session at the right of the page. It is one session for all suggestions, and it starts or continues when you open the view. When there are new suggestions, it asks which ones get a spec. When nothing is new, it asks nothing.
 
-Right-click a row to **Dismiss** it, or to **Restore** it later. In Codex, a new hook runs only after you trust it with `/hooks`.
+- **One repo.** For each suggestion that you choose, the session starts a spec in that repo, with the problem, the evidence and the solution in its description. It is a normal spec: it stops for your approval and opens its own pull request. The row shows **In a spec**, and the page links to it. When the spec ships, the suggestion moves to **Added**. When you delete the spec, the suggestion is open again.
+- **All your repos.** There is no pull request to review, so the session asks **Add** or **Dismiss**. After **Add** it writes the files into your home folder.
+- **For you.** The session explains the setting, and only you change it.
+
+You can also type what you want, for example "make the hook a warning", "dismiss the last one", "put it in all my repos" or "try the failed analysis again". A dismissed suggestion does not come back by itself: tell the session to restore it. If the problem of an added suggestion occurs in a later spec, it is open again, with the mark **Came back**.
+
+In Codex, a new hook runs only after you trust it with `/hooks`.
 
 The analysis uses tokens of your default agent, and it waits while the review budget is used. To stop it, turn off **Look for suggestions when a spec ships** in Settings > General.
 
