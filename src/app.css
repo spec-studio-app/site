@@ -489,7 +489,7 @@ img {
 .rp-place span { position: relative; display: grid; place-items: center; height: 16px; }
 .rp-place.on { background: var(--raised); color: var(--fg); }
 .rp-place sup { position: absolute; top: -5px; right: -10px; min-width: 14px; height: 14px; border-radius: 7px; background: var(--yellow); color: var(--bg); font-size: 9px; line-height: 14px; text-align: center; font-weight: 700; }
-.rp-usage { display: flex; flex-direction: column; align-items: center; gap: 2px; margin-top: auto; font-size: 9.5px; }
+.rp-usage { display: flex; justify-content: center; margin-top: auto; padding-bottom: 4px; }
 .rp-tabs { display: flex; justify-content: space-between; padding: 7px 12px 0; border-bottom: 1px solid var(--border); color: var(--dim); font-size: 10.5px; }
 .rp-tabs span { padding-bottom: 6px; border-bottom: 2px solid transparent; }
 .rp-tabs .on { color: var(--fg); font-weight: 600; border-bottom-color: var(--accent); }

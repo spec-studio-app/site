@@ -19,7 +19,7 @@ function rail(badge = 0, selected: 'now' | 'specs' = 'specs'): string {
 	return (
 		`<div class="rp-rail">${place('Now', icon.clock, selected === 'now', badge)}${place('Specs', icon.doc, selected === 'specs')}` +
 		`${place('Chats', icon.chat)}${place('Reviews', icon.glasses)}` +
-		`<div class="rp-usage"><svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="9" fill="none" stroke="var(--border)" stroke-width="2.5"/><circle cx="11" cy="11" r="9" fill="none" stroke="var(--green)" stroke-width="2.5" stroke-dasharray="21.5 56.5" transform="rotate(-90 11 11)"/></svg>38%</div></div>`
+		`<div class="rp-usage"><svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="5.75" fill="none" stroke="var(--border)" stroke-width="2.5"/><circle cx="7" cy="7" r="5.75" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="13.7 36.2" transform="rotate(-90 7 7)"/></svg></div></div>`
 	);
 }
 

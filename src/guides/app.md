@@ -136,7 +136,7 @@ The analysis uses tokens of your default agent, and it waits while the review bu
 
 ## The usage ring
 
-The ring at the foot of the sidebar's rail shows how much of your weekly Claude budget is used, with the percent beside it.
+The ring at the foot of the sidebar's rail shows how much of your weekly Claude budget is used.
 
 - The ring is your theme's accent color below 75%, the theme's yellow from 75%, and the theme's red from 90%.
 - Point at the ring to see the percent used, the percent left, the reset time (for example "resets Tue 9:00 AM, in 2 d 4 h") and the time of the last read.
