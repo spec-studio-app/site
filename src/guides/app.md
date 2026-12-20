@@ -85,11 +85,11 @@ Each row has the same form: a critter with a dot for its turn, the name, the tim
 
 ### The tabs of Specs
 
-- **Active** and **Paused** show the specs by area, in one list for each area. An area with no match says so, for example "Nothing active here".
+- **Active** and **Paused** show the specs by area, in one list for each area. In **Active**, an area with no active spec says "Nothing active here". In **Paused**, an area with no paused spec starts folded: click its header to open it.
 - **Shipped** shows the shipped specs, newest first.
 - **Suggested** shows the [suggestions from shipped specs](#suggestions-from-shipped-specs). The number on the tab counts the new ones.
 
-At the end of each area is a line such as "7 repos". Click it to show the repos of the area: start a spec with **＋**, or drag a repo to another area. An area with a spec that needs you is always open.
+At the end of each area is a line such as "7 repos". Click it to show the repos of the area: start a spec with **＋**, or drag a repo to another area. A dot on the closed line means that Spec Studio has a suggestion about one of the repos. An area with a spec that needs you is always open.
 
 A spec is Shipped after Review: its pull requests merged, and deployed when the repo needs a deploy step. A merged spec that waits for its deploy is still Active. A spec of an archived repo is Archived, and shows under its repo in the line of repos.
 
@@ -101,7 +101,7 @@ A **view** is a named rule over your specs, for example the paused specs of one 
 - **An empty view.** A view of your own with no matching spec says why it is empty, with **Add Specs…**, **Show Shipped** (for this visit only) or **Edit Rule**.
 - **The icons.** Many icons wrap to a second line. A thin line separates the folders of Manage Views. Drag an icon to change the order, or drop a spec on the icon of a collection view to add it.
 - **Edit the rule.** Press ⌘E, or choose **⋯ › Edit Rule**. The editor opens over the list, with each value as a token. Click a token to turn it on or off: the list under the editor changes at once, with a count such as "2 specs match". **Save** keeps the change. **Done** or Esc closes the editor, and asks first when you changed the rule. **Save as…** makes a new view with the rule.
-- **A new view.** Click **＋** after the icons. The editor starts with the rule of the tab or the view that shows, and has a name, an icon and **Pin to the sidebar** (on by default).
+- **A new view.** Click **＋** after the icons. The editor starts with the rule of the view that shows, or of the tab **Paused** or **Shipped**. Else it starts with "Active or Paused". It has a name, an icon and **Pin to the sidebar** (on by default).
 - **The menu of a view.** Right-click an icon, or click **⋯** while the view shows, for **Edit Rule**, **Rename…**, **Icon and Color**, **Duplicate**, **Move Left**, **Move Right**, **Unpin**, **Manage Views…** and **Delete View…**.
 - **Manage Views.** **Manage Views…** (in **⋯**, in the menu of a view, and in the **Go** menu) lists every view of yours, with its icon, its rule, when you last opened it, and a pin. Make folders, for example Mine or Collections, and drag views between them. The icons follow the folder order. Click views to select them, then pin, unpin, move or delete them together. **Unused 30 d+** shows only the views that you did not open for 30 days.
 - **Areas in a view.** An area with no matching spec starts folded in a view. Click it to open it.
@@ -156,7 +156,7 @@ An **area** is a group of repos, for example all the repos of one client. A repo
 - Make an area with **New Area…** in **⋯** at the top of Specs, or in the context menu of the list. Rename it, pick its color or delete it from the context menu of its header. When you delete an area, its repos stay in Spec Studio.
 - Drag a repo into an area, between areas, or below the last area to remove it from all areas. Drag an area header to change the order.
 - Click a header to fold the area. Option-click a header to fold all the other areas. A folded area shows how many of its specs need you. A fold is the area's own, in every tab and view. A view also opens an area that has no matching spec only when you click it, and only in that view; if you had folded that area, the click unfolds it in every view.
-- When you add a repo, Spec Studio can suggest an area: an area with the same GitHub owner, the same parent folder, or shared specs. Click **Add** or **Dismiss**. Spec Studio never moves a repo by itself.
+- When you add a repo, Spec Studio can suggest an area: an area with the same GitHub owner, the same parent folder, or shared specs. The suggestion is under the repo: click the line of repos of its area (it has a dot), then **Add** or **Dismiss**. Spec Studio never moves a repo by itself.
 - A view can show one or more areas only: choose them in the **Areas** row of its rule. A notification names the area of its spec.
 
 ![The sidebar on Specs: the rail with Now, its badge, Specs, Chats and Reviews, the header "Specs" with "Active, by area", the tabs Active, Paused, Shipped and Suggested, a row of view icons, then three areas. Each spec has a critter, its repo, the time and a status line such as "Check · Over to you". Each area ends with a line such as "5 repos".](shot:areas-sidebar "Specs: the four tabs, the icons of your views, then the specs of each area.")
@@ -192,7 +192,7 @@ Pause a spec when it must wait, for example for an API that is not ready. A paus
 - Pick **Pause…** in the context menu of the spec, or in its header. You can type a reason. In a terminal, run `studio pause --note "Waiting for the API"`. Add `--spec <slug>` outside the session of the spec.
 - The session of the spec stops at the next safe point. The worktree, the branch, the pull requests, the documents and the history stay. The spec keeps its stage and its status.
 - A paused spec never counts as "needs you". It is not in Now, in its badge, in the area badge, the Dock badge or a notification. Autopilot does not move it, and it does not start when you open the app.
-- A paused spec shows dimmed, with a pause mark, in the tab **Paused** and in a view whose rule has **Paused**. You can still open it and read it. Its terminal shows the last screen and a **Resume** button.
+- A paused spec shows dimmed in the tab **Paused** and in a view whose rule has **Paused**. You can still open it and read it. Its terminal shows the last screen and a **Resume** button.
 - Messages from the relay wait in the inbox of the spec. The MCP client gets the answer "The spec is paused", with the reason.
 - Choose **Resume** in the menu, in the header or in the terminal, or run `studio resume`. The session starts again, and the app types the messages that came while the spec was paused.
 
@@ -204,7 +204,7 @@ Archive a repo that you do not use now. Archive never deletes a file.
 - The specs of an archived repo show under the repo in the line of repos of its area, and in a view whose rule has **Archived**. The repo has no session, and its specs never count as "needs you".
 - The relay leaves an archived repo out of its lists, unless the call has `archived: true`. The relay keeps what it has already.
 - **Unarchive** puts the repo back in its place in the area. Its paused specs stay paused.
-- When a repo has had no open spec and no event for 30 days, Spec Studio shows a quiet "Archive this repo?" suggestion once. Spec Studio never archives a repo by itself.
+- When a repo has had no open spec and no event for 30 days, Spec Studio shows a quiet "Archive this repo?" suggestion once, under the repo in the line of repos of its area. Spec Studio never archives a repo by itself.
 
 ### Archive a collection
 
@@ -223,7 +223,7 @@ A **chat** is an agent session with no spec, no stage and no skill. Use it to ch
 - A chat that needs you is on top, and it is also in **Now**. The other chats group by day: Today, Yesterday, This week and Earlier. The oldest chats stay behind "N more".
 - Right-click a chat and choose **Archive**. Archived chats fold at the bottom of the list. Spec Studio keeps their data.
 - The tabs of Specs and your own views show only specs.
-- While a chat is selected, the repos that it touched get the bar in the tree.
+- While a chat is selected, each repo that it touched has a short bar in the color of its area. You see it in the open line of repos in Specs.
 - In a chat, `studio new` needs `--home <repo>`, because a chat has more than one repo.
 - The old benches became chats, with their history and their old names.
 

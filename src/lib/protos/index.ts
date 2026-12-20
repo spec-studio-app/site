@@ -12,13 +12,14 @@ const SPEC = 'open-count';
 /** The crew of the empty window, as in CritterParty.swift. */
 const CREW = ['maple', 'gizmo', 'poppy', 'pickle', 'truffle', 'dumpling', 'waffle'];
 
-/** The rail at the left edge of the sidebar: Now with its badge, Specs, Chats and Reviews. */
+/** The rail at the left edge of the sidebar: Now with its badge, Specs, Chats and Reviews, and the usage ring at its foot. */
 function rail(badge = 0, selected: 'now' | 'specs' = 'specs'): string {
 	const place = (name: string, svg: string, on = false, count = 0) =>
 		`<div class="rp-place${on ? ' on' : ''}"><span>${svg}${count ? `<sup>${count}</sup>` : ''}</span>${name}</div>`;
 	return (
 		`<div class="rp-rail">${place('Now', icon.clock, selected === 'now', badge)}${place('Specs', icon.doc, selected === 'specs')}` +
-		`${place('Chats', icon.chat)}${place('Reviews', icon.glasses)}</div>`
+		`${place('Chats', icon.chat)}${place('Reviews', icon.glasses)}` +
+		`<div class="rp-usage"><svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="9" fill="none" stroke="var(--border)" stroke-width="2.5"/><circle cx="11" cy="11" r="9" fill="none" stroke="var(--green)" stroke-width="2.5" stroke-dasharray="21.5 56.5" transform="rotate(-90 11 11)"/></svg>38%</div></div>`
 	);
 }
 
@@ -32,11 +33,11 @@ const specsTabs = () =>
 	`<div class="rp-tabs"><span class="on">Active</span><span>Paused</span><span>Shipped</span><span>Suggested</span></div>` +
 	`<div class="rp-views">${icon.plus}</div>`;
 
-/** A spec row of the sidebar. */
-function specRow(name: string, mood: Parameters<typeof crit>[1], line: string, repo: string, selected = true): string {
+/** A spec row of the sidebar: the critter with the dot of its turn, the name, the repo, the time and the status line. */
+function specRow(name: string, mood: Parameters<typeof crit>[1], line: string, repo: string, time: string, selected = true): string {
 	return (
-		`<div class="rp-specrow${selected ? ' selected' : ''}">${crit(name, mood, 26)}` +
-		`<div><div class="rp-specname"><span class="mono">${esc(name)}</span><span class="rp-chip">${esc(repo)}</span></div>` +
+		`<div class="rp-specrow${selected ? ' selected' : ''}"><span class="rp-face">${crit(name, mood, 26)}<i class="${mood === 'yours' ? 'yellow' : ''}"></i></span>` +
+		`<div style="flex:1;min-width:0"><div class="rp-specname"><span class="mono">${esc(name)}</span><span class="rp-chip">${esc(repo)}</span><span class="rp-time">${time}</span></div>` +
 		`<div class="rp-specline">${line}</div></div></div>`
 	);
 }
@@ -175,7 +176,7 @@ function windowParts(label: string): string {
 		titlebar('Spec Studio') +
 		`<div class="rp-row" style="height:452px">` +
 		`<aside class="rp-sidebar rp-part rp-withrail" style="width:264px">${rail(1)}<div class="rp-sidebody">${viewHead()}${specsTabs()}` +
-		specRow(SPEC, 'yours', '<span class="yellow">Check · Over to you</span>', 'notes') +
+		specRow(SPEC, 'yours', '<span class="yellow">Check · Over to you</span>', 'notes', '2m') +
 		`<div class="rp-none">1 repo&nbsp; ›</div>` +
 		`<div style="flex:1"></div></div>${mark(0, 'Sidebar', 'bottom:56px')}</aside>` +
 		`<div class="rp-col" style="flex:1">` +
