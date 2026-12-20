@@ -13,13 +13,17 @@ const SPEC = 'open-count';
 const CREW = ['maple', 'gizmo', 'poppy', 'pickle', 'truffle', 'dumpling', 'waffle'];
 
 /** The rail at the left edge of the sidebar: Now with its badge, Specs, Chats and Reviews, and the usage ring at its foot. */
-function rail(badge = 0, selected: 'now' | 'specs' = 'specs'): string {
+function rail(badge = 0, selected: 'now' | 'specs' = 'specs', used = true): string {
+	// Before the first read of the usage, the ring is dim and empty.
+	const fill = used
+		? `<circle cx="7" cy="7" r="5.75" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="13.7 36.2" transform="rotate(-90 7 7)"/>`
+		: '';
 	const place = (name: string, svg: string, on = false, count = 0) =>
 		`<div class="rp-place${on ? ' on' : ''}"><span>${svg}${count ? `<sup>${count}</sup>` : ''}</span>${name}</div>`;
 	return (
 		`<div class="rp-rail">${place('Now', icon.clock, selected === 'now', badge)}${place('Specs', icon.doc, selected === 'specs')}` +
 		`${place('Chats', icon.chat)}${place('Reviews', icon.glasses)}` +
-		`<div class="rp-usage"><svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="5.75" fill="none" stroke="var(--border)" stroke-width="2.5"/><circle cx="7" cy="7" r="5.75" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="13.7 36.2" transform="rotate(-90 7 7)"/></svg></div></div>`
+		`<div class="rp-usage"><svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="5.75" fill="none" stroke="var(--border)" stroke-width="2.5"/>${fill}</svg></div></div>`
 	);
 }
 
@@ -53,7 +57,7 @@ function firstOpen(label: string): string {
 	const html =
 		titlebar('Spec Studio') +
 		`<div class="rp-row" style="height:372px">` +
-		`<aside class="rp-sidebar rp-withrail" style="width:236px">${rail(0, 'now')}<div class="rp-sidebody">${viewHead('', 'Now', 'Specs, chats and reviews', '')}<div class="rp-viewrule" style="padding:10px 12px">Add a repo to start.</div><div style="flex:1"></div></div></aside>` +
+		`<aside class="rp-sidebar rp-withrail" style="width:236px">${rail(0, 'now', false)}<div class="rp-sidebody">${viewHead('', 'Now', 'Specs, chats and reviews', '')}<div class="rp-viewrule" style="padding:10px 12px">Add a repo to start.</div><div style="flex:1"></div></div></aside>` +
 		`<main class="rp-empty">` +
 		`<div class="rp-crew"><div class="rp-bubble transient ${hello}">Hello?</div>${crew}</div>` +
 		`<div class="rp-empty-title">Nobody's home yet</div>` +
