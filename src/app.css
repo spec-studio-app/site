@@ -480,10 +480,15 @@ img {
 .rp-chip.yellow { color: var(--yellow); background: color-mix(in srgb, var(--yellow) 14%, transparent); }
 /* The rail of pinned views at the left edge of the sidebar, and the view's list beside it. */
 .rp-withrail { flex-direction: row !important; }
-.rp-rail { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 10px 0; width: 30px; flex: none; border-right: 1px solid var(--border); color: var(--dim); }
-.rp-rail span { position: relative; padding: 3px 5px; border-radius: 6px; }
-.rp-rail .on { background: var(--raised); color: var(--fg); }
-.rp-rail sup { position: absolute; top: -5px; right: -7px; min-width: 14px; height: 14px; border-radius: 7px; background: var(--yellow); color: var(--bg); font-size: 9px; line-height: 14px; text-align: center; font-weight: 700; }
+.rp-rail { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 0; width: 52px; flex: none; border-right: 1px solid var(--border); color: var(--dim); }
+.rp-place { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 46px; padding: 5px 0 4px; border-radius: 7px; font-size: 9.5px; font-weight: 500; }
+.rp-place span { position: relative; display: grid; place-items: center; height: 16px; }
+.rp-place.on { background: var(--raised); color: var(--fg); }
+.rp-place sup { position: absolute; top: -5px; right: -10px; min-width: 14px; height: 14px; border-radius: 7px; background: var(--yellow); color: var(--bg); font-size: 9px; line-height: 14px; text-align: center; font-weight: 700; }
+.rp-tabs { display: flex; justify-content: space-between; padding: 7px 12px 0; border-bottom: 1px solid var(--border); color: var(--dim); font-size: 10.5px; }
+.rp-tabs span { padding-bottom: 6px; border-bottom: 2px solid transparent; }
+.rp-tabs .on { color: var(--fg); font-weight: 600; border-bottom-color: var(--accent); }
+.rp-views { padding: 8px 14px 6px; color: var(--faint); }
 .rp-sidebody { display: flex; flex-direction: column; flex: 1; min-width: 0; }
 .rp-viewhead { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px 8px; border-top: 2px solid var(--accent); border-bottom: 1px solid var(--border); }
 .rp-viewname { font-size: 12.5px; font-weight: 600; color: var(--fg); }
@@ -631,7 +636,7 @@ img {
 .rp-card.rp-swap { display: grid; }
 .rp-specname { white-space: nowrap; }
 
-.rp-none { padding: 2px 14px 8px 36px; color: var(--faint); font-size: 12px; }
+.rp-none { padding: 4px 14px; color: var(--faint); font-size: 12px; }
 .rp-pairrow { display: flex; align-items: center; gap: 8px; }
 .rp-pairrow .rp-btn.small { margin-top: 8px; }
 .rp-pairrow .rp-spinner { margin-top: 8px; }
