@@ -12,25 +12,36 @@ const SPEC = 'open-count';
 /** The crew of the empty window, as in CritterParty.swift. */
 const CREW = ['maple', 'gizmo', 'poppy', 'pickle', 'truffle', 'dumpling', 'waffle'];
 
-/** The rail of pinned views at the left edge of the sidebar: Chats (first, as the app opens on it), All, Priority with its badge, Shipped, and ＋. */
-function rail(badge = 0, selected: 'chats' | 'all' = 'all'): string {
+/** The rail at the left edge of the sidebar: Now with its badge, Specs, Chats and Reviews, and the usage ring at its foot. */
+function rail(badge = 0, selected: 'now' | 'specs' = 'specs', used = true): string {
+	// Before the first read of the usage, the ring is dim and empty.
+	const fill = used
+		? `<circle cx="7" cy="7" r="5.75" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="13.7 36.2" transform="rotate(-90 7 7)"/>`
+		: '';
+	const place = (name: string, svg: string, on = false, count = 0) =>
+		`<div class="rp-place${on ? ' on' : ''}"><span>${svg}${count ? `<sup>${count}</sup>` : ''}</span>${name}</div>`;
 	return (
-		`<div class="rp-rail"><span${selected === 'chats' ? ' class="on"' : ''}>${icon.chat}</span>` +
-		`<span${selected === 'all' ? ' class="on"' : ''}>${icon.folder}</span>` +
-		`<span>${icon.bolt}${badge ? `<sup>${badge}</sup>` : ''}</span><span>${icon.party}</span><span>${icon.plus}</span></div>`
+		`<div class="rp-rail">${place('Now', icon.clock, selected === 'now', badge)}${place('Specs', icon.doc, selected === 'specs')}` +
+		`${place('Chats', icon.chat)}${place('Reviews', icon.glasses)}` +
+		`<div class="rp-usage"><svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="5.75" fill="none" stroke="var(--border)" stroke-width="2.5"/>${fill}</svg></div></div>`
 	);
 }
 
-/** The head of the sidebar, as in the app: the view's name, its rule as a dim line under it, and "⋯". */
-const viewHead = (moreClass = '', name = 'All', rule = 'Every open spec', action = '⋯') =>
+/** The head of the sidebar, as in the app: the name of the place, a dim line under it, and "⋯" in Specs. */
+const viewHead = (moreClass = '', name = 'Specs', rule = 'Active, by area', action = '⋯') =>
 	`<div class="rp-viewhead"><div><div class="rp-viewname">${name}</div><div class="rp-viewrule">${rule}</div></div>` +
 	`<span class="rp-more ${moreClass}">${action}</span></div>`;
 
-/** A spec row of the sidebar. */
-function specRow(name: string, mood: Parameters<typeof crit>[1], line: string, selected = true): string {
+/** The tabs of Specs, with Active on, and the row of view icons: only ＋ with no view. */
+const specsTabs = () =>
+	`<div class="rp-tabs"><span class="on">Active</span><span>Paused</span><span>Shipped</span><span>Suggested</span></div>` +
+	`<div class="rp-views">${icon.plus}</div>`;
+
+/** A spec row of the sidebar: the critter with the dot of its turn, the name, the repo, the time and the status line. */
+function specRow(name: string, mood: Parameters<typeof crit>[1], line: string, repo: string, time: string, selected = true): string {
 	return (
-		`<div class="rp-specrow${selected ? ' selected' : ''}">${crit(name, mood, 26)}` +
-		`<div><div class="rp-specname"><span class="mono">${esc(name)}</span><span class="rp-chip">Autopilot</span></div>` +
+		`<div class="rp-specrow${selected ? ' selected' : ''}"><span class="rp-face">${crit(name, mood, 26)}<i class="${mood === 'yours' ? 'yellow' : ''}"></i></span>` +
+		`<div style="flex:1;min-width:0"><div class="rp-specname"><span class="mono">${esc(name)}</span><span class="rp-chip">${esc(repo)}</span><span class="rp-time">${time}</span></div>` +
 		`<div class="rp-specline">${line}</div></div></div>`
 	);
 }
@@ -46,7 +57,7 @@ function firstOpen(label: string): string {
 	const html =
 		titlebar('Spec Studio') +
 		`<div class="rp-row" style="height:372px">` +
-		`<aside class="rp-sidebar rp-withrail" style="width:236px">${rail(0, 'chats')}<div class="rp-sidebody">${viewHead('rp-newchat', 'Chats', 'Every repo, no owner', 'New chat')}<div class="rp-viewrule" style="padding:10px 12px">No chats yet</div><div style="flex:1"></div></div></aside>` +
+		`<aside class="rp-sidebar rp-withrail" style="width:236px">${rail(0, 'now', false)}<div class="rp-sidebody">${viewHead('', 'Now', 'Specs, chats and reviews', '')}<div class="rp-viewrule" style="padding:10px 12px">Add a repo to start.</div><div style="flex:1"></div></div></aside>` +
 		`<main class="rp-empty">` +
 		`<div class="rp-crew"><div class="rp-bubble transient ${hello}">Hello?</div>${crew}</div>` +
 		`<div class="rp-empty-title">Nobody's home yet</div>` +
@@ -63,7 +74,7 @@ function firstOpen(label: string): string {
 	return r.svg(720, 400, label, html, 'rp-window');
 }
 
-/** The Repos panel: the repo appears, with no spec yet. */
+/** Specs after Add a Repo: the repo is in the line of repos, with no spec yet. */
 function repoAdded(label: string): string {
 	const r = new Replica('repo-added', 9);
 	const repo = r.at(0.22);
@@ -72,8 +83,8 @@ function repoAdded(label: string): string {
 		titlebar('Spec Studio') +
 		`<aside class="rp-sidebar rp-withrail" style="height:302px">${rail()}<div class="rp-sidebody">` +
 		viewHead(press) +
-		// As in the app (0.11): a repo with no spec folds into one line of the All view.
-		`<div class="rp-none ${repo}">+ 1 quiet repo</div>` +
+		specsTabs() +
+		`<div class="${repo}"><div class="rp-none">Nothing active here</div><div class="rp-none">1 repo&nbsp; ›</div></div>` +
 		`<div style="flex:1"></div></div></aside>`;
 	return r.svg(320, 330, label, html, 'rp-window');
 }
@@ -168,9 +179,9 @@ function windowParts(label: string): string {
 	const html =
 		titlebar('Spec Studio') +
 		`<div class="rp-row" style="height:452px">` +
-		`<aside class="rp-sidebar rp-part rp-withrail" style="width:240px">${rail(1)}<div class="rp-sidebody">${viewHead()}` +
-		`<div class="rp-repo">${icon.chevron}${icon.folder}<span>notes</span><em>${icon.chat}${icon.plus}</em></div>` +
-		specRow(SPEC, 'yours', '<span class="yellow">Check · Over to you</span>') +
+		`<aside class="rp-sidebar rp-part rp-withrail" style="width:264px">${rail(1)}<div class="rp-sidebody">${viewHead()}${specsTabs()}` +
+		specRow(SPEC, 'yours', '<span class="yellow">Check · Over to you</span>', 'notes', '2m') +
+		`<div class="rp-none">1 repo&nbsp; ›</div>` +
 		`<div style="flex:1"></div></div>${mark(0, 'Sidebar', 'bottom:56px')}</aside>` +
 		`<div class="rp-col" style="flex:1">` +
 		`<div class="rp-part">` +
@@ -179,7 +190,7 @@ function windowParts(label: string): string {
 		`<div class="rp-banner"><span class="yellow">${icon.person}</span><div><div class="rp-banner-head yellow">Over to you</div><div class="rp-banner-note">Ready for your review.</div></div></div>` +
 		`${mark(1, 'Status strip', 'left:auto;right:30px;bottom:22px;transform:none')}</div>` +
 		`<div class="rp-row" style="flex:1;min-height:0;border-top:1px solid var(--border)">` +
-		`<section class="rp-reader rp-part" style="width:420px"><div class="rp-panehead">${icon.expand}<b>Check</b><span style="flex:1"></span>${icon.lines}</div>` +
+		`<section class="rp-reader rp-part" style="width:410px"><div class="rp-panehead">${icon.expand}<b>Check</b><span style="flex:1"></span>${icon.lines}</div>` +
 		`<div class="rp-pad"><div class="rp-subhead">Self review</div>` +
 		reviewRound('Re-check', 2, 5, 'No issues found.') +
 		reviewRound('Full pass', 1, 5, '2 findings: 1 important, 1 nit. No candidate was ignored.') +

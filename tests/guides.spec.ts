@@ -77,7 +77,7 @@ test('Get started goes from the requirements to a first spec, with a screenshot 
 test('the app guide explains the stages, the modes, the self review, the panels and the CLI', async ({ page }) => {
 	await page.goto('./guides/app/');
 	const h2 = await headings(page);
-	for (const name of ['The five stages', 'The three modes', 'The self review', 'The shell panel', 'The sidebar: views', 'Settings', 'The studio command']) {
+	for (const name of ['The five stages', 'The three modes', 'The self review', 'The shell panel', 'The sidebar', 'Settings', 'The studio command']) {
 		expect(h2).toContain(name);
 	}
 	expect(await headings(page, 'h3')).toEqual(expect.arrayContaining(['Autopilot', 'Guided', 'Loop']));
@@ -265,16 +265,17 @@ test('the app guide has chats, linked repos, references, token spend and the har
 	await expect(guide).toContainText('Review voters');
 });
 
-// specs/video-0-8 R6.S4: the views as they are in 0.11, and chats in place of benches and desks.
-test('the guides name the All view, keep the Priority view and say chat, not bench or desk', async ({ page }) => {
+// specs/fitted-sidebar R10.S1: the four places and the tabs, and no word of the old rail. Chats in place of benches and desks.
+test('the guides name the four places and the tabs, and say chat, not bench or desk', async ({ page }) => {
 	const app = readFileSync(new URL('../src/guides/app.md', import.meta.url), 'utf8');
-	expect(app).toContain('**Chats** is the first view, above All');
-	expect(app).not.toContain('**All** (the default)');
-	expect(app).not.toContain('**Active** (the default)');
-	expect(app).not.toContain('Priority panel');
+	for (const place of ['**Now** (⌃⌘1)', '**Specs** (⌃⌘2)', '**Chats** (⌃⌘3)', '**Reviews** (⌃⌘4)']) expect(app).toContain(place);
+	for (const tab of ['**Active** and **Paused**', '**Shipped** shows', '**Suggested** shows']) expect(app).toContain(tab);
+	const start = readFileSync(new URL('../src/guides/get-started.md', import.meta.url), 'utf8');
+	for (const old of ['All view', '**All**', 'Priority', 'Suggestions view', 'Built-in views', 'quiet repo', 'rail of pinned views']) {
+		expect(app, old).not.toContain(old);
+		expect(start, old).not.toContain(old);
+	}
 	expect(app).not.toMatch(/backend plugin/i);
-	expect(app).toContain('**Priority** shows');
-	expect(app).toContain('no empty-state block');
 	expect(app).not.toMatch(/\bdesks?\b/);
 	// The relay's Temporal workflows keep the type deskWorkflow: the only "desk" left.
 	const relay = readFileSync(new URL('../src/guides/relay.md', import.meta.url), 'utf8');
