@@ -181,7 +181,7 @@ studio specs --collection "Shared lists"
 studio wait share-a-list --on sync-lists
 ```
 
-**When you update from an older version,** your own views keep their icons, their folders and their order. Chats, Reviews, Suggestions, All, Priority and Shipped were views before: they are places and tabs now. When you changed the rule of Priority or Shipped, it stays as a view of yours.
+**When you update from an older version,** your own views keep their icons, their folders and their order. The lists that Spec Studio made for you are places and tabs now, not views. When you changed the rule of such a list, it stays as a view of yours.
 
 If you used projects before, Spec Studio makes a collection of each project the first time it starts, with the same specs and the color of its area. The status, the dates, the milestones and the updates go to a backup in the built-in store. For one release, `studio project` still works as `studio collection`.
 

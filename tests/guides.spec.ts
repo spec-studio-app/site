@@ -271,7 +271,7 @@ test('the guides name the four places and the tabs, and say chat, not bench or d
 	for (const place of ['**Now** (⌃⌘1)', '**Specs** (⌃⌘2)', '**Chats** (⌃⌘3)', '**Reviews** (⌃⌘4)']) expect(app).toContain(place);
 	for (const tab of ['**Active** and **Paused**', '**Shipped** shows', '**Suggested** shows']) expect(app).toContain(tab);
 	const start = readFileSync(new URL('../src/guides/get-started.md', import.meta.url), 'utf8');
-	for (const old of ['All view', 'Priority view', 'Priority panel', 'Suggestions view', 'Built-in views', 'quiet repo', 'rail of pinned views']) {
+	for (const old of ['All view', '**All**', 'Priority', 'Suggestions view', 'Built-in views', 'quiet repo', 'rail of pinned views']) {
 		expect(app, old).not.toContain(old);
 		expect(start, old).not.toContain(old);
 	}
