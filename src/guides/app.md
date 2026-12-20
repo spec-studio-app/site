@@ -80,7 +80,7 @@ A **view** is a named rule over your specs. The sidebar shows one view at a time
 - **The status of a spec.** A spec is Shipped after Review: its pull requests merged, and deployed when the repo needs a deploy step. A merged spec that waits for its deploy is still Active. A spec of an archived repo is Archived. A paused spec is Paused. All the other specs are Active.
 - **Built-in views.** **Chats** is the first view, above All, and the app opens on it. It lists your chats. **All** shows every open spec: the active, the paused and the archived ones. Its rule is fixed. **Priority** shows the active specs that need you first. **Shipped** shows the shipped specs, newest first. You can move and unpin a built-in view, but you cannot delete it. All, Priority and Shipped show no empty-state block; an empty Chats view says "No chats yet", with **New chat**.
 - **An empty view.** A view of your own with no matching spec says why it is empty, with **Add Specs…**, **Show Shipped** (for this visit only) or **Edit Rule**.
-- **The rail.** The pinned views are a slim rail at the left edge of the sidebar: the built-in views (Chats first, then All, Priority and Shipped), a line, your views, then **＋**. Each button has a badge with the number of its specs that need you; the Chats badge counts the chats that need you. The Priority and Chats badges are yellow. ⌃⌘1 to ⌃⌘9 choose the first nine pins. The rail scrolls when it holds more views than fit.
+- **The rail.** The pinned views are a slim rail at the left edge of the sidebar: the built-in views (Chats first, then Reviews, Suggestions, All, Priority and Shipped), a line, your views, then **＋**. Each button has a badge with the number of its specs that need you; the Chats badge counts the chats that need you, the Reviews badge counts the pull request reviews that wait for you, and the Suggestions badge counts the new suggestions. The Priority, Chats, Reviews and Suggestions badges are yellow. ⌃⌘1 to ⌃⌘9 choose the first nine pins. The rail scrolls when it holds more views than fit.
 - **Edit the rule.** Press ⌘E, or choose **⋯ › Edit Rule**. The editor opens over the list, with each value as a token. Click a token to turn it on or off: the list under the editor changes at once, with a count such as "2 specs match". **Save** keeps the change. **Done** or Esc closes the editor, and asks first when you changed the rule. **Save as…** makes a new view with the rule.
 - **A new view.** Click **＋** at the end of the rail. The editor starts with the rule of the current view, and has a name, an icon and **Pin to the sidebar** (on by default).
 - **The menu of a pin.** Right-click a rail button for **Edit Rule**, **Rename**, **Icon and Color**, **Duplicate**, **Move Up**, **Move Down**, **Unpin**, **Manage Views…** and **Delete View**. Drag a button to change the order.
@@ -89,6 +89,32 @@ A **view** is a named rule over your specs. The sidebar shows one view at a time
 - **Calm areas.** In a view that groups by area, the repos with no matching spec fold into one line at the end of their area, for example "+ 4 quiet repos". Click it to show them, or to start a spec. In the All view, an area with no open spec starts open, with the line "Nothing open here". In the other views, an area with no matching spec starts folded. An area with a spec that needs you is always open.
 
 `studio view list`, `studio view new "Hot" --needs-you`, `studio view show "Hot"` and `studio specs --view "Hot"` work with the views in a terminal. Run `studio view --help` for all the options.
+
+## Suggestions from shipped specs
+
+After a spec ships, Spec Studio looks at its sessions in the background: the commands that failed, the findings, and what you corrected. When the same problem can cost the next session time, it makes a suggestion. The spec itself shows nothing new, and a spec that shipped before you had this version is not analyzed.
+
+Click the light bulb in the rail to open the **Suggestions** view. The problem that occurred in the most specs is first. Each row shows the kind of the solution, its level and the number of specs:
+
+- **New skill** or **New hook**: a file that an agent session reads or runs.
+- **Change a skill**, **Change a hook** or **Change a rule**: a better text in a file that is there already. A rule is in a file such as `AGENTS.md`.
+- **Remove a skill** or **Remove a hook**: one that does harm now.
+- **For you**: a setting on your Mac that only you can change. The page names the file and the line.
+- **The level** is one repo, or all your repos. The agent decides it, and the page shows the reason.
+
+Click a row to read the full text of the solution, the evidence with a link to each spec, and where the files go. A hook also shows its test: which commands it refuses and which it lets through, in Claude Code, Codex and Antigravity. A hook whose test fails cannot be added.
+
+You only read in the view. To act on a suggestion, use the session at the right of the page. It is one session for all suggestions, and it starts or continues when you open the view. When there are new suggestions, it asks which ones get a spec. When nothing is new, it asks nothing.
+
+- **One repo.** For each suggestion that you choose, the session starts a spec in that repo, with the problem, the evidence and the solution in its description. It is a normal spec: it stops for your approval and opens its own pull request. The row shows **In a spec**, and the page links to it. When the spec ships, the suggestion moves to **Added**. When you delete the spec, the suggestion is open again.
+- **All your repos.** There is no pull request to review, so the session asks **Add** or **Dismiss**. After **Add** it writes the files into your home folder.
+- **For you.** The session explains the setting, and only you change it.
+
+You can also type what you want, for example "make the hook a warning", "dismiss the last one", "put it in all my repos" or "try the failed analysis again". A dismissed suggestion does not come back by itself: tell the session to restore it. If the problem of an added suggestion occurs in a later spec, it is open again, with the mark **Came back**.
+
+In Codex, a new hook runs only after you trust it with `/hooks`.
+
+The analysis uses tokens of your default agent, and it waits while the review budget is used. To stop it, turn off **Look for suggestions when a spec ships** in Settings > General.
 
 ## The usage ring
 
@@ -178,7 +204,7 @@ A **chat** is an agent session with no spec, no stage and no skill. Use it to ch
 - A row shows a bar in the color of the area, the state icon, the title and the repos that the chat touched. The agent gives the title from the topic. Right-click a chat to **Rename** it.
 - A chat that needs you is on top, and it counts on the Chats icon. The other chats group by day: Today, Yesterday, This week and Earlier. The oldest chats stay behind "N more".
 - Right-click a chat and choose **Archive**. Archived chats fold at the bottom of the list. Spec Studio keeps their data.
-- **All** and the other views show only specs.
+- **All**, **Priority**, **Shipped** and your own views show only specs.
 - While a chat is selected, the repos that it touched get the bar in the tree.
 - In a chat, `studio new` needs `--home <repo>`, because a chat has more than one repo.
 - The old benches became chats, with their history and their old names.
