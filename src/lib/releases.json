@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.16.1",
+    "date": "2026-12-19",
+    "notes": "Suggestions: after a spec ships, Spec Studio looks at its sessions in the background and finds problems that can occur again. The new Suggestions view (the light bulb) lists them, the most frequent first. Each one has the evidence, the level (one repo or all your repos) and the proposed skill, hook or rule.\n\nYou browse at the left, and one session at the right asks which suggestions get a spec. Each one that you choose becomes a normal spec with its own PR. When the spec ships, the suggestion moves to Added. If the problem occurs again later, it comes back.\n\nA hook is tested for Claude Code, Codex and Antigravity before you see it, and again before it is written. Codex runs a new or changed hook only after you trust it with /hooks.\n\nSuggestions has the key \u2303\u23183. All, Priority and Shipped move to \u2303\u23184, \u2303\u23185 and \u2303\u23186. You can turn the analysis off in Settings.",
+    "dmg": "Spec-Studio-0.16.1.dmg"
+  },
+  {
     "version": "0.16.0",
     "date": "2026-12-19",
     "notes": "Labels on the view rail: point at an icon, and a small label shows next to it almost at once. It has the name of the view, its shortcut, and one quiet line: how many specs need you, or the rule of the view. Move to the next icon, and its label shows with no wait.\n\nThe \"+\" button and the usage ring have labels too. The label of the ring shows the percent of each harness; a click still shows all limits.\n\nThe labels have the colors of your theme. They go away when you click, drag or scroll, and they never take a click.",

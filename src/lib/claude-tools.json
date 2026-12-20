@@ -1,5 +1,5 @@
 {
-	"app": "0.16.0",
+	"app": "0.16.1",
 	"relay": "0.10.0",
 	"commands": [
 		"agent",
@@ -41,6 +41,7 @@
 		"specs",
 		"start",
 		"status",
+		"suggestion",
 		"triage",
 		"turn",
 		"usage",
