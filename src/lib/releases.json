@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.17.0",
+    "date": "2026-12-20",
+    "notes": "A new sidebar. The rail has four named places: Now, Specs, Chats and Reviews.\n\nNow lists everything that needs you in one list: specs, chats and pull request reviews. Your other active specs follow it: Working, Idle and Napping. The app opens on Now, and its badge has the same number as the window's header.\n\nSpecs has the tabs Active, Paused, Shipped and Suggested. Each area is one list, with the repo on each row, and a line such as \"7 repos\" at its end: click it for the repos of the area. Your own views are a row of icons under the tabs, with their colors, folders and order. Every row has the same form: a critter, the name, the time and a status line.\n\nKeys: \u2303\u23181 to \u2303\u23184 open Now, Specs, Chats and Reviews. \u2303\u23185 to \u2303\u23189 open your first five views. All, Priority, Shipped, Chats, Reviews and Suggestions are not views now: studio view lists only your own views, and an old name says where its content is.\n\nBeta track: \"Spec Studio Beta\" is a second app that runs beside Spec Studio, with its own data, settings and icon. Install it with brew install --cask spec-studio-app/tap/spec-studio@beta.",
+    "dmg": "Spec-Studio-0.17.0.dmg"
+  },
+  {
     "version": "0.16.1",
     "date": "2026-12-19",
     "notes": "Suggestions: after a spec ships, Spec Studio looks at its sessions in the background and finds problems that can occur again. The new Suggestions view (the light bulb) lists them, the most frequent first. Each one has the evidence, the level (one repo or all your repos) and the proposed skill, hook or rule.\n\nYou browse at the left, and one session at the right asks which suggestions get a spec. Each one that you choose becomes a normal spec with its own PR. When the spec ships, the suggestion moves to Added. If the problem occurs again later, it comes back.\n\nA hook is tested for Claude Code, Codex and Antigravity before you see it, and again before it is written. Codex runs a new or changed hook only after you trust it with /hooks.\n\nSuggestions has the key \u2303\u23183. All, Priority and Shipped move to \u2303\u23184, \u2303\u23185 and \u2303\u23186. You can turn the analysis off in Settings.",
