@@ -87,10 +87,10 @@ Each row has the same form: a critter with a dot for its turn, the name, the tim
 
 A row moves to another group when its state changes, and it stays in the list until its work ends. While the pointer is over the list, the rows hold still.
 
-- **Needs you**: a session that waits for you, a chat with an answer that you did not see, a review on your turn, or a pull request that changed after you posted your review.
+- **Needs you**: a session that waits for you, a spec or a chat with a finished answer that you did not see, a review on your turn, or a pull request that changed after you posted your review.
 - **Working**: the agent works.
-- **Idle**: the agent finished, and you saw it. A review that you posted is here while it waits for the author.
-- **Napping**: no session runs, for example after you start the app again. This group starts closed, as one line with its count. Click the line to open it.
+- **Idle**: the agent finished, and you saw it, or the session waits for a command that still runs. A review that you posted is here while it waits for the author.
+- **Napping**: no session runs, for example a chat after you start the app again. This group starts closed, as one line with its count. Click the line to open it.
 
 A spec leaves the list when you pause it, it ships, or you archive its repo. A chat leaves when you archive it. A review leaves when its pull request is merged or closed, or when you ask its session to close the review.
 
