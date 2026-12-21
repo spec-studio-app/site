@@ -8,7 +8,7 @@ order: 2
 
 The window has four parts:
 
-- **The sidebar** on the left: your specs, your chats and your reviews. The rail at its left edge has four places: Now, Specs, Chats and Reviews.
+- **The sidebar** on the left: your specs, your chats and your reviews. The rail at its left edge has four places: Priority, Specs, Chats and Reviews.
 - **The agent session** of the selected spec, a real terminal that runs the agent (`claude` in Claude Code). You talk to the agent here. Its header shows the harness name.
 - **The reader**: the spec and its concept, the plan, the build, the check, the result and the review, the changes and the activity of the spec. A stage with two documents shows them as tabs in the reader's header: **Spec · Concept**, **Check · CI** and **Result · Review**. ⌃Tab switches the tab. The agent points the reader at what is new.
 - **The status strip** at the top: the stage, whose turn it is, and the note that the agent sets, for example "Ready for your review."
@@ -76,12 +76,23 @@ Each spec has a shell beside its agent session, in the spec's worktree. Use it t
 
 The rail at the left edge has four places. They are always there, in this order:
 
-- **Now** (⌃⌘1): everything that needs you, in one list: specs, chats and pull request reviews. Under it are your other active specs: Working, Idle and Napping. The app opens on Now. The yellow badge is the number of rows that need you, and the header of the window shows the same number.
+- **Priority** (⌃⌘1): everything that is open, in one list: specs, chats and pull request reviews. The rows that need you are at the top, then Working, Idle and [Napping](#priority). The app opens on Priority. The yellow badge is the number of rows that need you, and the header of the window shows the same number.
 - **Specs** (⌃⌘2): all your specs, in four tabs. It opens on the tab or the view that you used last.
 - **Chats** (⌃⌘3): your [chats](#chats).
 - **Reviews** (⌃⌘4): the pull requests of teammates that you review.
 
 Each row has the same form: a critter with a dot for its turn, the name, the time, and a status line. The line is yellow when the row needs you. The line of a spec starts with its stage, for example "Check · Over to you". A chat has a bubble at the start of its line, a review has glasses, and a suggestion has a light bulb. Point to a spec's row to see its title, its turn and the spec that it waits for.
+
+### Priority
+
+A row moves to another group when its state changes, and it stays in the list until its work ends. While the pointer is over the list, the rows hold still.
+
+- **Needs you**: a session that waits for you, a chat with an answer that you did not see, a review on your turn, or a pull request that changed after you posted your review.
+- **Working**: the agent works.
+- **Idle**: the agent finished, and you saw it. A review that you posted is here while it waits for the author.
+- **Napping**: no session runs, for example after you start the app again. This group starts closed, as one line with its count. Click the line to open it.
+
+A spec leaves the list when you pause it, it ships, or you archive its repo. A chat leaves when you archive it. A review leaves when its pull request is merged or closed, or when you ask its session to close the review.
 
 ### The tabs of Specs
 
@@ -159,7 +170,7 @@ An **area** is a group of repos, for example all the repos of one client. A repo
 - When you add a repo, Spec Studio can suggest an area: an area with the same GitHub owner, the same parent folder, or shared specs. The suggestion is under the repo. A repo with no area is in the last line of repos, below the areas: click that line (it has a dot), then **Add** or **Dismiss**. Spec Studio never moves a repo by itself.
 - A view can show one or more areas only: choose them in the **Areas** row of its rule. A notification names the area of its spec.
 
-![The sidebar on Specs: the rail with Now, its badge, Specs, Chats and Reviews, the header "Specs" with "Active, by area", the tabs Active, Paused, Shipped and Suggested, a row of view icons, then three areas. Each spec has a critter, its repo, the time and a status line such as "Check · Over to you". Each area ends with a line such as "5 repos".](shot:areas-sidebar "Specs: the four tabs, the icons of your views, then the specs of each area.")
+![The sidebar on Specs: the rail with Priority, its badge, Specs, Chats and Reviews, the header "Specs" with "Active, by area", the tabs Active, Paused, Shipped and Suggested, a row of view icons, then three areas. Each spec has a critter, its repo, the time and a status line such as "Check · Over to you". Each area ends with a line such as "5 repos".](shot:areas-sidebar "Specs: the four tabs, the icons of your views, then the specs of each area.")
 
 A **collection** is a set of specs from any repo and any area, open or shipped. A spec can be in many collections. A collection has a name, a color, an optional description and an optional link, for example to a Linear project. It has no status and no dates: it is not a second tracker.
 
@@ -191,7 +202,7 @@ Pause a spec when it must wait, for example for an API that is not ready. A paus
 
 - Pick **Pause…** in the context menu of the spec, or in its header. You can type a reason. In a terminal, run `studio pause --note "Waiting for the API"`. Add `--spec <slug>` outside the session of the spec.
 - The session of the spec stops at the next safe point. The worktree, the branch, the pull requests, the documents and the history stay. The spec keeps its stage and its status.
-- A paused spec never counts as "needs you". It is not in Now, in its badge, in the area badge, the Dock badge or a notification. Autopilot does not move it, and it does not start when you open the app.
+- A paused spec never counts as "needs you". It is not in Priority, in its badge, in the area badge, the Dock badge or a notification. Autopilot does not move it, and it does not start when you open the app.
 - A paused spec shows dimmed in the tab **Paused** and in a view whose rule has **Paused**. You can still open it and read it. Its terminal shows the last screen and a **Resume** button.
 - Messages from the relay wait in the inbox of the spec. The MCP client gets the answer "The spec is paused", with the reason.
 - Choose **Resume** in the menu, in the header or in the terminal, or run `studio resume`. The session starts again, and the app types the messages that came while the spec was paused.
@@ -220,7 +231,7 @@ A **chat** is an agent session with no spec, no stage and no skill. Use it to ch
 - Click **New chat** in the header, or press ⌥⌘N (**Session > New Chat**).
 - A chat has no owner. It can work in every repo, and it starts with each repo that is not archived.
 - A row shows the critter of the chat, the title, the state, and the repos that the chat touched, for example "Asked you a question · notes". The agent gives the title from the topic. Right-click a chat to **Rename** it.
-- A chat that needs you is on top, and it is also in **Now**. The other chats group by day: Today, Yesterday, This week and Earlier. The oldest chats stay behind "N more".
+- A chat that needs you is on top. Each chat that you did not archive is also in **Priority**. The other chats group by day: Today, Yesterday, This week and Earlier. The oldest chats stay behind "N more".
 - Right-click a chat and choose **Archive**. Archived chats fold at the bottom of the list. Spec Studio keeps their data.
 - The tabs of Specs and your own views show only specs.
 - While a chat is selected, each repo that it touched has a short bar in the color of its area. You see it in the open line of repos in Specs.
