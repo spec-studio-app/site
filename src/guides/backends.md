@@ -299,6 +299,8 @@ A setting that is missing or not valid stops the start. The message names the se
 | `TASK_QUEUE` | no | The task queue of the plugin-temporal workflows. Default `relay-<DEPLOY_ID>`. The relay config uses `<TASK_QUEUE>-config`. |
 | `BUCKET_ENDPOINT`, `BUCKET_NAME`, `BUCKET_ACCESS_KEY`, `BUCKET_SECRET_KEY` | no | The attachment bucket. Set all four, or none. |
 | `BUCKET_REGION` | no | The bucket region. Default `auto` (R2). |
+| `APNS_KEY`, `APNS_KEY_ID`, `APNS_TEAM_ID` | no | The key for the notifications of the iPhone app: the text of the `.p8` file (`\n` is permitted for a line break), its key ID, and the ID of the Apple developer team. Set all three, or none. |
+| `APNS_TOPIC` | no | The bundle ID of the iPhone app. Default `io.loomis.specstudio`. |
 | `ATTACHMENT_MAX_BYTES` | no | The largest attachment. Default 10485760 (10 MB). |
 | `UI_ORIGIN` | no | The origin of the Temporal Web UI for the codec endpoints (plugin-temporal). |
 | `EXTRA_REDIRECT_URIS` | no | Comma-separated OAuth redirect URIs, besides the claude.ai and claude.com callbacks and loopback addresses. |
