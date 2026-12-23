@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.19.3",
+    "date": "2026-12-22",
+    "notes": "The iPhone no longer keeps old rows in Needs you: the Mac now tells the relay that a spec is gone when only a leftover folder (reviews/, relay/) stays, and when its repo was removed from Spec Studio (#117).",
+    "dmg": "Spec-Studio-0.19.3.dmg"
+  },
+  {
     "version": "0.19.2",
     "date": "2026-12-22",
     "notes": "Questions open on the first try\n\n- A session no longer adds previews to the options of a question, which Claude Code refuses. It shows the mockups in its reply first, and then asks. This holds for specs and chats.\n- The self review reads findings that lack a field without an error.",
