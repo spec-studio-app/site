@@ -196,6 +196,18 @@ studio wait share-a-list --on sync-lists
 
 If you used projects before, Spec Studio makes a collection of each project the first time it starts, with the same specs and the color of its area. The status, the dates, the milestones and the updates go to a backup in the built-in store. For one release, `studio project` still works as `studio collection`.
 
+### Nap a row
+
+Nap stops the session of a row that you do not need now, and keeps the row open. Each running session uses memory, and a spec at a gate stays in **Needs you** until you answer. A nap changes both.
+
+- Pick **Nap** in the context menu of a spec, a chat or a review, or in the **Spec** menu for the selected row. In ⌘K, type "nap".
+- A quiet session stops at once. When Claude works, the app asks first: "Claude is working. Nap now?".
+- The row moves to **Napping** and leaves **Needs you** and the Dock badge. The spec keeps its stage, its status, its worktree and its pull requests.
+- Select the row to wake it. The same conversation continues. Until then the row naps, also after you open the app again.
+- In a terminal, run `studio nap --spec <slug>` or `studio nap --chat <id>`. A session that works naps at the end of its turn. Add `--now` to stop it at once. You can also tell Claude: "Push it, then take a nap."
+
+Use a pause in place of a nap when a spec must wait for something: a paused spec does not start when you select it.
+
 ### Pause a spec
 
 Pause a spec when it must wait, for example for an API that is not ready. A pause deletes nothing.
