@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.19.0",
+    "date": "2026-12-22",
+    "notes": "Spec Studio for iPhone\n\n- Settings > Remote Relay > iPhones pairs an iPhone with a code. The list shows each paired phone, with a Remove button.\n- The iPhone app shows a priority inbox of your specs and a thread for each spec.\n- Chat goes both ways: answer questions and permission prompts from the phone, and send text, a photo or a file.\n- Push notifications and a Home Screen widget show what needs you.\n- The iPhone app needs relay 0.11.0 or later.",
+    "dmg": "Spec-Studio-0.19.0.dmg"
+  },
+  {
     "version": "0.18.0",
     "date": "2026-12-20",
     "notes": "Search and commands on \u2318K\n\n- \u2318K opens one panel that finds specs in all repos (shipped too), chats, PR reviews, suggestions, views and every menu command, each command with its key.\n- The empty field shows your recent items, then the commands.\n- Enter opens the item and shows its row in the sidebar, or runs the command. Esc closes the panel.\n- With Vim keys on, \u2193 moves into the list, where j and k move the selection.\n- Clear Terminal moves from \u2318K to \u21e7\u2318K (Edit menu).",
