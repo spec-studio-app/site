@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.19.4",
+    "date": "2026-12-23",
+    "notes": "Nap a row\n\n- Each spec, chat and review has \"Nap\" in its right-click menu, in the Spec menu and in \u2318K. It stops the session now, keeps the conversation, and moves the row to Napping. The row leaves Needs you, also after a restart of the app. A select wakes it.\n- The app asks first only when the agent works or a background command runs.\n- `studio nap` naps a spec or a chat at the end of its turn, so you can say \"Push it, then take a nap.\" It waits at most 30 minutes for a background command. `--now` stops the session at once.\n- Suggestions have their own place, Ideas, in the rail.",
+    "dmg": "Spec-Studio-0.19.4.dmg"
+  },
+  {
     "version": "0.19.3",
     "date": "2026-12-22",
     "notes": "The iPhone no longer keeps old rows in Needs you: the Mac now tells the relay that a spec is gone when only a leftover folder (reviews/, relay/) stays, and when its repo was removed from Spec Studio (#117).",
