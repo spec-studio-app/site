@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.19.1",
+    "date": "2026-12-22",
+    "notes": "Priority shows everything that is open\n\nNow has the new name Priority. It shows each open spec, chat and review in four groups: Needs you, Working, Idle and Napping. A row stays in the list while you work with it, and leaves only when its work ends: an archived chat, a merged or closed PR, a paused spec. Napping starts as one closed line.",
+    "dmg": "Spec-Studio-0.19.1.dmg"
+  },
+  {
     "version": "0.19.0",
     "date": "2026-12-22",
     "notes": "Spec Studio for iPhone\n\n- Settings > Remote Relay > iPhones pairs an iPhone with a code. The list shows each paired phone, with a Remove button.\n- The iPhone app shows a priority inbox of your specs and a thread for each spec.\n- Chat goes both ways: answer questions and permission prompts from the phone, and send text, a photo or a file.\n- Push notifications and a Home Screen widget show what needs you.\n- The iPhone app needs relay 0.11.0 or later.",
