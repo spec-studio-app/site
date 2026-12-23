@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.19.2",
+    "date": "2026-12-22",
+    "notes": "Questions open on the first try\n\n- A session no longer adds previews to the options of a question, which Claude Code refuses. It shows the mockups in its reply first, and then asks. This holds for specs and chats.\n- The self review reads findings that lack a field without an error.",
+    "dmg": "Spec-Studio-0.19.2.dmg"
+  },
+  {
     "version": "0.19.1",
     "date": "2026-12-22",
     "notes": "Priority shows everything that is open\n\nNow has the new name Priority. It shows each open spec, chat and review in four groups: Needs you, Working, Idle and Napping. A row stays in the list while you work with it, and leaves only when its work ends: an archived chat, a merged or closed PR, a paused spec. Napping starts as one closed line.",
