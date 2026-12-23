@@ -202,8 +202,8 @@ Nap stops the session of a row that you do not need now, and keeps the row open.
 
 - Pick **Nap** in the context menu of a spec, a chat or a review, or in the **Spec** menu for the selected row. In ⌘K, type "nap".
 - A quiet session stops at once. When the agent works, the app asks before it stops the turn.
-- The row moves to **Napping** and leaves **Needs you** and the Dock badge. The spec keeps its stage, its status, its worktree and its pull requests.
-- Select the row to wake it. The same conversation continues. Until then the row naps, also after you open the app again.
+- The row moves to **Napping** and leaves **Needs you** and its count. The spec keeps its stage, its status, its worktree and its pull requests.
+- Select the row to wake it. The same conversation continues. Until then the row naps, also after you open the app again. A new message to a chat also wakes it.
 - In a terminal, run `studio nap --spec <slug>` or `studio nap --chat <id>`. A session that works naps at the end of its turn. Add `--now` to stop it at once. You can also tell the agent: "Push it, then take a nap."
 
 Use a pause in place of a nap when a spec must wait for something: a paused spec does not start when you select it.
