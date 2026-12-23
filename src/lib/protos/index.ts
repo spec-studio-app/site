@@ -12,7 +12,7 @@ const SPEC = 'open-count';
 /** The crew of the empty window, as in CritterParty.swift. */
 const CREW = ['maple', 'gizmo', 'poppy', 'pickle', 'truffle', 'dumpling', 'waffle'];
 
-/** The rail at the left edge of the sidebar: Priority with its badge, Specs, Chats and Reviews, and the usage ring at its foot. */
+/** The rail at the left edge of the sidebar: Priority with its badge, Specs, Chats, Reviews and Ideas, and the usage ring at its foot. */
 function rail(badge = 0, selected: 'priority' | 'specs' = 'specs', used = true): string {
 	// Before the first read of the usage, the ring is dim and empty.
 	const fill = used
@@ -22,7 +22,7 @@ function rail(badge = 0, selected: 'priority' | 'specs' = 'specs', used = true):
 		`<div class="rp-place${on ? ' on' : ''}"><span>${svg}${count ? `<sup>${count}</sup>` : ''}</span>${name}</div>`;
 	return (
 		`<div class="rp-rail">${place('Priority', icon.clock, selected === 'priority', badge)}${place('Specs', icon.doc, selected === 'specs')}` +
-		`${place('Chats', icon.chat)}${place('Reviews', icon.glasses)}` +
+		`${place('Chats', icon.chat)}${place('Reviews', icon.glasses)}${place('Ideas', icon.bulb)}` +
 		`<div class="rp-usage"><svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="5.75" fill="none" stroke="var(--border)" stroke-width="2.5"/>${fill}</svg></div></div>`
 	);
 }
@@ -34,7 +34,7 @@ const viewHead = (moreClass = '', name = 'Specs', rule = 'Active, by area', acti
 
 /** The tabs of Specs, with Active on, and the row of view icons: only ＋ with no view. */
 const specsTabs = () =>
-	`<div class="rp-tabs"><span class="on">Active</span><span>Paused</span><span>Shipped</span><span>Suggested</span></div>` +
+	`<div class="rp-tabs"><span class="on">Active</span><span>Paused</span><span>Shipped</span></div>` +
 	`<div class="rp-views">${icon.plus}</div>`;
 
 /** A spec row of the sidebar: the critter with the dot of its turn, the name, the repo, the time and the status line. */

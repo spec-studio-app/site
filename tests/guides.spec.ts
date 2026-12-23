@@ -265,15 +265,15 @@ test('the app guide has chats, linked repos, references, token spend and the har
 	await expect(guide).toContainText('Review voters');
 });
 
-// specs/fitted-sidebar R10.S1, specs/priority-shows-all-open R7.S4: the four places and the tabs, and no word of the old rail. Chats in place of benches and desks.
-test('the guides name the four places and the tabs, and say chat, not bench or desk', async ({ page }) => {
+// specs/fitted-sidebar R10.S1, specs/priority-shows-all-open R7.S4, specs/suggestions-place R8.S2: the five places and the tabs, and no word of the old rail. Chats in place of benches and desks.
+test('the guides name the five places and the tabs, and say chat, not bench or desk', async ({ page }) => {
 	const app = readFileSync(new URL('../src/guides/app.md', import.meta.url), 'utf8');
-	for (const place of ['**Priority** (⌃⌘1)', '**Specs** (⌃⌘2)', '**Chats** (⌃⌘3)', '**Reviews** (⌃⌘4)']) expect(app).toContain(place);
-	for (const tab of ['**Active** and **Paused**', '**Shipped** shows', '**Suggested** shows']) expect(app).toContain(tab);
+	for (const place of ['**Priority** (⌃⌘1)', '**Specs** (⌃⌘2)', '**Chats** (⌃⌘3)', '**Reviews** (⌃⌘4)', '**Ideas** (⌃⌘5)']) expect(app).toContain(place);
+	for (const tab of ['**Active** and **Paused**', '**Shipped** shows']) expect(app).toContain(tab);
 	for (const group of ['**Needs you**', '**Working**', '**Idle**', '**Napping**']) expect(app).toContain(group);
 	expect(app).toContain('This group starts closed');
 	const start = readFileSync(new URL('../src/guides/get-started.md', import.meta.url), 'utf8');
-	for (const old of ['All view', '**All**', '**Now**', 'Suggestions view', 'Built-in views', 'quiet repo', 'rail of pinned views']) {
+	for (const old of ['All view', '**All**', '**Now**', 'Suggestions view', 'Suggested', 'four places', '⌃⌘5 to', 'Built-in views', 'quiet repo', 'rail of pinned views']) {
 		expect(app, old).not.toContain(old);
 		expect(start, old).not.toContain(old);
 	}

@@ -8,7 +8,7 @@ order: 2
 
 The window has four parts:
 
-- **The sidebar** on the left: your specs, your chats and your reviews. The rail at its left edge has four places: Priority, Specs, Chats and Reviews.
+- **The sidebar** on the left: your specs, your chats and your reviews. The rail at its left edge has five places: Priority, Specs, Chats, Reviews and Ideas.
 - **The agent session** of the selected spec, a real terminal that runs the agent (`claude` in Claude Code). You talk to the agent here. Its header shows the harness name.
 - **The reader**: the spec and its concept, the plan, the build, the check, the result and the review, the changes and the activity of the spec. A stage with two documents shows them as tabs in the reader's header: **Spec · Concept**, **Check · CI** and **Result · Review**. ⌃Tab switches the tab. The agent points the reader at what is new.
 - **The status strip** at the top: the stage, whose turn it is, and the note that the agent sets, for example "Ready for your review."
@@ -74,12 +74,13 @@ Each spec has a shell beside its agent session, in the spec's worktree. Use it t
 
 ## The sidebar
 
-The rail at the left edge has four places. They are always there, in this order:
+The rail at the left edge has five places. They are always there, in this order:
 
 - **Priority** (⌃⌘1): everything that is open, in one list: specs, chats and pull request reviews. The rows that need you are at the top, then Working, Idle and [Napping](#priority). The app opens on Priority. The yellow badge is the number of rows that need you, and the header of the window shows the same number.
-- **Specs** (⌃⌘2): all your specs, in four tabs. It opens on the tab or the view that you used last.
+- **Specs** (⌃⌘2): all your specs, in three tabs. It opens on the tab or the view that you used last.
 - **Chats** (⌃⌘3): your [chats](#chats).
 - **Reviews** (⌃⌘4): the pull requests of teammates that you review.
+- **Ideas** (⌃⌘5): the [suggestions from shipped specs](#suggestions-from-shipped-specs). The gray badge counts the new ones. A suggestion never needs you, so it is not in Priority.
 
 Each row has the same form: a critter with a dot for its turn, the name, the time, and a status line. The line is yellow when the row needs you. The line of a spec starts with its stage, for example "Check · Over to you". A chat has a bubble at the start of its line, a review has glasses, and a suggestion has a light bulb. Point to a spec's row to see its title, its turn and the spec that it waits for.
 
@@ -98,7 +99,6 @@ A spec leaves the list when you pause it, it ships, or you archive its repo. A c
 
 - **Active** and **Paused** show the specs by area, in one list for each area. In **Active**, an area with no active spec says "Nothing active here". In **Paused**, an area with no paused spec starts folded: click its header to open it.
 - **Shipped** shows the shipped specs, newest first.
-- **Suggested** shows the [suggestions from shipped specs](#suggestions-from-shipped-specs). The number on the tab counts the new ones.
 
 At the end of each area is a line such as "7 repos". Click it to show the repos of the area: start a spec with **＋**, or drag a repo to another area. A dot on the closed line means that Spec Studio has a suggestion about one of the repos. An area with a spec that needs you is always open.
 
@@ -106,7 +106,7 @@ A spec is Shipped after Review: its pull requests merged, and deployed when the 
 
 ### Views
 
-A **view** is a named rule over your specs, for example the paused specs of one client. Your pinned views are the icons under the tabs. Click an icon to show its specs: the header then shows the view's name, and its rule as one dim line. Click a tab to leave the view. Point to an icon to see its name, its shortcut, and how many of its specs need you. ⌃⌘5 to ⌃⌘9 choose the first five.
+A **view** is a named rule over your specs, for example the paused specs of one client. Your pinned views are the icons under the tabs. Click an icon to show its specs: the header then shows the view's name, and its rule as one dim line. Click a tab to leave the view. Point to an icon to see its name, its shortcut, and how many of its specs need you. ⌃⌘6 to ⌃⌘9 choose the first four, and ⌃⌘0 the fifth.
 
 - **The rule.** Each view chooses values in four rows: **Status** (Active, Paused, Shipped, Archived), **Areas**, **Collections**, and **More** (needs you, the mode and the stage). A spec matches when it matches any value inside a row, and every row that has a choice. For example, "Shipped or Paused" and "Website" shows the shipped and the paused specs of the Website area. In **More**, needs you, the modes and the stages are three separate choices: "Needs you" and "Build" shows only the specs that need you and are in Build.
 - **An empty view.** A view of your own with no matching spec says why it is empty, with **Add Specs…**, **Show Shipped** (for this visit only) or **Edit Rule**.
@@ -123,7 +123,7 @@ A **view** is a named rule over your specs, for example the paused specs of one 
 
 After a spec ships, Spec Studio looks at its sessions in the background: the commands that failed, the findings, and what you corrected. When the same problem can cost the next session time, it makes a suggestion. The spec itself shows nothing new, and a spec that shipped before you had this version is not analyzed.
 
-Open **Specs**, then the tab **Suggested**. The problem that occurred in the most specs is first. Each row shows the kind of the solution, its level and the number of specs:
+Click **Ideas** in the rail, or press ⌃⌘5. The problem that occurred in the most specs is first. Each row shows the kind of the solution, its level and the number of specs:
 
 - **New skill** or **New hook**: a file that an agent session reads or runs.
 - **Change a skill**, **Change a hook** or **Change a rule**: a better text in a file that is there already. A rule is in a file such as `AGENTS.md`.
@@ -133,7 +133,7 @@ Open **Specs**, then the tab **Suggested**. The problem that occurred in the mos
 
 Click a row to read the full text of the solution, the evidence with a link to each spec, and where the files go. A hook also shows its test: which commands it refuses and which it lets through, in Claude Code, Codex and Antigravity. A hook whose test fails cannot be added.
 
-You only read in the list. To act on a suggestion, use the session at the right of the page. It is one session for all suggestions, and it starts or continues when you open the tab. When there are new suggestions, it asks which ones get a spec. When nothing is new, it asks nothing.
+You only read in the list. To act on a suggestion, use the session at the right of the page. It is one session for all suggestions, and it starts or continues when you open Ideas. When there are new suggestions, it asks which ones get a spec. When nothing is new, it asks nothing.
 
 - **One repo.** For each suggestion that you choose, the session starts a spec in that repo, with the problem, the evidence and the solution in its description. It is a normal spec: it stops for your approval and opens its own pull request. The row shows **In a spec**, and the page links to it. When the spec ships, the suggestion moves to **Added**. When you delete the spec, the suggestion is open again.
 - **All your repos.** There is no pull request to review, so the session asks **Add** or **Dismiss**. After **Add** it writes the files into your home folder.
@@ -170,7 +170,7 @@ An **area** is a group of repos, for example all the repos of one client. A repo
 - When you add a repo, Spec Studio can suggest an area: an area with the same GitHub owner, the same parent folder, or shared specs. The suggestion is under the repo. A repo with no area is in the last line of repos, below the areas: click that line (it has a dot), then **Add** or **Dismiss**. Spec Studio never moves a repo by itself.
 - A view can show one or more areas only: choose them in the **Areas** row of its rule. A notification names the area of its spec.
 
-![The sidebar on Specs: the rail with Priority, its badge, Specs, Chats and Reviews, the header "Specs" with "Active, by area", the tabs Active, Paused, Shipped and Suggested, a row of view icons, then three areas. Each spec has a critter, its repo, the time and a status line such as "Check · Over to you". Each area ends with a line such as "5 repos".](shot:areas-sidebar "Specs: the four tabs, the icons of your views, then the specs of each area.")
+![The sidebar on Specs: the rail with Priority, its badge, Specs, Chats, Reviews and Ideas, the header "Specs" with "Active, by area", the tabs Active, Paused and Shipped, a row of view icons, then three areas. Each spec has a critter, its repo, the time and a status line such as "Check · Over to you". Each area ends with a line such as "5 repos".](shot:areas-sidebar "Specs: the three tabs, the icons of your views, then the specs of each area.")
 
 A **collection** is a set of specs from any repo and any area, open or shipped. A spec can be in many collections. A collection has a name, a color, an optional description and an optional link, for example to a Linear project. It has no status and no dates: it is not a second tracker.
 
