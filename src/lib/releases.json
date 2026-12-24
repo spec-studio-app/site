@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.20.0",
+    "date": "2026-12-23",
+    "notes": "The iPhone shows the whole spec: the stages, the documents, the PRs and the links, one swipe from the chat. The Mac sends the documents of each open spec to your relay, so they also open with no connection (#122). Needs relay 0.14.0 and a new build of the iPhone app.",
+    "dmg": "Spec-Studio-0.20.0.dmg"
+  },
+  {
     "version": "0.19.5",
     "date": "2026-12-23",
     "notes": "The iPhone gets notifications only when you are away from the Mac: the Mac reports your last input and the screen lock, and opening a row on the Mac cancels its notification (#120). Nap, Pause and Archive from the iPhone (#121). Needs relay 0.13.0.",
