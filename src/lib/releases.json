@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.19.5",
+    "date": "2026-12-23",
+    "notes": "The iPhone gets notifications only when you are away from the Mac: the Mac reports your last input and the screen lock, and opening a row on the Mac cancels its notification (#120). Nap, Pause and Archive from the iPhone (#121). Needs relay 0.13.0.",
+    "dmg": "Spec-Studio-0.19.5.dmg"
+  },
+  {
     "version": "0.19.4",
     "date": "2026-12-23",
     "notes": "Nap a row\n\n- Each spec, chat and review has \"Nap\" in its right-click menu, in the Spec menu and in \u2318K. It stops the session now, keeps the conversation, and moves the row to Napping. The row leaves Needs you, also after a restart of the app. A select wakes it.\n- The app asks first only when the agent works or a background command runs.\n- `studio nap` naps a spec or a chat at the end of its turn, so you can say \"Push it, then take a nap.\" It waits at most 30 minutes for a background command. `--now` stops the session at once.\n- Suggestions have their own place, Ideas, in the rail.",
