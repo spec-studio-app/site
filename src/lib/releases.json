@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.21.0",
+    "date": "2026-12-24",
+    "notes": "Messages that Spec Studio types into a session are short: the header, the text and the files. The rules come once, when the session starts (#131). The New Spec sheet has a Repo menu, picks a better default repo and shows neutral examples (#108).",
+    "dmg": "Spec-Studio-0.21.0.dmg"
+  },
+  {
     "version": "0.20.0",
     "date": "2026-12-23",
     "notes": "The iPhone shows the whole spec: the stages, the documents, the PRs and the links, one swipe from the chat. The Mac sends the documents of each open spec to your relay, so they also open with no connection (#122). Needs relay 0.14.0 and a new build of the iPhone app.",
