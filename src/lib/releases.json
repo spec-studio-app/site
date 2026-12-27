@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.21.1",
+    "date": "2026-12-27",
+    "notes": "Spec Studio no longer freezes or uses more than 100 % CPU while a spec is open. The small critter beside the title made the whole title row measure itself again 30 times a second (#135).",
+    "dmg": "Spec-Studio-0.21.1.dmg"
+  },
+  {
     "version": "0.21.0",
     "date": "2026-12-24",
     "notes": "Messages that Spec Studio types into a session are short: the header, the text and the files. The rules come once, when the session starts (#131). The New Spec sheet has a Repo menu, picks a better default repo and shows neutral examples (#108).",
