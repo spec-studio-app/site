@@ -79,7 +79,7 @@ Click **Terminal** at the foot of the rail when you need a plain terminal. It is
 - **Go back.** Click **Terminal** again, or click a row in the list. **Go > Terminal** (⌥⌘T) switches both ways, and ⌘K finds it too.
 - **It keeps running.** There is one terminal. A command continues while you work in a spec, and the same terminal comes back with its output.
 - **The folder.** It starts in the `working-directory` of your Ghostty config. With no such line, it starts in your home folder.
-- **Close it.** Type `exit`, or press ⌘W. When a command still runs, ⌘W asks first. The next click starts a new shell. The shell also ends when you quit the app.
+- **Close it.** Type `exit`, or press ⌘W while the keyboard is in the terminal. When a command still runs, ⌘W asks first. The next click starts a new shell. The shell also ends when you quit the app.
 
 The terminal is not in the recording of a spec.
 
@@ -181,7 +181,7 @@ An **area** is a group of repos, for example all the repos of one client. A repo
 - When you add a repo, Spec Studio can suggest an area: an area with the same GitHub owner, the same parent folder, or shared specs. The suggestion is under the repo. A repo with no area is in the last line of repos, below the areas: click that line (it has a dot), then **Add** or **Dismiss**. Spec Studio never moves a repo by itself.
 - A view can show one or more areas only: choose them in the **Areas** row of its rule. A notification names the area of its spec.
 
-![The sidebar on Specs: the rail with Priority, its badge, Specs, Chats, Reviews and Ideas, the header "Specs" with "Active, by area", the tabs Active, Paused and Shipped, a row of view icons, then three areas. Each spec has a critter, its repo, the time and a status line such as "Check · Over to you". Each area ends with a line such as "5 repos".](shot:areas-sidebar "Specs: the three tabs, the icons of your views, then the specs of each area.")
+![The sidebar on Specs: the rail with Priority, its badge, Specs, Chats, Reviews and Ideas, and Terminal and the usage ring at its foot, the header "Specs" with "Active, by area", the tabs Active, Paused and Shipped, a row of view icons, then three areas. Each spec has a critter, its repo, the time and a status line such as "Check · Over to you". Each area ends with a line such as "5 repos".](shot:areas-sidebar "Specs: the three tabs, the icons of your views, then the specs of each area.")
 
 A **collection** is a set of specs from any repo and any area, open or shipped. A spec can be in many collections. A collection has a name, a color, an optional description and an optional link, for example to a Linear project. It has no status and no dates: it is not a second tracker.
 
