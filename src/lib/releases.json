@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.21.2",
+    "date": "2026-12-27",
+    "notes": "Spec Studio uses less CPU: the check for new session recordings skips the specs and recordings that did not change (#136).",
+    "dmg": "Spec-Studio-0.21.2.dmg"
+  },
+  {
     "version": "0.21.1",
     "date": "2026-12-27",
     "notes": "Spec Studio no longer freezes or uses more than 100 % CPU while a spec is open. The small critter beside the title made the whole title row measure itself again 30 times a second (#135).",
