@@ -8,7 +8,7 @@ order: 2
 
 The window has four parts:
 
-- **The sidebar** on the left: your specs, your chats and your reviews. The rail at its left edge has five places: Priority, Specs, Chats, Reviews and Ideas.
+- **The sidebar** on the left: your specs, your chats and your reviews. The rail at its left edge has five places: Priority, Specs, Chats, Reviews and Ideas. At its foot are the [terminal](#the-terminal) and the [usage ring](#the-usage-ring).
 - **The agent session** of the selected spec, a real terminal that runs the agent (`claude` in Claude Code). You talk to the agent here. Its header shows the harness name.
 - **The reader**: the spec and its concept, the plan, the build, the check, the result and the review, the changes and the activity of the spec. A stage with two documents shows them as tabs in the reader's header: **Spec · Concept**, **Check · CI** and **Result · Review**. ⌃Tab switches the tab. The agent points the reader at what is new.
 - **The status strip** at the top: the stage, whose turn it is, and the note that the agent sets, for example "Ready for your review."
@@ -71,6 +71,17 @@ The kind is one of these words, in lowercase: `sql`, `money`, `auth`, `concurren
 ## The shell panel
 
 Each spec has a shell beside its agent session, in the spec's worktree. Use it to run the app, the tests or `git`, without leaving the window. Show it with **View > Show Shell** (⌃⌘T).
+
+## The terminal
+
+Click **Terminal** at the foot of the rail when you need a plain terminal. It is your own login shell, with no spec, no chat and no agent. It opens in the space beside the list, and you can type at once.
+
+- **Go back.** Click **Terminal** again, or click a row in the list. **Go > Terminal** (⌥⌘T) switches both ways, and ⌘K finds it too.
+- **It keeps running.** There is one terminal. A command continues while you work in a spec, and the same terminal comes back with its output.
+- **The folder.** It starts in the `working-directory` of your Ghostty config. With no such line, it starts in your home folder.
+- **Close it.** Type `exit`, or press ⌘W. When a command still runs, ⌘W asks first. The next click starts a new shell. The shell also ends when you quit the app.
+
+The terminal is not in the recording of a spec.
 
 ## The sidebar
 

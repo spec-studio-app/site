@@ -272,6 +272,8 @@ test('the guides name the five places and the tabs, and say chat, not bench or d
 	for (const tab of ['**Active** and **Paused**', '**Shipped** shows']) expect(app).toContain(tab);
 	for (const group of ['**Needs you**', '**Working**', '**Idle**', '**Napping**']) expect(app).toContain(group);
 	expect(app).toContain('This group starts closed');
+	// specs/rail-terminal (Spec Studio repo) R1, R5: the terminal at the foot of the rail.
+	for (const text of ['## The terminal', '**Go > Terminal** (⌥⌘T)', '`working-directory`']) expect(app).toContain(text);
 	const start = readFileSync(new URL('../src/guides/get-started.md', import.meta.url), 'utf8');
 	for (const old of ['All view', '**All**', '**Now**', 'Suggestions view', 'Suggested', 'four places', '⌃⌘5 to', 'Built-in views', 'quiet repo', 'rail of pinned views']) {
 		expect(app, old).not.toContain(old);
