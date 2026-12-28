@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.21.3",
+    "date": "2026-12-27",
+    "notes": "The background agent uses much less CPU: it no longer searches every review folder each time it reads a spec (#137).",
+    "dmg": "Spec-Studio-0.21.3.dmg"
+  },
+  {
     "version": "0.21.2",
     "date": "2026-12-27",
     "notes": "Spec Studio uses less CPU: the check for new session recordings skips the specs and recordings that did not change (#136).",
