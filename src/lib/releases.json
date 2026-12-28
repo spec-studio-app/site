@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.21.4",
+    "date": "2026-12-28",
+    "notes": "Spec Studio uses much less CPU while nothing changes: the background agent and the app read only the specs that changed, and the critters share one clock (#140).",
+    "dmg": "Spec-Studio-0.21.4.dmg"
+  },
+  {
     "version": "0.21.3",
     "date": "2026-12-27",
     "notes": "The background agent uses much less CPU: it no longer searches every review folder each time it reads a spec (#137).",
