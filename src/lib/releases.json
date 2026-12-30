@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.21.6",
+    "date": "2026-12-29",
+    "notes": "The app rests while nothing moves: critters move only when they work, need you or are selected, and stop while another app is active. A late terminal message no longer crashes the app (#142).",
+    "dmg": "Spec-Studio-0.21.6.dmg"
+  },
+  {
     "version": "0.21.5",
     "date": "2026-12-28",
     "notes": "Pin chats in the rail (#138), and open a terminal from the rail with Option-Command-T (#139). Row statuses are reliable again: the hooks of the sessions no longer wait for each other. Spec Studio uses less CPU while files change (#141).",
